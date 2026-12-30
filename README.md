@@ -1,6 +1,6 @@
 # Codex Skills
 
-A personal collection of skills for Codex.
+A personal collection of skills for Codex. [Choose a skill by task](CATALOG.md) or [check compatibility and upgrade an existing installation](UPGRADING.md).
 
 - [documentation-audit](skills/documentation-audit/SKILL.md) traces reader workflows across guides and checks conflicting claims, missing steps and broken links against project files.
 - [github-release](skills/github-release/SKILL.md) prepares release notes, checks the candidate commit and handles approved GitHub drafts, merges and publication.
@@ -126,7 +126,7 @@ For each changed skill, also run the installed skill-creator validator as descri
 
 Run `python scripts/evals.py` to validate the synthetic scenarios. The [evaluation protocol](evals/README.md) explains how to export prompts and score reviewed observations. The offline checks do not run a model.
 
-Preview the development cases with `python scripts/run_evals.py`. Only `--run` starts metered Codex sessions. See the [v0.5.0 release notes](RELEASE_NOTES.md) for setup and limitations.
+Preview the development cases with `python scripts/run_evals.py`. Only `--run` starts metered Codex sessions. See the [release notes](RELEASE_NOTES.md) for compatibility and known limitations.
 
 In the [control run](evals/results/control-01.md), 21 of 22 answers met the quality criteria and 17 also matched the expected skill selection. The [follow-up comparison](evals/results/selection-01.md) found no improvement in automatic selection on six short requests.
 

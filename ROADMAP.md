@@ -22,10 +22,12 @@ The [documentation and communication release](https://github.com/letenkov/codex-
 
 Task decomposition, decision records and résumé tailoring remain candidates if existing skills leave a gap.
 
-## v0.5.0 — Behavior evaluations (in preparation)
+## v0.5.0 — Released
 
-The [release notes](RELEASE_NOTES.md) cover 39 scenarios, the offline scorer and the optional CLI runner. The [first control run](evals/results/control-01.md) passed 17/22 overall. The 22/22 target remains open. Track missed skill reads separately from answer quality and check new descriptions on fresh examples.
+The [behavior evaluation release](https://github.com/letenkov/codex-skills/releases/tag/v0.5.0) covers 39 scenarios, the offline scorer and the optional CLI runner. The [first control run](evals/results/control-01.md) passed 17/22 overall. The 22/22 target remains open. Track missed skill reads separately from answer quality and check new descriptions on fresh examples.
 
-## v1.0.0 — Stable collection
+## v1.0.0 — Stable collection (in preparation)
 
-Document compatibility and upgrades, verify recovery from a previous installation and review evaluation results. Prepare a public catalog with examples and check its links before publication.
+The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRADING.md) covers existing installations and rollback. The [candidate notes](RELEASE_NOTES.md) record the recovery rehearsal and review the known selection misses.
+
+The proposed 22/22 behavior target remains open. Keep the existing control results separate from any future live reruns.

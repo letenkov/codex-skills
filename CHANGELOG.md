@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Added
+
+- Catalog status, backup discovery and file comparisons with an optional summary.
+- Uninstall with a verified backup and restore with protection for newer edits.
+- A skill generator with preview, UI metadata and README registration.
+- A [roadmap](ROADMAP.md) and isolated management tests.
+
+### Fixed
+
+- Preserve edits made during installation when verification triggers a rollback.
+- Require the full `--update` and `--replace` options before replacing an installed copy.
+
 ## [0.1.0](https://github.com/letenkov/codex-skills/releases/tag/v0.1.0) - 2026-12-30
 
 ### Added

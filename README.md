@@ -44,18 +44,47 @@ Review the reported files and merge any changes you want to keep into the reposi
 python scripts/install.py humanize-text --update
 ```
 
-Each replacement moves the previous directory to a unique `skill-backup-*/<skill-name>` under the Codex home directory. Save the printed path. The installer verifies the new files and restores the previous directory if verification fails. Updates run one skill at a time. Earlier successful installs remain in place if a later one fails.
+Each replacement moves the previous directory to a unique `skill-backup-*/<skill-name>` under the Codex home directory. Save the printed path. The installer verifies the new files and restores the previous directory if verification fails. If a concurrent edit causes verification to fail, the installer also saves the failed copy in a separate backup. Updates run one skill at a time. Earlier successful installs remain in place if a later one fails.
 
-To restore a backup manually, move the current skill outside the skills directory, then move the saved directory back. For example, set `BACKUP` to the exact path printed for `humanize-text` before running:
+## Inspect local skills
 
 ```sh
-home_dir="${CODEX_HOME:-$HOME/.codex}"
-target="$home_dir/skills/humanize-text"
-test -d "${BACKUP:?Set BACKUP to the saved skill directory}" &&
-  saved=$(mktemp -d "$home_dir/skill-before-restore-XXXXXXXX") &&
-  mv "$target" "$saved/" &&
-  mv "$BACKUP" "$target"
+python scripts/list.py
+python scripts/list.py --backups
+python scripts/diff.py --all --stat
+python scripts/diff.py humanize-text
 ```
+
+The list covers the repository catalog only. Each installation is missing, matching or modified. The diff shows local edits as additions. Use `--stat` to avoid printing private file contents. Binary changes appear by filename only. Exit codes are 0 for a match, 1 for differences or missing installations and 2 for errors.
+
+## Uninstall and restore
+
+```sh
+python scripts/uninstall.py humanize-text --dry-run
+python scripts/uninstall.py humanize-text
+python scripts/list.py --backups
+```
+
+Uninstall moves one skill into a backup, including local edits. To recover a copy from an update or uninstall, set `BACKUP` to the exact printed skill path under your Codex home. Review its contents before restoring. The backup may contain local changes that have never passed catalog validation.
+
+```sh
+python scripts/restore.py "$BACKUP" --dry-run
+python scripts/restore.py "$BACKUP"
+```
+
+Restore keeps the original backup. If a different copy is installed, review it first. Use `--replace` to save that copy in a new backup before restoring. The tools ignore Python caches and Finder metadata. They support catalog skills only and reject symbolic links in managed paths.
+
+## Create a skill
+
+Preview the template in a working checkout. Remove `--dry-run` to create the files and add the README entry.
+
+```sh
+python scripts/new.py example-review --dry-run \
+  --description "Review sample notes when checking dates." \
+  --instructions "Compare each date with the supplied timeline and flag discrepancies."
+```
+
+Review the generated instructions and UI prompt, then follow the [contribution guide](CONTRIBUTING.md) to validate and install the skill. Generation does not install it.
 
 ## Example prompts
 
@@ -79,7 +108,7 @@ For each changed skill, also run the installed skill-creator validator as descri
 
 ## Project documentation
 
-See the [contribution guide](CONTRIBUTING.md) for the development workflow and the [changelog](CHANGELOG.md) for user-visible changes.
+See the [roadmap](ROADMAP.md) for milestones, the [contribution guide](CONTRIBUTING.md) for the development workflow and the [changelog](CHANGELOG.md) for user-visible changes.
 
 ## License
 

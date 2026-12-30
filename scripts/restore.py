@@ -8,7 +8,7 @@ from install import destination, install, snapshot
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("backup", type=Path, help="Exact skill path from list.py --backups")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--replace", action="store_true", help="Back up and replace a different copy")

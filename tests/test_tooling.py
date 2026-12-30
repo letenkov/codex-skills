@@ -67,10 +67,20 @@ class ToolingTests(unittest.TestCase):
         (self.target / "private").write_text("Preserve")
         before = install.snapshot(self.target)
         expected = install.snapshot(self.source)
-        with patch.object(install, "snapshot", side_effect=[expected, before, {}]):
+        snapshot = install.snapshot
+
+        def edit_after_install(path):
+            if path == self.target and (path / "SKILL.md").exists():
+                (path / "concurrent").write_text("Keep this edit")
+            return snapshot(path)
+
+        with patch.object(install, "snapshot", side_effect=edit_after_install):
             with self.assertRaisesRegex(ValueError, "Verification failed"):
                 install.install(self.source, self.target, before, expected)
         self.assertEqual(install.snapshot(self.target), before)
+
+        saved, = self.home.glob("skill-backup-*/*/concurrent")
+        self.assertEqual(saved.read_text(), "Keep this edit")
 
     def test_refuse_symlink(self):
         self.skills.mkdir(parents=True)

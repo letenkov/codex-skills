@@ -55,15 +55,17 @@ def install(source, target, previous, expected):
             if snapshot(target) != expected:
                 raise ValueError(f"Verification failed for {target}")
         except (OSError, ValueError):
-            if not staged.exists():
-                target.rename(staged)
+            # A concurrent edit can cause verification to fail. Keep it outside
+            # the temporary staging directory so cleanup cannot discard it.
+            if not staged.exists() and (target.exists() or target.is_symlink()):
+                move_to_backup(target)
             if backup:
                 backup.rename(target)
             raise
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     selection = parser.add_mutually_exclusive_group(required=True)
     selection.add_argument("name", nargs="?", help="Skill directory name")
     selection.add_argument("--all", action="store_true", help="Select all skills")

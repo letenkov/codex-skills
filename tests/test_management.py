@@ -82,6 +82,8 @@ class ManagementTests(unittest.TestCase):
         backup, = self.home.glob("skill-backup-*/*")
         file.write_text("Second edit")
         self.cli("restore", backup, code=2)
+        self.cli("restore", backup, "--rep", code=2)
+        self.cli("install", name, "--up", code=2)
         self.assertEqual(file.read_text(), "Second edit")
         self.cli("restore", backup, "--replace")
         self.assertEqual(file.read_text(), "First edit")
@@ -97,6 +99,15 @@ class ManagementTests(unittest.TestCase):
         self.skills.symlink_to(self.root / "skills")
         self.cli("uninstall", "humanize-text", code=1)
         self.assertTrue((self.root / "skills/humanize-text").is_dir())
+
+    def test_yaml_names_and_readme_line_endings(self):
+        readme = self.root / "README.md"
+        original = readme.read_text().replace("\n", "\r\n")
+        readme.write_bytes(original.encode())
+        for name in ("on", "123", "2030-01-15"):
+            self.cli("new", name, *self.template)
+        self.cli("check")
+        self.assertNotIn(b"\n", readme.read_bytes().replace(b"\r\n", b""))
 
     def test_generation_guards(self):
         readme = self.root / "README.md"

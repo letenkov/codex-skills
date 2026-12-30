@@ -20,19 +20,23 @@ def generate(name, description, instructions, preview):
     target = ROOT / "skills" / name
     if target.exists() or target.is_symlink() or readme.is_symlink():
         raise ValueError("Existing skill or unsupported symbolic link")
-    original = readme.read_text(encoding="utf-8")
+    original = readme.read_bytes().decode("utf-8")
     lines = original.splitlines(keepends=True)
     positions = [i for i, line in enumerate(lines) if line.startswith("- [")
                  and any(line.startswith(f"- [{key}](skills/{key}/SKILL.md)") for key in skills)]
     if not positions:
         raise ValueError("Cannot locate the README skill list")
-    lines.insert(positions[-1] + 1, f"- [{name}](skills/{name}/SKILL.md) — {description}\n")
+    last = positions[-1]
+    newline = "\r\n" if "\r\n" in original else "\n"
+    if not lines[last].endswith("\n"):
+        lines[last] += newline
+    lines.insert(last + 1, f"- [{name}](skills/{name}/SKILL.md) — {description}{newline}")
     title = name.replace("-", " ").title()
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         folder = Path(tmp) / name
         (folder / "agents").mkdir(parents=True)
         (folder / "SKILL.md").write_text(
-            f"---\nname: {name}\ndescription: {json.dumps(description, ensure_ascii=False)}\n"
+            f"---\nname: {json.dumps(name)}\ndescription: {json.dumps(description, ensure_ascii=False)}\n"
             f"---\n\n# {title}\n\n{instructions}\n", encoding="utf-8")
         (folder / "agents/openai.yaml").write_text(
             f'interface:\n  display_name: "{title}"\n'
@@ -45,7 +49,7 @@ def generate(name, description, instructions, preview):
         if preview:
             print(f"Would create {target} and update {readme}")
             return
-        if original != readme.read_text(encoding="utf-8"):
+        if readme.is_symlink() or original != readme.read_bytes().decode("utf-8"):
             raise ValueError("README changed during generation")
         folder.rename(target)
         try:

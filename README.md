@@ -44,7 +44,7 @@ Review the reported files and merge any changes you want to keep into the reposi
 python scripts/install.py humanize-text --update
 ```
 
-Each replacement moves the previous directory to a unique `skill-backup-*/<skill-name>` under the Codex home directory. Save the printed path. The installer verifies the new files and restores the previous directory if verification fails. Updates run one skill at a time. Earlier successful installs remain in place if a later one fails.
+Each replacement moves the previous directory to a unique `skill-backup-*/<skill-name>` under the Codex home directory. Save the printed path. The installer verifies the new files and restores the previous directory if verification fails. If a concurrent edit causes verification to fail, the installer also saves the failed copy in a separate backup. Updates run one skill at a time. Earlier successful installs remain in place if a later one fails.
 
 ## Inspect local skills
 

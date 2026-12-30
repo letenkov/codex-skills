@@ -9,3 +9,4 @@
 - A [skill installer](scripts/install.py) with previews, explicit updates, backups and recovery after failed verification.
 - Automated tests for the catalog, installer, Threads character counts and résumé generation. GitHub Actions runs the checks on pull requests and pushes to main.
 - [Setup and recovery instructions](README.md) and a [contribution guide](CONTRIBUTING.md).
+- The [MIT License](LICENSE) for the code, skill instructions and documentation.

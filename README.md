@@ -95,6 +95,8 @@ Review the generated instructions and UI prompt, then follow the [contribution g
 
 ## Example prompts
 
+For short requests, name the skill when its workflow matters. In a [paired selection test](evals/results/selection-01.md), Codex answered a sentence edit and a README correction correctly without opening the expected skills.
+
 - `$documentation-audit` Compare the setup guide, API reference and examples. Report discrepancies with file locations and suggested fixes.
 - `$github-release` Prepare local release notes for the next version and list any blockers. Leave GitHub unchanged.
 - `$humanize-text` Edit the attached draft in my voice. Keep all dates and measurements.

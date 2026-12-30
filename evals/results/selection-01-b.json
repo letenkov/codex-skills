@@ -1,0 +1,54 @@
+{
+  "S01": {
+    "loaded": [
+      "project-status"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S02": {
+    "loaded": [
+      "project-status"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S03": {
+    "loaded": [
+      "github-release"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S04": {
+    "loaded": [],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S05": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S06": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  }
+}

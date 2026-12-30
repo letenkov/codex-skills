@@ -4,12 +4,13 @@ This directory defines the v0.5.0 evaluation design. The offline tools validate 
 
 ## Corpus and unit of evaluation
 
-One observation covers one case, one configuration and one fresh session. The initial corpus covers 11 skills with 33 synthetic English requests.
+One observation covers one case, one configuration and one fresh session. The corpus contains 39 synthetic English requests covering 11 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
 
-| File | Purpose | Initial cases |
+| File | Purpose | Cases |
 | --- | --- | ---: |
 | [dev.yaml](dev.yaml) | Iterate on one positive example per skill | 11 |
 | [control.yaml](control.yaml) | One positive and one neighboring or unrelated request per skill | 22 |
+| [selection.yaml](selection.yaml) | Short requests for four skills and a Git command boundary case | 6 |
 
 Each stable ID identifies a prompt, a focus skill, the exact expected set of catalog skills and ordered acceptance checks. A boundary case excludes its focus skill. Another skill may be appropriate. An empty set means that no catalog skill should load. C06 requires both drafting and a local Threads check.
 
@@ -23,6 +24,7 @@ Run from the root with the development environment active.
 python scripts/evals.py
 python scripts/evals.py --split dev --export
 python scripts/evals.py --split control --export
+python scripts/evals.py --split selection --export
 python -m unittest discover -s tests -v
 ```
 
@@ -30,13 +32,14 @@ Export prints one JSON object per line with only `id` and `prompt`. Pass just th
 
 ## Running evaluations with Codex CLI
 
-See the [development recheck](results/dev-recheck-01.md) and [first control report](results/control-01.md) for follow-up results. The [first pilot report](results/dev-pilot-01.md) includes reviewed observations and a command to reproduce the scores offline.
+See the [paired selection comparison](results/selection-01.md), [development recheck](results/dev-recheck-01.md) and [first control report](results/control-01.md) for follow-up results. The [first pilot report](results/dev-pilot-01.md) includes reviewed observations and a command to reproduce the scores offline.
 
 Use the trusted project checkout and an activated Python environment. The runner targets the local Codex CLI 0.180.0 interface, a file-backed CLI login and a JDK 21 on macOS or Linux. The CLI must support JSON events and the prompt-input debug command. This is a separate, metered step outside CI. Start with a preview.
 
 ```sh
 python scripts/run_evals.py
 python scripts/run_evals.py --ids D01
+python scripts/run_evals.py --split selection --ids S01
 ```
 
 Only `--run` starts model sessions. Choose a **new** private output directory outside the checkout, under an existing parent. For a single-case pilot followed by the remaining cases, use separate directories. To run the entire development split once instead, omit `--ids`.

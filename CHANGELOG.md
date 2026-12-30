@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- A skill evaluation protocol with 33 synthetic scenarios covering all 11 skills.
+- Offline scenario validation, prompt export and scoring of reviewed observations.
+
 ## [0.4.0](https://github.com/letenkov/codex-skills/releases/tag/v0.4.0) - 2026-12-30
 
 ### Added

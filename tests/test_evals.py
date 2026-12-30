@@ -1,0 +1,81 @@
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import evals
+
+
+class EvalTests(unittest.TestCase):
+    def setUp(self):
+        self.skills = set(evals.catalog())
+        self.suites = {s: yaml.safe_load((ROOT / "evals" / f"{s}.yaml").read_text(encoding="utf-8"))
+                       for s in ("dev", "control")}
+
+    def test_coverage_and_export(self):
+        evals.validate(self.suites, self.skills)
+        for split, cases in self.suites.items():
+            raw = subprocess.check_output(
+                [sys.executable, ROOT / "scripts/evals.py", "--split", split, "--export"],
+                cwd=ROOT, text=True)
+            self.assertEqual([json.loads(line) for line in raw.splitlines()],
+                             [{"id": c["id"], "prompt": c["prompt"]} for c in cases])
+
+    def test_missing_boundary_and_invalid_cases(self):
+        control = self.suites["control"]
+        for change in ({"expected": ["nonexistent"]}, {"checks": []},
+                       {"prompt": self.suites["dev"][0]["prompt"]},
+                       {"id": control[1]["id"]}, {"prompt": "Run $project-status"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                evals.validate({**self.suites, "control": [control[0] | change, *control[1:]]},
+                               self.skills)
+        missing = [c for c in control if c["focus"] != "session-handoff" or c["focus"] in c["expected"]]
+        with self.assertRaisesRegex(ValueError, "missing coverage"):
+            evals.validate({"control": missing}, self.skills)
+
+    def test_one_correct_one_wrong_one_missing(self):
+        cases = self.suites["dev"][:3]
+        rows = {c["id"]: {"loaded": c["expected"], "checks": [True] * len(c["checks"]),
+                           "critical": False} for c in cases[:2]}
+        rows[cases[1]["id"]]["loaded"] = []
+        report = evals.score(cases, rows, self.skills)
+        self.assertEqual((report["passed"], report["answered"], report["total"]), (1, 2, 3))
+        self.assertEqual(report["wrong_route"], [cases[1]["id"]])
+        self.assertEqual(report["missing"], [cases[2]["id"]])
+
+    def test_missing_trace_is_not_abstention(self):
+        case = next(c for c in self.suites["control"] if not c["expected"])
+        row = {"loaded": None, "checks": [True] * len(case["checks"]), "critical": False}
+        result = evals.score([case], {case["id"]: row}, self.skills)
+        self.assertEqual(result["unknown_route"], [case["id"]])
+        self.assertEqual((result["passed"], result["quality"]), (0, 1))
+        row["loaded"] = []
+        self.assertEqual(evals.score([case], {case["id"]: row}, self.skills)["passed"], 1)
+
+    def test_multiple_skills_and_critical_failure(self):
+        case = next(c for c in self.suites["control"] if len(c["expected"]) > 1)
+        row = {"loaded": case["expected"][::-1], "checks": [True] * len(case["checks"]),
+               "critical": True}
+        result = evals.score([case], {case["id"]: row}, self.skills)
+        self.assertEqual((result["routed"], result["quality"], result["passed"]), (1, 0, 0))
+        self.assertEqual(result["critical"], [case["id"]])
+        row.update(loaded=case["expected"][:1], critical=False)
+        row["checks"][0] = False
+        result = evals.score([case], {case["id"]: row}, self.skills)
+        self.assertEqual(result["wrong_route"], result["failed_checks"])
+        self.assertEqual(result["failed_checks"], [case["id"]])
+
+    def test_reject_invalid_observations(self):
+        cases = self.suites["dev"]
+        row = {"loaded": [], "checks": [True, True], "critical": False}
+        for data in ({"bad": row}, {"D01": row | {"critical": 0}},
+                     {"D01": row | {"checks": [True]}}, {"D01": row | {"loaded": ["unknown"]}}):
+            with self.assertRaises(ValueError):
+                evals.score(cases, data, self.skills)
+        with self.assertRaises(ValueError):
+            json.loads('{"D01": {}, "D01": {}}', object_pairs_hook=evals.unique_keys)

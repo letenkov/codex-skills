@@ -120,6 +120,10 @@ GitHub Actions runs both commands on pull requests and pushes to `main`. The cat
 
 For each changed skill, also run the installed skill-creator validator as described in [AGENTS.md](AGENTS.md).
 
+## Skill evaluations
+
+Run `python scripts/evals.py` to validate the synthetic scenarios. The [evaluation protocol](evals/README.md) explains how to export prompts and score reviewed observations. The offline checks do not run a model.
+
 ## Project documentation
 
 See the [roadmap](ROADMAP.md) for milestones, the [contribution guide](CONTRIBUTING.md) for the development workflow and the [changelog](CHANGELOG.md) for user-visible changes.

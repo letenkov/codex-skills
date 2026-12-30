@@ -20,7 +20,7 @@ class ManagementTests(unittest.TestCase):
         self.name = "example-review"
         self.local = self.skills / self.name
         self.source = self.root / "skills" / self.name
-        for directory in ("skills", "scripts"):
+        for directory in ("skills", "scripts", "evals"):
             shutil.copytree(ROOT / directory, self.root / directory)
         for file in ROOT.glob("*.md"):
             shutil.copy(file, self.root)

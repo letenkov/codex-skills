@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Status"
+  short_description: "Check progress, blockers and the next step"
+  default_prompt: "Use $project-status to check what is done, what remains and which step to take next."

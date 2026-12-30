@@ -5,6 +5,7 @@
 ### Added
 
 - [Project Onboarding](skills/project-onboarding/SKILL.md) for a first look at an unfamiliar repository, with a walkthrough and local verification steps.
+- [Project Status](skills/project-status/SKILL.md) for progress reports that distinguish local changes, verified results and published releases.
 
 ## [0.2.0](https://github.com/letenkov/codex-skills/releases/tag/v0.2.0) - 2026-12-30
 

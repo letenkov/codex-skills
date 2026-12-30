@@ -1,0 +1,4 @@
+interface:
+  display_name: "Documentation Audit"
+  short_description: "Find conflicts and gaps across project documentation"
+  default_prompt: "Use $documentation-audit to compare the project guides with each other and the implementation. Report actionable findings without editing files."

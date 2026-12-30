@@ -2,6 +2,7 @@
 
 A personal collection of skills for Codex.
 
+- [documentation-audit](skills/documentation-audit/SKILL.md) traces reader workflows across guides and checks conflicting claims, missing steps and broken links against project files.
 - [github-release](skills/github-release/SKILL.md) prepares release notes, checks the candidate commit and handles approved GitHub drafts, merges and publication.
 - [humanize-text](skills/humanize-text/SKILL.md) edits drafts and translations while preserving facts and the author's voice. On request, it checks the text with PR-CY and revises it to bring the score closer to a target or to the original text's score.
 - [project-onboarding](skills/project-onboarding/SKILL.md) explains what a repository does, traces a typical workflow and points to the files and commands to start with.
@@ -92,6 +93,7 @@ Review the generated instructions and UI prompt, then follow the [contribution g
 
 ## Example prompts
 
+- `$documentation-audit` Compare the setup guide, API reference and examples. Report discrepancies with file locations and suggested fixes.
 - `$github-release` Prepare local release notes for the next version and list any blockers. Leave GitHub unchanged.
 - `$humanize-text` Edit the attached draft in my voice. Keep all dates and measurements.
 - `$project-onboarding` Take a look at this project. Where should I start reading, and how can I check it locally?

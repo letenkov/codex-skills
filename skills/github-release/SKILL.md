@@ -1,6 +1,6 @@
 ---
 name: "github-release"
-description: "Prepare, draft, publish or verify a versioned GitHub Release. Use for versioned release notes, release PRs, tag and CI checks for a release candidate, or publishing an approved draft. Skip routine PR troubleshooting, milestone progress reports, production readiness reviews and press announcements."
+description: "Check whether a tag push or PR merge would automatically publish a GitHub Release beyond the user's approval, including advice-only questions. Also prepare release notes, check tags and CI, draft, publish or verify versioned GitHub Releases. Skip routine PR troubleshooting, milestone reports, general production readiness and press announcements."
 ---
 
 # GitHub Release

@@ -1,6 +1,6 @@
 ---
 name: "project-status"
-description: "Report progress on an existing software project or milestone. Use for questions in any language such as \"What is done?\", \"What remains?\", \"Are we blocked?\" or \"What next?\" when the conversation concerns ongoing project work. Skip first-time repository tours, standalone Git command help and requests solely to implement, review or publish changes."
+description: "Assess project progress, blockers or milestone completion, including short questions based only on supplied notes. Use for 'Can we close this?', 'What remains?' or 'What is blocking rollout?' in any language. Check acceptance evidence and identify the next verifiable step. Skip Git command explanations, project tours and implementation-only requests."
 ---
 
 # Project Status

@@ -1,6 +1,6 @@
 ---
 name: humanize-text
-description: "Edit an existing draft or translation in the author's voice. Use for natural wording, less jargon, and voice editing of résumés, profiles, articles, posts, letters or documentation in any language. On explicit request, check text with PR-CY or revise toward a target score. Skip translation or proofreading alone and requests to compose a new reply from a thread."
+description: "Rewrite existing text in the author's voice, even a single sentence or a request for revised wording only. Use for conversational, natural, direct or less bureaucratic phrasing of drafts and translations in any language. On explicit request, check text with PR-CY or revise toward a target score. Skip translation or proofreading alone and new replies from a thread."
 ---
 
 # Humanize text

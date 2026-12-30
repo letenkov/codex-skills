@@ -9,11 +9,11 @@ Write for the requested audience in the user’s preferred language. Return a dr
 
 ## Establish what happened
 
-Identify the project and the requested time frame or version. Use the active repository when clear. For a project introduction, read the relevant README and confirm the main use case in the implementation or examples. For an update, also inspect the change set and changelog. For a release, check the published version and compare it with its predecessor, accounting for reverts and later changes on the default branch.
+Identify the project and the requested time frame or version. Use the active repository when clear. For a project introduction, read the relevant README and confirm the main use case in the implementation or examples. For an update, also inspect the change set and changelog. For a release, verify its publication status and inspect the tagged version. Compare it with the preceding release when one exists. Exclude reverted work and changes introduced later on the default branch.
 
 Keep local work, merged changes, published releases, deployments and roadmap items distinct. If only supplied excerpts are available, base the draft on them and omit claims they cannot support. Explain any material uncertainty outside the copy. Ask for clarification only when the missing fact changes the central message.
 
-Use numbers only with evidence for their meaning, scope and baseline. A passing test suite does not establish a performance improvement. Avoid inventing first-person experiences, adoption, customer quotes or motives. Keep private repository details, internal links, personal data and secrets out of public drafts.
+Use numbers only with evidence for their meaning, scope and baseline. A passing test suite does not establish a performance improvement. Avoid inventing first-person experiences, adoption, customer quotes or motives. Exclude private repository details, internal links, secrets and personal data. The only exception for personal data is contact information the user explicitly supplies and requests for this post. Never extract personal contacts from commit metadata, logs or unrelated conversations.
 
 ## Choose a story and channel
 
@@ -27,6 +27,6 @@ Write one version per requested platform. If no channel is clear, provide a comp
 
 ## Deliver copy ready for review
 
-Include a requested project or release link after verifying the destination. Include requested contacts exactly as supplied for publication. Flag missing details outside the draft instead of guessing. Honor requests to omit links, including in review notes. Avoid automatic hashtags and generic engagement prompts. If a question is requested, make it easy to answer from experience.
+Include a requested project or release link after verifying the destination. Preserve approved contact details exactly. Flag missing details outside the draft instead of guessing. Honor requests to omit links, including in review notes. Avoid automatic hashtags and generic engagement prompts. If a question is requested, make it easy to answer from experience.
 
 Separate platform labels, evidence notes and validation results from the copy. For an explicit follow-up to publish, use the appropriate publishing workflow and its confirmation requirements for the exact approved text and destination.

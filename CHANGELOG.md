@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.1.0](https://github.com/letenkov/codex-skills/releases/tag/v0.1.0) - 2026-12-30
+
 ### Added
 
 - Four personal Codex skills for [editing drafts](skills/humanize-text/SKILL.md), [drafting replies](skills/reply-in-context/SKILL.md), [formatting résumés](skills/resume-formatting/SKILL.md) and [checking Threads text length](skills/threads-text-check/SKILL.md).

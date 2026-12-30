@@ -6,6 +6,7 @@
 
 - [Documentation Audit](skills/documentation-audit/SKILL.md) for cross-document consistency checks and evidence-based corrections.
 - [Project to Post](skills/project-to-post/SKILL.md) for platform-specific social drafts grounded in project sources.
+- [Session Handoff](skills/session-handoff/SKILL.md) for transferring task context, decisions and verification results to another chat or teammate.
 
 ## [0.3.0](https://github.com/letenkov/codex-skills/releases/tag/v0.3.0) - 2026-12-30
 

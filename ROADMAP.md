@@ -32,7 +32,7 @@ The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRA
 
 ## v0.7.0 — Practical testing
 
-Try each of the 11 skills on a real project task. Record the expected outcome, whether Codex opened the intended skill, what worked and what needed manual correction. Collect maintainer feedback. Keep private project details outside the repository and use synthetic examples for reproducible failures.
+Use the [practical testing matrix](evals/PRACTICAL.md) to try each of the 11 skills on a real project task. Record the expected outcome, whether Codex opened the intended skill, what worked and what needed manual correction. Collect maintainer feedback. Keep private project details outside the repository and use synthetic examples for reproducible failures.
 
 ## v0.8.0 — Fixes from practical use
 

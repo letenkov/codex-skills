@@ -1,4 +1,5 @@
 """Check the task catalog and local documentation links offline."""
+import csv
 import re
 import sys
 import unittest
@@ -26,6 +27,27 @@ class CatalogDocumentationTests(unittest.TestCase):
             self.assertTrue(outcome, row)
             seen.append(name)
         self.assertCountEqual(seen, names.keys())
+
+    def test_practical_trials_match_catalog_and_blank_log(self):
+        folder = ROOT / "evals"
+        trials = []
+        for line in (folder / "PRACTICAL.md").read_text(encoding="utf-8").splitlines():
+            if line.startswith("| P"):
+                key, skill, prompt, evidence = [part.strip() for part in line.strip("|").split("|")]
+                self.assertRegex(key, r"^P[0-9]{2}$")
+                self.assertTrue(prompt and evidence)
+                trials.append((key, skill))
+        self.assertEqual(len({key for key, _ in trials}), len(trials))
+        self.assertCountEqual([skill for _, skill in trials], catalog().keys())
+        with (folder / "practical-template.csv").open(encoding="utf-8", newline="") as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual([(r["id"], r["expected_skill"]) for r in rows], trials)
+        for row in rows:
+            self.assertEqual(row.pop("mode"), "automatic")
+            self.assertEqual(row.pop("status"), "pending")
+            for key, value in row.items():
+                if key not in ("id", "expected_skill"):
+                    self.assertEqual(value, "", key)
 
     def test_local_documentation_links(self):
         docs = [*ROOT.glob("*.md"), *(ROOT / "evals").rglob("*.md")]

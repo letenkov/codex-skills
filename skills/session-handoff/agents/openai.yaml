@@ -1,0 +1,4 @@
+interface:
+  display_name: "Session Handoff"
+  short_description: "Prepare a concise brief for the next chat or teammate"
+  default_prompt: "Use $session-handoff to prepare a brief for a new chat with the goal, decisions, verified work, open issues and next action."

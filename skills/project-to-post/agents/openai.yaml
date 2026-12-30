@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project to Post"
+  short_description: "Turn verified project changes into social drafts"
+  default_prompt: "Use $project-to-post to draft a Threads post about the latest verified project changes. Leave it unpublished."

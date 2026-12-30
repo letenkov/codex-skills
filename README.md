@@ -2,13 +2,16 @@
 
 A personal collection of skills for Codex.
 
+- [documentation-audit](skills/documentation-audit/SKILL.md) traces reader workflows across guides and checks conflicting claims, missing steps and broken links against project files.
 - [github-release](skills/github-release/SKILL.md) prepares release notes, checks the candidate commit and handles approved GitHub drafts, merges and publication.
 - [humanize-text](skills/humanize-text/SKILL.md) edits drafts and translations while preserving facts and the author's voice. On request, it checks the text with PR-CY and revises it to bring the score closer to a target or to the original text's score.
 - [project-onboarding](skills/project-onboarding/SKILL.md) explains what a repository does, traces a typical workflow and points to the files and commands to start with.
 - [project-status](skills/project-status/SKILL.md) checks progress against the agreed milestone, identifies blockers and recommends a next step based on verified work.
+- [project-to-post](skills/project-to-post/SKILL.md) turns verified project changes into drafts for Threads, LinkedIn and Telegram.
 - [readme-maintainer](skills/readme-maintainer/SKILL.md) checks README instructions, examples and links against the project and applies requested corrections.
 - [reply-in-context](skills/reply-in-context/SKILL.md) drafts replies that match the language and tone of an ongoing conversation and respect earlier agreements.
 - [resume-formatting](skills/resume-formatting/SKILL.md) prepares a two-page résumé for job applications from a master résumé and checks the text, layout, and contact details in both Word and PDF.
+- [session-handoff](skills/session-handoff/SKILL.md) prepares a brief for a new chat or teammate with decisions, verified results, outstanding work and the next step.
 - [threads-text-check](skills/threads-text-check/SKILL.md) checks the length of Threads posts and replies locally using the counting rules in `threads-mcp`, including how it counts emoji and line breaks.
 
 Each skill has its own directory under `skills/`. The `SKILL.md` file contains the instructions, and `agents/openai.yaml` controls how Codex displays the skill.
@@ -92,13 +95,16 @@ Review the generated instructions and UI prompt, then follow the [contribution g
 
 ## Example prompts
 
+- `$documentation-audit` Compare the setup guide, API reference and examples. Report discrepancies with file locations and suggested fixes.
 - `$github-release` Prepare local release notes for the next version and list any blockers. Leave GitHub unchanged.
 - `$humanize-text` Edit the attached draft in my voice. Keep all dates and measurements.
 - `$project-onboarding` Take a look at this project. Where should I start reading, and how can I check it locally?
 - `$project-status` What have we completed since the last release, what remains and what should we do next?
+- `$project-to-post` Draft a Threads post about the latest release. Ask how others solve the same problem and omit links.
 - `$readme-maintainer` Update the README examples to match the current CLI and preserve unrelated edits.
 - `$reply-in-context` Draft a reply to the latest review comment in this thread. Leave it unsent.
 - `$resume-formatting` Prepare a two-page résumé from the attached master and check the contact links.
+- `$session-handoff` Prepare a brief I can paste into a new chat. Include local changes, test results and what still needs approval.
 - `$threads-text-check` Check this draft locally and tell me how much space remains.
 
 The [résumé build guide](skills/resume-formatting/references/build.md) describes the supported Word template and the separate PDF export step. The [Threads checker](skills/threads-text-check/SKILL.md) runs locally and does not publish posts.

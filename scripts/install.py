@@ -9,6 +9,28 @@ from pathlib import Path
 from check import IGNORED, ROOT, catalog, tree
 
 
+def destination():
+    home = Path(os.environ.get("CODEX_HOME") or "~/.codex").expanduser().resolve()
+    dest = home / "skills"
+    if dest.is_symlink() or dest.is_relative_to(ROOT) or ROOT.is_relative_to(dest):
+        raise ValueError(f"Unsafe installation directory: {dest}")
+    return dest
+
+
+def changed_paths(before, after):
+    paths = before.keys() ^ after.keys()
+    paths.update(p for p in before.keys() & after.keys() if before[p] != after[p])
+    return sorted(paths)
+
+
+def move_to_backup(target):
+    folder = tempfile.mkdtemp(prefix="skill-backup-", dir=target.parent.parent)
+    backup = Path(folder) / target.name
+    target.rename(backup)
+    print(f"Backup: {backup}")
+    return backup
+
+
 def snapshot(directory):
     if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
         raise ValueError(f"Expected a directory, not a file or link: {directory}")
@@ -27,11 +49,7 @@ def install(source, target, previous, expected):
                         ignore=shutil.ignore_patterns(*IGNORED, "*.pyc", "*.pyo"))
         if snapshot(staged) != expected or snapshot(target) != previous:
             raise ValueError(f"Files changed during installation of {source.name}")
-        backup = None
-        if previous is not None:
-            backup = Path(tempfile.mkdtemp(prefix="skill-backup-", dir=home)) / source.name
-            target.rename(backup)
-            print(f"Backup: {backup}")
+        backup = move_to_backup(target) if previous is not None else None
         try:
             staged.rename(target)
             if snapshot(target) != expected:
@@ -55,10 +73,7 @@ def main():
     skills = catalog()
     if not args.all and args.name not in skills:
         parser.error(f"Unknown skill: {args.name}")
-    home = Path(os.environ.get("CODEX_HOME") or "~/.codex").expanduser().resolve()
-    dest = home / "skills"
-    if dest.is_symlink() or dest.is_relative_to(ROOT) or ROOT.is_relative_to(dest):
-        raise ValueError(f"Unsafe installation directory: {dest}")
+    dest = destination()
     pending = []
     for source in skills.values() if args.all else [skills[args.name]]:
         target = dest / source.name
@@ -69,9 +84,8 @@ def main():
         if previous is None:
             print(f"New: {target}")
         else:
-            changed = previous.keys() ^ expected.keys()
-            changed.update(k for k in previous.keys() & expected.keys() if previous[k] != expected[k])
-            print(f"Different: {target} ({', '.join(map(str, sorted(changed)))})")
+            changed = changed_paths(previous, expected)
+            print(f"Different: {target} ({', '.join(map(str, changed))})")
         pending.append((source, target, previous, expected))
     if args.dry_run:
         return

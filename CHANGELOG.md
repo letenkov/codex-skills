@@ -6,7 +6,11 @@
 
 - A skill evaluation protocol with 33 synthetic scenarios covering all 11 skills.
 - Offline scenario validation, prompt export and scoring of reviewed observations.
-- An opt-in Codex CLI runner for development cases and a reviewed 11-case pilot.
+- An opt-in Codex CLI runner with separate development and control runs, a reviewed 11-case pilot and a 22-case control report.
+
+### Changed
+
+- Clarified README review scope, concrete uses for announced features and planning for paired résumé files.
 
 ## [0.4.0](https://github.com/letenkov/codex-skills/releases/tag/v0.4.0) - 2026-12-30
 

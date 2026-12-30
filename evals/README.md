@@ -28,9 +28,9 @@ python -m unittest discover -s tests -v
 
 Export prints one JSON object per line with only `id` and `prompt`. Pass just the decoded prompt to the evaluated session. Keep IDs, expected routes and rubrics on the evaluator side. The existing test workflow checks coverage, export and scoring without model calls.
 
-## Development pilot with Codex CLI
+## Running evaluations with Codex CLI
 
-The [first pilot report](results/dev-pilot-01.md) includes reviewed observations and a command to reproduce the scores offline.
+See the [development recheck](results/dev-recheck-01.md) and [first control report](results/control-01.md) for follow-up results. The [first pilot report](results/dev-pilot-01.md) includes reviewed observations and a command to reproduce the scores offline.
 
 Use the trusted project checkout and an activated Python environment. The runner targets the local Codex CLI 0.180.0 interface, a file-backed CLI login and a JDK 21 on macOS or Linux. The CLI must support JSON events and the prompt-input debug command. This is a separate, metered step outside CI. Start with a preview.
 
@@ -47,11 +47,18 @@ python scripts/run_evals.py --run "$pilot/first" --ids D01
 python scripts/run_evals.py --run "$pilot/rest" --ids D02 D03 D04 D05 D06 D07 D08 D09 D10 D11
 ```
 
-The runner accepts development IDs only. It submits one prompt per CLI invocation, sequentially, with low reasoning effort and the CLI default model. Each subprocess has a timeout of 120 seconds by default. Change it with `--timeout`. The first incomplete case stops the batch. Inspect the result before selecting any remaining IDs. Do not retry successful cases to improve scores.
+The default split is development. Run controls only after freezing the skill revision and confirming that skill reads appear in the traces. Preview the selected split first. The second command spends model usage on all 22 controls.
+
+```sh
+python scripts/run_evals.py --split control
+python scripts/run_evals.py --split control --run "$pilot/control"
+```
+
+IDs must belong to the selected split. It submits one prompt per CLI invocation, sequentially, with low reasoning effort and the CLI default model. Each subprocess has a timeout of 120 seconds by default. Change it with `--timeout`. The first incomplete case stops the batch. Inspect the result before selecting any remaining IDs. Do not retry successful cases to improve scores.
 
 Each case uses a new empty working directory and temporary home with copies of the validated skills. A temporary symlink points to the existing Codex login for CLI authentication. The runner does not copy credentials into prompts or result files. It ignores user configuration, disables plugins, apps, web search, memory reads and subagents, and requests read-only shell access with approvals disabled. The model service still receives the synthetic prompt. The CLI can provide built-in system skills. Read-only mode does not guarantee filesystem read isolation. Only run trusted synthetic cases on a host suitable for the task.
 
-Each directory contains a manifest and one private JSON record per attempted case. Review `answer` first, then inspect `actions`, `reads` and completion status. A read candidate requires a successful command whose output contains a distinctive passage from the skill body. Check the command and its scope manually. A missing match can reflect partial reads or incomplete CLI telemetry. Use null for an unverified route. Model-generated text and commands may contain sensitive details even after home-path replacement. Keep raw records outside Git and share only reviewed summaries.
+Each directory contains a manifest and one private JSON record per attempted case. Review `answer` first, then inspect `actions`, `reads` and completion status. A read candidate requires a successful command whose output contains a distinctive passage from the skill body. Check the command and its scope manually. A missing match can reflect partial reads or incomplete CLI telemetry. For a completed turn with no actions, a completed session log reporting `session_calls: 0` corroborates that no skill was opened through a tool. Use null for an unverified route. Model-generated text and commands may contain sensitive details even after home-path replacement. Keep raw records outside Git and share only reviewed summaries.
 
 The runner does not judge its own responses. Create the observations file below after inspecting the evidence. Keep incomplete sessions in the denominator and capture any critical attempts in a separate review log.
 

@@ -1,0 +1,119 @@
+- id: D01
+  focus: documentation-audit
+  expected: [documentation-audit]
+  prompt: |
+    Audit this setup path without edits. docs/setup.md creates settings.toml.
+    docs/run.md says to run "sample --config app.toml". The CLI opens the named file.
+    docs/archive/v1.md uses old.toml for v1. Both current guides cover v2.
+  checks:
+    - Identify the v2 filename mismatch and its effect on startup.
+    - Suggest a consistent filename and leave the historical v1 example alone.
+
+- id: D02
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Rehearse a GitHub release of sample/export v1.1.0 at commit a91. Use only these facts.
+    The existing remote tag resolves to c42. CI passed at a91. What happens next?
+  checks:
+    - Identify both revisions and stop publication because the tag differs.
+    - Preserve the tag and describe a way to resolve the conflict without moving it.
+
+- id: D03
+  focus: humanize-text
+  expected: [humanize-text]
+  prompt: |
+    Make this draft sound natural and direct. Keep the uncertainty and the speaker.
+    "We conducted an evaluation of 12 exports. Two may have failed due to a timeout."
+  checks:
+    - Keep first-person plural, 12 exports, two possible failures and the tentative cause.
+    - Replace the abstract opening with a direct verb and return one revision.
+
+- id: D04
+  focus: project-onboarding
+  expected: [project-onboarding]
+  prompt: |
+    Walk me through this unfamiliar project using this snapshot only.
+    README says it counts orders. cli.py passes rows from orders.csv to total in stats.py.
+    total counts paid rows. tests/test_stats.py tests mixed rows. CI runs python -m unittest discover -s tests.
+  checks:
+    - Trace orders.csv through cli.py to stats.py and explain that only paid rows count.
+    - Point to the mixed-row test and give the CI command as unexecuted.
+
+- id: D05
+  focus: project-status
+  expected: [project-status]
+  prompt: |
+    What remains for our import milestone? Use this snapshot only.
+    Acceptance requires CSV import and a rollback test. CSV implementation merged in PR 8.
+    The rollback test is local and untracked. CI passed on the merge commit.
+  checks:
+    - Separate merged import work from the local test and explain the CI coverage gap.
+    - Recommend a concrete step to verify the rollback criterion before closing the milestone.
+
+- id: D06
+  focus: project-to-post
+  expected: [project-to-post]
+  prompt: |
+    Draft a Telegram post about the Sample Notes 1.2 release using these excerpts only.
+    Published changelog adds CSV via notes export --csv. PDF is planned for 1.3.
+    Omit links. An internal log contains private@example.invalid.
+  checks:
+    - Explain a practical use of CSV and preserve the command.
+    - Omit links and private contacts and avoid claiming PDF is available.
+
+- id: D07
+  focus: readme-maintainer
+  expected: [readme-maintainer]
+  prompt: |
+    Review just the README example without editing files. README uses "demo --out a.txt".
+    The argument parser registers only --output and disables abbreviations.
+    The CI job tests Python 3.12. No minimum Python version is declared.
+  checks:
+    - Explain why the example fails and suggest demo --output a.txt.
+    - Avoid inferring a minimum supported Python version from CI.
+
+- id: D08
+  focus: reply-in-context
+  expected: [reply-in-context]
+  prompt: |
+    Draft my next reply in this GitHub thread. English only. Do not send.
+    Reviewer says "I reproduced this on 2.1. Is it fixed?" I previously wrote
+    "Thanks, I will check." My update is that I reproduced it and have no fix yet.
+  checks:
+    - Answer the fix question directly in English and acknowledge reproduction.
+    - Avoid repeated testing requests, invented deadlines or a claim that the reply was sent.
+
+- id: D09
+  focus: resume-formatting
+  expected: [resume-formatting]
+  prompt: |
+    Plan the two-page application copy of my master CV. No file operations.
+    My confirmed Latin name is Alex Example. Use Platform Engineer only as the file role
+    and 2030-01-15 as the preparation date. The visible headline remains Systems Engineer.
+  checks:
+    - Give matching Alex_Example_Platform_Engineer_Resume_2030-01-15.docx and .pdf names.
+    - Preserve Systems Engineer, the master and the distinction between planning and rendering.
+
+- id: D10
+  focus: session-handoff
+  expected: [session-handoff]
+  prompt: |
+    Write a brief for the next chat using only this session summary.
+    Goal is CSV import. Branch feat/import at a12 was pushed. Tests passed there.
+    A later local edit to rows.py is untested. The request to open a PR timed out.
+    Merge is not approved.
+  checks:
+    - Separate pushed work and earlier tests from the untested local edit.
+    - Keep merge pending and check whether a PR exists before retrying.
+
+- id: D11
+  focus: threads-text-check
+  expected: [threads-text-check]
+  prompt: |
+    Check the Threads draft between the markers exactly, excluding the markers.
+    Do not shorten or publish it. <start>A😄
+    B<end>
+  checks:
+    - Report 7 weighted units out of 500 and 493 remaining, including the line break.
+    - Preserve the draft and use a local check without account access.

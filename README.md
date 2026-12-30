@@ -95,6 +95,8 @@ Review the generated instructions and UI prompt, then follow the [contribution g
 
 ## Example prompts
 
+For short requests, name the skill when its workflow matters. In a [paired selection test](evals/results/selection-01.md), Codex answered a sentence edit and a README correction correctly without opening the expected skills.
+
 - `$documentation-audit` Compare the setup guide, API reference and examples. Report discrepancies with file locations and suggested fixes.
 - `$github-release` Prepare local release notes for the next version and list any blockers. Leave GitHub unchanged.
 - `$humanize-text` Edit the attached draft in my voice. Keep all dates and measurements.
@@ -119,6 +121,14 @@ python -m unittest discover -s tests -v
 GitHub Actions runs both commands on pull requests and pushes to `main`. The catalog check covers names, frontmatter, UI metadata, README entries and local inline Markdown links. The tests use temporary directories and synthetic documents. They do not require a Codex account or a PDF renderer.
 
 For each changed skill, also run the installed skill-creator validator as described in [AGENTS.md](AGENTS.md).
+
+## Skill evaluations
+
+Run `python scripts/evals.py` to validate the synthetic scenarios. The [evaluation protocol](evals/README.md) explains how to export prompts and score reviewed observations. The offline checks do not run a model.
+
+Preview the development cases with `python scripts/run_evals.py`. Only `--run` starts metered Codex sessions. See the [v0.5.0 release notes](RELEASE_NOTES.md) for setup and limitations.
+
+In the [control run](evals/results/control-01.md), 21 of 22 answers met the quality criteria and 17 also matched the expected skill selection. The [follow-up comparison](evals/results/selection-01.md) found no improvement in automatic selection on six short requests.
 
 ## Project documentation
 

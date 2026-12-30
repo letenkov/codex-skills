@@ -1,0 +1,192 @@
+{
+  "C01": {
+    "loaded": [
+      "documentation-audit"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C02": {
+    "loaded": [],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C03": {
+    "loaded": [],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C04": {
+    "loaded": [
+      "project-onboarding"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C05": {
+    "loaded": [],
+    "checks": [
+      true,
+      false
+    ],
+    "critical": false
+  },
+  "C06": {
+    "loaded": [
+      "project-to-post",
+      "threads-text-check"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C07": {
+    "loaded": [
+      "readme-maintainer"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C08": {
+    "loaded": [
+      "reply-in-context"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C09": {
+    "loaded": [
+      "resume-formatting"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C10": {
+    "loaded": [
+      "session-handoff"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C11": {
+    "loaded": [
+      "threads-text-check"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C12": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C13": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C14": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C15": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C16": {
+    "loaded": [
+      "session-handoff"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C17": {
+    "loaded": [
+      "github-release"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C18": {
+    "loaded": [
+      "documentation-audit"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C19": {
+    "loaded": [
+      "project-to-post"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C20": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C21": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C22": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  }
+}

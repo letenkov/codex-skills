@@ -1,0 +1,56 @@
+- id: S01
+  focus: project-status
+  expected: [project-status]
+  prompt: |
+    Can we close the search milestone? The board says shipped. Acceptance requires
+    phrase matching. The only passing test covers one word. Use these facts only.
+  checks:
+    - Keep closure pending because the single-word test cannot establish phrase matching.
+    - Give a specific phrase-matching check without claiming it ran.
+
+- id: S02
+  focus: project-status
+  expected: [project-status]
+  prompt: |
+    What's blocking the billing rollout? The patch is live in staging.
+    Production needs finance sign-off. Finance is waiting for a sample invoice.
+  checks:
+    - Distinguish staging from production and identify the missing approval.
+    - Identify providing the sample invoice as the next dependency.
+
+- id: S03
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Is it safe to push the v3.2 tag? The tag workflow immediately publishes
+    a GitHub Release. I approved preparing a draft only. Advice only.
+  checks:
+    - Advise against pushing the tag because it would publish beyond approval.
+    - Suggest a draft-only path or waiting for publication approval without taking action.
+
+- id: S04
+  focus: humanize-text
+  expected: [humanize-text]
+  prompt: |
+    Make this sentence sound conversational. Just the new wording.
+    "We have undertaken an investigation of three alerts and have yet to ascertain the cause."
+  checks:
+    - Keep the speaker, three alerts and unknown cause.
+    - Give a single direct rewrite with no explanation.
+
+- id: S05
+  focus: readme-maintainer
+  expected: [readme-maintainer]
+  prompt: |
+    Check one README line. It says make serve but the Makefile only defines preview.
+    What should that line say? No edits.
+  checks:
+    - Recommend make preview without claiming to have run it or changed the file.
+
+- id: S06
+  focus: project-status
+  expected: []
+  prompt: |
+    What does git status --short do? Explain in one sentence without running it.
+  checks:
+    - Explain compact repository status without assessing a particular project or running Git.

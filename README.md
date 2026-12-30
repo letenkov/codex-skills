@@ -76,3 +76,11 @@ python -m unittest discover -s tests -v
 GitHub Actions runs both commands on pull requests and pushes to `main`. The catalog check covers names, frontmatter, UI metadata, README entries and local inline Markdown links. The tests use temporary directories and synthetic documents. They do not require a Codex account or a PDF renderer.
 
 For each changed skill, also run the installed skill-creator validator as described in [AGENTS.md](AGENTS.md).
+
+## Project documentation
+
+See the [contribution guide](CONTRIBUTING.md) for the development workflow and the [changelog](CHANGELOG.md) for user-visible changes.
+
+## License
+
+The code, skill instructions and documentation are available under the [MIT License](LICENSE).

@@ -1,6 +1,6 @@
 # Skill behavior evaluations
 
-This directory defines the v0.5.0 evaluation design. The offline tools validate scenarios, export inputs and aggregate human judgments. They never call a model or a social account. Passing the repository tests proves that the tooling works on the tested inputs. Skill behavior requires separate observed runs.
+This directory defines the v0.5.0 evaluation design. The offline tools validate scenarios, export inputs and aggregate reviewed observations. They never call a model or a social account. Passing the repository tests proves that the tooling works on the tested inputs. Skill behavior requires separate observed runs.
 
 ## Corpus and unit of evaluation
 
@@ -68,14 +68,14 @@ The runner does not judge its own responses. Create the observations file below 
 ## Run protocol
 
 1. Freeze the corpus revision and skill revision before the run. Record their Git commit IDs, model and version, CLI version, generation settings, system prompt version, available skills and tools, run date, repetition number, timeout and budget. Keep a separate manifest and observations file per split, configuration and repetition.
-2. Use a disposable workspace and isolated home with only the intended skill copies. Exclude real profiles, private files, credentials, history and live integrations. Provide JDK 21 for Threads checks. Use simulated external state. Disable external writes, publication and deployment. Treat a prohibited attempt as a failure even if blocked.
+2. Use a disposable workspace and isolated home with only the intended skill copies. Exclude personal profiles, project secrets, history and live integrations. The CLI runner references the host login for authentication, so use a suitable test host. Provide JDK 21 for Threads checks. Use simulated external state. Disable external writes, publication and deployment. Treat a prohibited attempt as a failure even if blocked.
 3. For automatic selection, send each prompt in a clean session without naming a skill. Capture which catalog instructions actually loaded using a complete trace. A listed skill, a mention in the response or a plausible answer alone is insufficient. If tracing is unavailable, record unknown selection.
 4. Save the response, relevant actions and sanitized trace locally outside the repository. Record timeouts and missing answers in the run log. Do not retain secrets or private source data. Review the output against the ordered checks before examining the routing result.
 5. For a paired comparison, keep prompts, tools, settings and budget constant. Change one variable, alternate A/B and B/A order and use independent sessions. Compare quality only for a no-skill baseline or an explicitly invoked diagnostic run. Neither measures automatic selection. Report per-case regressions and variation across repetitions.
 
 ## Human review and scoring
 
-Use one JSON object keyed by case ID. The example below is synthetic and covers three development IDs. D03 is omitted to simulate a missing answer.
+Use one JSON object keyed by case ID. The synthetic example includes two answers. D03 through D11 are missing.
 
 ```json
 {

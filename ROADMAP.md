@@ -22,9 +22,9 @@ The [documentation and communication release](https://github.com/letenkov/codex-
 
 Task decomposition, decision records and résumé tailoring remain candidates if existing skills leave a gap.
 
-## v0.5.0 — Behavior evaluations
+## v0.5.0 — Behavior evaluations (in preparation)
 
-Build a repeatable set of positive and out-of-scope requests. Record expected behavior, observed results and failures separately from script tests. Include cases for factual accuracy, private data and publication consent.
+The [release notes](RELEASE_NOTES.md) cover 39 scenarios, the offline scorer and the optional CLI runner. The [first control run](evals/results/control-01.md) passed 17/22 overall. The 22/22 target remains open. Track missed skill reads separately from answer quality and check new descriptions on fresh examples.
 
 ## v1.0.0 — Stable collection
 

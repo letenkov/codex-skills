@@ -126,7 +126,9 @@ For each changed skill, also run the installed skill-creator validator as descri
 
 Run `python scripts/evals.py` to validate the synthetic scenarios. The [evaluation protocol](evals/README.md) explains how to export prompts and score reviewed observations. The offline checks do not run a model.
 
-Preview the development cases with `python scripts/run_evals.py`. Only `--run` starts metered Codex sessions. See the [first development pilot](evals/results/dev-pilot-01.md) for results and limitations.
+Preview the development cases with `python scripts/run_evals.py`. Only `--run` starts metered Codex sessions. See the [v0.5.0 release notes](RELEASE_NOTES.md) for setup and limitations.
+
+In the [control run](evals/results/control-01.md), 21 of 22 answers met the quality criteria and 17 also matched the expected skill selection. The [follow-up comparison](evals/results/selection-01.md) found no improvement in automatic selection on six short requests.
 
 ## Project documentation
 

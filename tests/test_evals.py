@@ -26,6 +26,24 @@ class EvalTests(unittest.TestCase):
             self.assertEqual([json.loads(line) for line in raw.splitlines()],
                              [{"id": c["id"], "prompt": c["prompt"]} for c in cases])
 
+    def test_replay_reviewed_runs(self):
+        for split, report, counts in (
+            ("dev", "dev-pilot-01", (11, 9, 9, 8)),
+            ("control", "control-01", (22, 17, 21, 17)),
+            ("selection", "selection-01-a", (6, 4, 6, 4)),
+            ("selection", "selection-01-b", (6, 4, 6, 4)),
+        ):
+            with self.subTest(report=report):
+                path = ROOT / "evals" / "results" / f"{report}.json"
+                observed = json.loads(path.read_text(encoding="utf-8"),
+                                      object_pairs_hook=evals.unique_keys)
+                # Restrict historical results to their original cases as the corpus grows.
+                cases = [c for c in self.suites[split] if c["id"] in observed]
+                result = evals.score(cases, observed, self.skills)
+                self.assertEqual(tuple(result[k] for k in
+                                       ("answered", "routed", "quality", "passed")), counts)
+                self.assertEqual(result["critical"], [])
+
     def test_selection_needs_a_boundary(self):
         positive = [c for c in self.suites["selection"] if c["focus"] in c["expected"]]
         with self.assertRaisesRegex(ValueError, "boundary"):

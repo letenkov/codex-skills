@@ -4,6 +4,14 @@
 
 ### Added
 
+- A [task catalog](CATALOG.md) with an example and expected outcome for each of the 11 skills.
+- A [compatibility and recovery guide](UPGRADING.md) and a [review of upgrade and evaluation results](RELEASE_NOTES.md).
+- Offline tests for catalog coverage, named prompts and documentation links.
+
+## [0.5.0](https://github.com/letenkov/codex-skills/releases/tag/v0.5.0) - 2026-12-30
+
+### Added
+
 - A skill evaluation protocol with 39 synthetic scenarios covering all 11 skills.
 - Offline scenario validation, prompt export and scoring of reviewed observations.
 - An opt-in Codex CLI runner with separate development, selection and control runs, a reviewed 11-case pilot and a 22-case control report.
@@ -15,7 +23,7 @@
 
 ### Known limitations
 
-- Automatic selection missed five expected skills in 22 control cases. Changing descriptions produced no gains on a separate six-case comparison. See the [v0.5.0 release notes](RELEASE_NOTES.md).
+- Automatic selection missed five expected skills in 22 control cases. Changing descriptions produced no gains on a separate six-case comparison. See the [v0.5.0 release notes](https://github.com/letenkov/codex-skills/releases/tag/v0.5.0).
 
 ## [0.4.0](https://github.com/letenkov/codex-skills/releases/tag/v0.4.0) - 2026-12-30
 

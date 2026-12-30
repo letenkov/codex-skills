@@ -9,7 +9,7 @@ Start with the [skill catalog and setup instructions](README.md) and the [reposi
 3. Explain when to use the skill in `description`. Keep the instructions focused. Put optional detail in linked references and include scripts only when needed.
 4. Set `display_name`, `short_description` and `default_prompt` under `interface` in `agents/openai.yaml`. Mention the exact skill in the prompt, for example `$reply-in-context`.
 5. Add a development case and both a positive and a boundary control case for each new skill. Follow the [evaluation protocol](evals/README.md) and run `python scripts/evals.py`.
-6. Link the skill from the README using its directory name as the link text. Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased).
+6. Add a row to the [task catalog](CATALOG.md) with a synthetic prompt and expected result. Link the skill from the README using its directory name as the link text. Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased).
 
 Write project content in English. Use synthetic examples and fixtures. Keep personal documents, private messages, credentials, local paths and backups out of commits and test output shared in pull requests.
 

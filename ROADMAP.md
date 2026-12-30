@@ -12,9 +12,9 @@ Four personal skills, catalog validation, installation with backups, automated t
 
 The isolated tests cover creation, installation, local edits, comparison, removal and recovery while preserving unrelated skills. Generated examples passed both the catalog and skill-creator validators.
 
-## v0.3.0 — Project and GitHub workflows
+## v0.3.0 — Released
 
-Evaluate project onboarding, status reports, release preparation and README maintenance. Check existing skills for overlap. Start with one project and verify every reported change against its source. Keep publication separate from preparation.
+[Project and GitHub workflows](https://github.com/letenkov/codex-skills/releases/tag/v0.3.0) adds four skills for exploring a repository, checking milestone progress, preparing and publishing GitHub releases, and maintaining README files.
 
 ## v0.4.0 — Documentation and communication
 

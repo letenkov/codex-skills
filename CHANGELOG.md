@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.3.0](https://github.com/letenkov/codex-skills/releases/tag/v0.3.0) - 2026-12-30
+
 ### Added
 
 - [GitHub Release](skills/github-release/SKILL.md) for staged preparation, merge and publication with tag, CI and asset verification.

@@ -1,6 +1,6 @@
 # Codex Skills v0.6.0 — Skill catalog and upgrade guide
 
-This candidate documents how to choose, install and recover the same 11 personal skills shipped in v0.5.0. The skill files and management commands are unchanged.
+This release documents how to choose, install and recover the same 11 personal skills shipped in v0.5.0. The skill files and management commands are unchanged.
 
 ## Start with a task
 
@@ -10,7 +10,7 @@ The [skill catalog](CATALOG.md) pairs each workflow with a sample request and an
 
 Existing v0.5.0 installations need no migration. Use the [compatibility and recovery guide](UPGRADING.md) to compare your files, review independent edits and restore earlier copies.
 
-An isolated rehearsal installed v0.4.0, updated to v0.5.0 and compared the result with this candidate. Seven skills received backups. All 11 installed copies matched the candidate byte for byte. Restoring the previous copies reproduced the v0.4.0 skill files. A separate local edit was recoverable and an unrelated installation stayed intact.
+An isolated rehearsal installed v0.4.0, updated to v0.5.0 and compared the result with v0.6.0. Seven skills received backups. All 11 installed copies matched the v0.6.0 files byte for byte. Restoring the previous copies reproduced the v0.4.0 skill files. A separate local edit was recoverable and an unrelated installation stayed intact.
 
 ## Evaluation review
 

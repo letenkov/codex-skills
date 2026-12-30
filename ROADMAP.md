@@ -26,9 +26,9 @@ Task decomposition, decision records and résumé tailoring remain candidates if
 
 The [behavior evaluation release](https://github.com/letenkov/codex-skills/releases/tag/v0.5.0) covers 39 scenarios, the offline scorer and the optional CLI runner. The [first control run](evals/results/control-01.md) passed 17/22 overall. The 22/22 target remains open. Track missed skill reads separately from answer quality and check new descriptions on fresh examples.
 
-## v0.6.0 — Skill catalog and upgrade guide (in preparation)
+## v0.6.0 — Skill catalog and upgrade guide
 
-The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRADING.md) covers existing installations and rollback. The [candidate notes](RELEASE_NOTES.md) record the recovery rehearsal and review the known selection misses.
+The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRADING.md) covers existing installations and rollback. The [release notes](RELEASE_NOTES.md) record the recovery rehearsal and review the known selection misses.
 
 ## v0.7.0 — Practical testing
 

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Planned for [v0.6.0](RELEASE_NOTES.md). The collection remains in the 0.x series while the maintainer tests the skills on real projects.
+## [0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) - 2026-12-30
 
 ### Added
 

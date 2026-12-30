@@ -10,3 +10,69 @@ A personal collection of skills for Codex.
 Each skill has its own directory under `skills/`. The `SKILL.md` file contains the instructions, and `agents/openai.yaml` controls how Codex displays the skill.
 
 This repository is the source of truth. Changes here do not automatically update the installed copies in `~/.codex/skills/`.
+
+## Setup
+
+Use Python 3.12 and a JDK 21 with both `java` and `javac` on your PATH. The validator and installer need only Python and PyYAML. The full test suite also uses python-docx, pypdf and the JDK.
+
+Run these commands in a macOS or Linux shell. If you already have a checkout, start in its root directory and skip the first two commands.
+
+```sh
+git clone https://github.com/letenkov/codex-skills.git
+cd codex-skills
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python scripts/check.py
+```
+
+## Install and update
+
+Preview the changes, then choose one skill or the whole collection.
+
+```sh
+python scripts/install.py --all --dry-run
+python scripts/install.py humanize-text
+python scripts/install.py --all
+```
+
+The installer validates the catalog and compares files under `${CODEX_HOME:-$HOME/.codex}/skills/`. It skips identical copies and leaves unrelated skills alone. A dry run lists new, unchanged and different skills without writing to the destination. If any selected copy differs, the default command stops before installing anything.
+
+Review the reported files and merge any changes you want to keep into the repository first. To replace a particular installed copy, run:
+
+```sh
+python scripts/install.py humanize-text --update
+```
+
+Each replacement moves the previous directory to a unique `skill-backup-*/<skill-name>` under the Codex home directory. Save the printed path. The installer verifies the new files and restores the previous directory if verification fails. Updates run one skill at a time. Earlier successful installs remain in place if a later one fails.
+
+To restore a backup manually, move the current skill outside the skills directory, then move the saved directory back. For example, set `BACKUP` to the exact path printed for `humanize-text` before running:
+
+```sh
+home_dir="${CODEX_HOME:-$HOME/.codex}"
+target="$home_dir/skills/humanize-text"
+test -d "${BACKUP:?Set BACKUP to the saved skill directory}" &&
+  saved=$(mktemp -d "$home_dir/skill-before-restore-XXXXXXXX") &&
+  mv "$target" "$saved/" &&
+  mv "$BACKUP" "$target"
+```
+
+## Example prompts
+
+- `$humanize-text` Edit the attached draft in my voice. Keep all dates and measurements.
+- `$reply-in-context` Draft a reply to the latest review comment in this thread. Leave it unsent.
+- `$resume-formatting` Prepare a two-page résumé from the attached master and check the contact links.
+- `$threads-text-check` Check this draft locally and tell me how much space remains.
+
+The [résumé build guide](skills/resume-formatting/references/build.md) describes the supported Word template and the separate PDF export step. The [Threads checker](skills/threads-text-check/SKILL.md) runs locally and does not publish posts.
+
+## Development checks
+
+```sh
+python scripts/check.py
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs both commands on pull requests and pushes to `main`. The catalog check covers names, frontmatter, UI metadata, README entries and local inline Markdown links. The tests use temporary directories and synthetic documents. They do not require a Codex account or a PDF renderer.
+
+For each changed skill, also run the installed skill-creator validator as described in [AGENTS.md](AGENTS.md).

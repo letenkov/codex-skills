@@ -16,9 +16,11 @@ The isolated tests cover creation, installation, local edits, comparison, remova
 
 [Project and GitHub workflows](https://github.com/letenkov/codex-skills/releases/tag/v0.3.0) adds four skills for exploring a repository, checking milestone progress, preparing and publishing GitHub releases, and maintaining README files.
 
-## v0.4.0 — Documentation and communication
+## v0.4.0 — Released
 
-Prioritize documentation audits, source-based project posts and session handoffs. Consider task decomposition, decision records and résumé tailoring if existing skills leave a gap. Test with synthetic inputs and review drafts before sending.
+The [documentation and communication release](https://github.com/letenkov/codex-skills/releases/tag/v0.4.0) adds three skills for auditing documentation, drafting social posts from project sources and handing work over to another chat or teammate.
+
+Task decomposition, decision records and résumé tailoring remain candidates if existing skills leave a gap.
 
 ## v0.5.0 — Behavior evaluations
 

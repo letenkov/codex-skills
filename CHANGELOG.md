@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.4.0](https://github.com/letenkov/codex-skills/releases/tag/v0.4.0) - 2026-12-30
+
 ### Added
 
 - [Documentation Audit](skills/documentation-audit/SKILL.md) for cross-document consistency checks and evidence-based corrections.

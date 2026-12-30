@@ -17,7 +17,7 @@ def main():
     source = args.backup.expanduser().absolute()
     folder = source.parent
     if (source.name not in catalog() or not folder.name.startswith("skill-backup-")
-            or folder.is_symlink() or folder.parent != dest.parent):
+            or folder.is_symlink() or folder.parent.resolve() != dest.parent):
         parser.error("Select a personal skill backup from list.py --backups")
     expected = snapshot(source)
     if expected is None:

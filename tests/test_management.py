@@ -90,6 +90,17 @@ class ManagementTests(unittest.TestCase):
         self.assertEqual({p.read_text() for p in self.home.glob("skill-backup-*/*/SKILL.md")},
                          {"First edit", "Second edit"})
 
+    def test_restore_through_home_alias(self):
+        name = "humanize-text"
+        self.cli("install", name)
+        self.cli("uninstall", name)
+        backup, = self.home.glob("skill-backup-*/*")
+        alias = self.base / "alias"
+        alias.symlink_to(self.home, target_is_directory=True)
+        self.cli("restore", alias / backup.relative_to(self.home))
+        self.assertEqual((self.skills / name / "SKILL.md").read_bytes(),
+                         (backup / "SKILL.md").read_bytes())
+
     def test_invalid_paths(self):
         self.cli("uninstall", ".system", code=2)
         self.cli("restore", self.root / "skills/humanize-text", code=2)

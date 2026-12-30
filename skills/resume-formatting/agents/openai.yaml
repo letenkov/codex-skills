@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Formatting"
+  short_description: "Turn a master CV into a verified two-page DOCX and PDF"
+  default_prompt: "Use $resume-formatting to prepare a two-page résumé from my master CV, preserving the approved wording and checking both Word and PDF."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Threads Text Check"
+  short_description: "Check Threads MCP length including emoji before posting"
+  default_prompt: "Use $threads-text-check to check my Threads draft locally and suggest a shorter version if needed."

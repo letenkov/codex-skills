@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reply in Context"
+  short_description: "Match the language, tone, and format of an existing thread"
+  default_prompt: "Use $reply-in-context to read the conversation and draft a reply in my style."

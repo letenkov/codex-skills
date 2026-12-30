@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humanize Text"
+  short_description: "Polish drafts and translations in the author's voice"
+  default_prompt: "Use $humanize-text to make this draft or translation sound natural while preserving facts, voice and formatting."

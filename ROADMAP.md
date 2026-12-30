@@ -6,17 +6,11 @@ The [changelog](CHANGELOG.md) records shipped changes. The milestones below desc
 
 Four personal skills, catalog validation, installation with backups, automated tests and GitHub Actions. See the [first release](https://github.com/letenkov/codex-skills/releases/tag/v0.1.0).
 
-## v0.2.0 — Manage local skills
+## v0.2.0 — Released
 
-Finish the management tools before expanding the catalog.
+[Local skill management](https://github.com/letenkov/codex-skills/releases/tag/v0.2.0) adds installation status, file comparisons, uninstall with backups, recovery and skill templates.
 
-- List repository skills and distinguish missing, matching and modified installations.
-- Compare installed files with the repository, including added, removed and binary files.
-- Uninstall a selected personal skill into a backup. Restore a specific backup without losing a newer local edit.
-- Generate a skill directory, UI metadata and README entry from a template without overwriting existing work.
-- Document and test previews, error cases and recovery with a temporary Codex home.
-
-Acceptance requires a complete create, install, edit, compare, uninstall and restore cycle. Verify that unrelated skills and system directories stay unchanged and that a generated example passes both validators. Run the existing tests before release.
+The isolated tests cover creation, installation, local edits, comparison, removal and recovery while preserving unrelated skills. Generated examples passed both the catalog and skill-creator validators.
 
 ## v0.3.0 — Project and GitHub workflows
 

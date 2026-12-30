@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Onboarding"
+  short_description: "Explore a repository and find where to start"
+  default_prompt: "Use $project-onboarding to explain this project, trace one workflow and show me where to start."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Release"
+  short_description: "Prepare and verify a staged GitHub release"
+  default_prompt: "Use $github-release to prepare the next release locally and show me the checks and proposed notes before any remote changes."

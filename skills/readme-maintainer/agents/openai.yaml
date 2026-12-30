@@ -1,0 +1,4 @@
+interface:
+  display_name: "README Maintainer"
+  short_description: "Check and update README claims against project files"
+  default_prompt: "Use $readme-maintainer to check the README against the current checkout and report discrepancies without editing files."

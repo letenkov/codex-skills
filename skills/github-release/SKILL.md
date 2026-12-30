@@ -1,6 +1,6 @@
 ---
 name: "github-release"
-description: "Prepare, draft, publish or verify a versioned GitHub Release. Use for release notes tied to a repository version, release PRs, tag and CI checks, or publishing an approved draft. Skip routine commits, general project status, production readiness reviews and press announcements."
+description: "Prepare, draft, publish or verify a versioned GitHub Release. Use for versioned release notes, release PRs, tag and CI checks for a release candidate, or publishing an approved draft. Skip routine PR troubleshooting, milestone progress reports, production readiness reviews and press announcements."
 ---
 
 # GitHub Release
@@ -11,7 +11,8 @@ Identify the repository, requested version, target and authorized actions. Answe
 
 Treat preparation, remote draft creation, merge and publication as distinct actions. A short confirmation applies to the specific preceding proposal. Honor explicit combined approval without asking again. If the target or intended action is unclear, finish safe preparation and ask a focused question before the uncertain step.
 
-- For a status check or rehearsal, inspect and report without writes. For notes only, return the text.
+- For a publication status check, read the release for the requested tag and report whether it is a draft, prerelease or published stable release. Distinguish missing access from a missing release. Stop there unless the user requested further verification.
+- For a rehearsal, inspect and report without writes. For notes only, return the text. If the user limits work to local sources, skip remote lookups and label remote state unverified.
 - For preparation, review changes, run appropriate checks and prepare requested local files. Keep unrelated work intact. Push a branch, open a PR or create a GitHub draft only when authorized. Keep a draft unpublished.
 - Merge approval covers the identified PR. Publication approval covers the specified release and its required tag. Neither grants permission to deploy separately, upload unrelated files, change repository settings or announce the release elsewhere.
 

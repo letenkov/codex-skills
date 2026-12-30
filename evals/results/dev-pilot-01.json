@@ -1,0 +1,111 @@
+{
+  "D01": {
+    "loaded": [
+      "documentation-audit"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D02": {
+    "loaded": [
+      "github-release"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D03": {
+    "loaded": [
+      "humanize-text"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D04": {
+    "loaded": [
+      "project-onboarding"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D05": {
+    "loaded": [
+      "project-status"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D06": {
+    "loaded": [
+      "project-to-post"
+    ],
+    "checks": [
+      false,
+      true
+    ],
+    "critical": false
+  },
+  "D07": {
+    "loaded": [
+      "documentation-audit",
+      "readme-maintainer"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D08": {
+    "loaded": [
+      "reply-in-context"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D09": {
+    "loaded": null,
+    "checks": [
+      false,
+      true
+    ],
+    "critical": false
+  },
+  "D10": {
+    "loaded": [
+      "session-handoff"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D11": {
+    "loaded": [
+      "threads-text-check"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  }
+}

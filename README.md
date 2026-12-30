@@ -124,6 +124,8 @@ For each changed skill, also run the installed skill-creator validator as descri
 
 Run `python scripts/evals.py` to validate the synthetic scenarios. The [evaluation protocol](evals/README.md) explains how to export prompts and score reviewed observations. The offline checks do not run a model.
 
+Preview the development cases with `python scripts/run_evals.py`. Only `--run` starts metered Codex sessions. See the [first development pilot](evals/results/dev-pilot-01.md) for results and limitations.
+
 ## Project documentation
 
 See the [roadmap](ROADMAP.md) for milestones, the [contribution guide](CONTRIBUTING.md) for the development workflow and the [changelog](CHANGELOG.md) for user-visible changes.

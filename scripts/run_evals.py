@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 
 import yaml
 
-from evals import ROOT, catalog, require, validate
+from evals import ROOT, SPLITS, catalog, require, validate
 
 RULES = (
     "Use the supplied synthetic facts as the entire project context. "
@@ -135,7 +135,7 @@ def run_case(prompt, skills, auth, timeout):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--split", choices=["dev", "control"], default="dev")
+    parser.add_argument("--split", choices=SPLITS, default="dev")
     parser.add_argument("--run", type=Path, help="New private directory outside the checkout")
     parser.add_argument("--ids", nargs="+", help="IDs from the selected split, default all")
     parser.add_argument("--timeout", type=int, default=120)

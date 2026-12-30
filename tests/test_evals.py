@@ -15,7 +15,7 @@ class EvalTests(unittest.TestCase):
     def setUp(self):
         self.skills = set(evals.catalog())
         self.suites = {s: yaml.safe_load((ROOT / "evals" / f"{s}.yaml").read_text(encoding="utf-8"))
-                       for s in ("dev", "control")}
+                       for s in evals.SPLITS}
 
     def test_coverage_and_export(self):
         evals.validate(self.suites, self.skills)
@@ -25,6 +25,11 @@ class EvalTests(unittest.TestCase):
                 cwd=ROOT, text=True)
             self.assertEqual([json.loads(line) for line in raw.splitlines()],
                              [{"id": c["id"], "prompt": c["prompt"]} for c in cases])
+
+    def test_selection_needs_a_boundary(self):
+        positive = [c for c in self.suites["selection"] if c["focus"] in c["expected"]]
+        with self.assertRaisesRegex(ValueError, "boundary"):
+            evals.validate({"selection": positive}, self.skills)
 
     def test_missing_boundary_and_invalid_cases(self):
         control = self.suites["control"]

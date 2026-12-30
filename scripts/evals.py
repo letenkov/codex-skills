@@ -10,6 +10,9 @@ import yaml
 from check import ROOT, catalog
 
 
+SPLITS = ("dev", "control", "selection")
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -42,6 +45,10 @@ def validate(suites, skills):
             prompts.add(prompt.strip())
             require(strings(row["checks"]) and row["checks"], f"{key}: invalid checks")
             pairs.add((focus, focus in route))
+        if split == "selection":
+            require(any(pos for _, pos in pairs) and any(not pos for _, pos in pairs),
+                    "selection: include both positive and boundary cases")
+            continue
         required = {(s, True) for s in skills}
         if split == "control":
             required.update((s, False) for s in skills)
@@ -97,14 +104,14 @@ def score(cases, observations, skills):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--split", choices=("dev", "control"), default="dev")
+    parser.add_argument("--split", choices=SPLITS, default="dev")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--export", action="store_true", help="Print ID and prompt as JSON Lines")
     action.add_argument("--score", type=Path, help="Score reviewed JSON observations")
     args = parser.parse_args()
     skills = set(catalog())
     suites = {s: yaml.safe_load((ROOT / "evals" / f"{s}.yaml").read_text(encoding="utf-8"))
-              for s in ("dev", "control")}
+              for s in SPLITS}
     validate(suites, skills)
     cases = suites[args.split]
     if args.export:
@@ -115,7 +122,7 @@ def main():
         print(json.dumps(score(cases, data, skills), indent=2))
     else:
         for split, rows in suites.items():
-            print(f"{split}: {len(rows)} cases covering {len(skills)} skills")
+            print(f"{split}: {len(rows)} cases covering {len({row['focus'] for row in rows})} skills")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Planned for [v0.6.0](RELEASE_NOTES.md). The collection remains in the 0.x series while the maintainer tests the skills on real projects.
+
 ### Added
 
 - A [task catalog](CATALOG.md) with an example and expected outcome for each of the 11 skills.

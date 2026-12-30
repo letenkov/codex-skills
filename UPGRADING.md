@@ -2,7 +2,7 @@
 
 ## Compatibility
 
-The v1.0.0 candidate keeps the 11 skill names, directory layout and management commands from v0.5.0. Existing v0.5.0 installations need no file conversion. A repository update alone leaves installed skills unchanged.
+The v0.6.0 candidate keeps the 11 skill names, directory layout and management commands from v0.5.0. Existing v0.5.0 installations need no file conversion. A repository update alone leaves installed skills unchanged.
 
 | Task | Requirements and limits |
 | --- | --- |

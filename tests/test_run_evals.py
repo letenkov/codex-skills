@@ -13,6 +13,16 @@ import run_evals
 
 
 class RunnerTests(unittest.TestCase):
+    def test_control_requires_explicit_split(self):
+        for key in ("C01", "D01"):
+            result = subprocess.run(
+                [sys.executable, ROOT / "scripts/run_evals.py", "--split", "control", "--ids", key],
+                env={"PATH": ""}, capture_output=True, text=True)
+            self.assertEqual(result.returncode == 0, key == "C01")
+            if key == "C01":
+                self.assertIn("control cases: C01", result.stdout)
+                self.assertNotIn("C02", result.stdout)
+
     def test_preview_and_rejection_without_cli(self):
         for args, success in [([], True), (["D01"], True), (["C01"], False),
                               (["D01", "D01"], False), (["D99"], False)]:
@@ -63,6 +73,8 @@ assert sys.argv[1] == "exec"
 assert "read-only" in sys.argv and "--no-subagents" in sys.argv
 assert sys.stdin.read() == "Synthetic prompt"
 assert (home / "auth.json").is_symlink()
+(home / "sessions").mkdir()
+(home / "sessions/test.jsonl").write_text(json.dumps(dict(type="event_msg", payload=dict(type="task_complete"))))
 print(json.dumps(dict(type="item.completed", item=dict(type="agent_message", text="Done"))))
 print(json.dumps(dict(type="turn.completed")))
 """)
@@ -72,6 +84,7 @@ print(json.dumps(dict(type="turn.completed")))
                                             {"project-status": ROOT / "skills/project-status"}, auth, 10)
             self.assertEqual(result["status"], "ok")
             self.assertEqual(result["answer"], "Done")
+            self.assertEqual(result["session_calls"], 0)
             self.assertEqual(auth.read_text(), "synthetic")
 
     def test_timeout_preserves_actions_and_discards_partial_answer(self):

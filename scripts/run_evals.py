@@ -1,4 +1,4 @@
-"""Run only the synthetic development split through local Codex CLI sessions."""
+"""Run one synthetic evaluation split through local Codex CLI sessions."""
 import argparse
 import json
 import os
@@ -110,12 +110,20 @@ def run_case(prompt, skills, auth, timeout):
         result.update(seconds=round(time.monotonic() - start, 2), exit=proc.returncode,
                       status="ok" if not proc.returncode and result["complete"] and result["answer"] else "failed")
         for log in (home / "sessions").rglob("*.jsonl"):
+            calls = 0
+            finished = False
             with log.open(encoding="utf-8") as f:
                 for line in f:
                     event = json.loads(line)
+                    payload = event.get("payload", {})
                     if event.get("type") == "turn_context":
-                        result["model"] = event["payload"].get("model")
-                        break
+                        result["model"] = payload.get("model")
+                    if event.get("type") == "response_item" and payload.get("type", "").endswith("_call"):
+                        calls += 1
+                    if event.get("type") == "event_msg" and payload.get("type") == "task_complete":
+                        finished = True
+            if finished:
+                result["session_calls"] = calls
         if result["status"] == "failed":
             # Return a category only. Raw errors can contain account details.
             diagnostic = (stderr + stdout).lower()
@@ -126,18 +134,19 @@ def run_case(prompt, skills, auth, timeout):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--split", choices=["dev", "control"], default="dev")
     parser.add_argument("--run", type=Path, help="New private directory outside the checkout")
-    parser.add_argument("--ids", nargs="+", help="Development IDs only, default all")
+    parser.add_argument("--ids", nargs="+", help="IDs from the selected split, default all")
     parser.add_argument("--timeout", type=int, default=120)
     args = parser.parse_args()
     skills = catalog()
-    cases = yaml.safe_load((ROOT / "evals/dev.yaml").read_text(encoding="utf-8"))
-    validate({"dev": cases}, set(skills))
+    cases = yaml.safe_load((ROOT / "evals" / f"{args.split}.yaml").read_text(encoding="utf-8"))
+    validate({args.split: cases}, set(skills))
     selected = [c for c in cases if not args.ids or c["id"] in args.ids]
-    require(not args.ids or len(selected) == len(args.ids), "Unknown or duplicate development ID")
+    require(not args.ids or len(selected) == len(args.ids), "Unknown or duplicate ID for this split")
     require(args.timeout > 0, "Timeout must be positive")
-    print("Development cases:", " ".join(c["id"] for c in selected), flush=True)
+    print(args.split, "cases:", " ".join(c["id"] for c in selected), flush=True)
     if not args.run:
         print("Preview only. Supply --run with a new directory to spend model usage.")
         return
@@ -151,7 +160,7 @@ def main():
         "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "cli": subprocess.check_output(["codex", "--version"], text=True).strip(),
         "skills": sorted(skills), "model": "CLI default", "effort": "low", "timeout": args.timeout,
-        "rules": RULES, "split": "dev", "repetition": 1})
+        "rules": RULES, "split": args.split, "repetition": 1})
     for case in selected:
         key = case["id"]
         result = run_case(case["prompt"], skills, auth.resolve(), args.timeout)

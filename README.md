@@ -7,6 +7,7 @@ A personal collection of skills for Codex.
 - [humanize-text](skills/humanize-text/SKILL.md) edits drafts and translations while preserving facts and the author's voice. On request, it checks the text with PR-CY and revises it to bring the score closer to a target or to the original text's score.
 - [project-onboarding](skills/project-onboarding/SKILL.md) explains what a repository does, traces a typical workflow and points to the files and commands to start with.
 - [project-status](skills/project-status/SKILL.md) checks progress against the agreed milestone, identifies blockers and recommends a next step based on verified work.
+- [project-to-post](skills/project-to-post/SKILL.md) turns verified project changes into drafts for Threads, LinkedIn and Telegram.
 - [readme-maintainer](skills/readme-maintainer/SKILL.md) checks README instructions, examples and links against the project and applies requested corrections.
 - [reply-in-context](skills/reply-in-context/SKILL.md) drafts replies that match the language and tone of an ongoing conversation and respect earlier agreements.
 - [resume-formatting](skills/resume-formatting/SKILL.md) prepares a two-page résumé for job applications from a master résumé and checks the text, layout, and contact details in both Word and PDF.
@@ -98,6 +99,7 @@ Review the generated instructions and UI prompt, then follow the [contribution g
 - `$humanize-text` Edit the attached draft in my voice. Keep all dates and measurements.
 - `$project-onboarding` Take a look at this project. Where should I start reading, and how can I check it locally?
 - `$project-status` What have we completed since the last release, what remains and what should we do next?
+- `$project-to-post` Draft a Threads post about the latest release. Ask how others solve the same problem and omit links.
 - `$readme-maintainer` Update the README examples to match the current CLI and preserve unrelated edits.
 - `$reply-in-context` Draft a reply to the latest review comment in this thread. Leave it unsent.
 - `$resume-formatting` Prepare a two-page résumé from the attached master and check the contact links.

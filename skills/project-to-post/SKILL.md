@@ -17,7 +17,7 @@ Use numbers only with evidence for their meaning, scope and baseline. A passing 
 
 ## Choose a story and channel
 
-Pick one concrete problem and show what the reader can do differently. Use a short example in place of a commit inventory. Match the user's voice and requested perspective. Carry forward edits, length limits, questions and link exclusions across revisions.
+Pick one concrete problem and show what the reader can do differently. For a feature announcement, include one concrete task the reader can accomplish with the feature. When giving a command, explain how the reader can use its output. Keep illustrative uses distinct from verified product capabilities. Match the user's voice and requested perspective. Carry forward edits, length limits, questions and link exclusions across revisions.
 
 Write one version per requested platform. If no channel is clear, provide a compact general draft unless the format matters enough to ask.
 

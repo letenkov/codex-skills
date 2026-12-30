@@ -1,11 +1,15 @@
 ---
 name: resume-formatting
-description: "Create or update a recruiter-ready résumé or CV from a master résumé, especially a two-page Word and PDF pair for job applications. Use for preserving text and design, applying role-specific edits, employment dates, locations, remote status, clickable contacts, page breaks, English filenames or résumé layout checks. Skip cover letters, general career advice and unrelated document formatting."
+description: "Plan, create or update a two-page application résumé or CV from a master. Includes planning without document access and naming a Word and PDF pair with GivenName_FamilyName_Role_Resume_YYYY-MM-DD. Use for preserving text and design, applying role-specific edits, employment dates, locations, remote status, clickable contacts, page breaks, English filenames or résumé layout checks. Skip cover letters, general career advice and unrelated document formatting."
 ---
 
 # Resume formatting
 
 Prepare an application copy from the approved master. Keep the master and previous releases intact. Answer in the user's language. Preserve the document language even when the file name is English.
+
+## Planning only
+
+For a plan without file operations, work from supplied facts and skip source discovery, rendering and verification. Propose the two-page structure and both filenames using the naming rule below. Keep the visible headline independent of the file role. Mark missing details as unresolved and leave the master intact.
 
 ## Select the right source
 

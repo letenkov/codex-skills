@@ -1,6 +1,6 @@
 ---
 name: "readme-maintainer"
-description: "Audit or update an existing README against project files. Use when asked to check README accuracy, fix stale setup steps, or sync examples, options and feature lists after changes. Skip general project tours, status reports, release publication and prose-only edits."
+description: "Review or update a README, including a single example or command checked against parser behavior. Use this skill alone for README-only reviews, even when code or CI supplies the evidence. Use when asked to check README accuracy, fix stale setup steps, or sync examples, options and feature lists after changes. Skip general project tours, status reports, release publication and prose-only edits."
 ---
 
 # README Maintainer

@@ -1,6 +1,6 @@
 ---
 name: "documentation-audit"
-description: "Audit project documentation across guides, runbooks, API references, examples and translations. Use to find contradictory instructions, outdated claims, broken navigation or missing steps across documents or in a non-README guide. Include the README in cross-document checks. Skip README-only maintenance, prose polishing, project status reports and release execution."
+description: "Review non-README guides, runbooks and API references or compare multiple documents. For a README alone, use readme-maintainer exclusively. Use to find contradictory instructions, outdated claims, broken navigation or missing steps across documents or in a non-README guide. Include the README in cross-document checks. Skip README-only maintenance, prose polishing, project status reports and release execution."
 ---
 
 # Documentation Audit

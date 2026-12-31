@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `project-onboarding` now identifies the inspected revision, distinguishes snapshot plans from current milestones and connects a walkthrough to a focused check.
 - `project-status` now reports which revisions and acceptance criteria each relevant check covered and flags missing CI evidence.
 - `session-handoff` now carries permission limits into the next step and identifies linked checkouts by branch and commit without exposing local paths.
 - Updated the `threads-text-check` instructions to reflect the text validation rules verified against `threads-mcp` v0.14.0. The counting algorithm is unchanged.

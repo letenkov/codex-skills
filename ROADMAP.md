@@ -35,7 +35,7 @@ The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRA
 The [manual review](evals/results/practical-01.md) covered all 11 skills. The [automatic selection review](evals/results/practical-02.md) covered 10 of 11 in fresh sessions. Seven opened the expected skill, seven produced acceptable answers and five met both criteria. The milestone remains open.
 
 - [x] Record first attempts for P01 and P03–P11, including the short P05 request and adapted P08 and P10 cases.
-- [ ] Repeat P05 with the full walkthrough request and verify the proposed test from the documented directory.
+- [x] Repeat P05 with the full walkthrough request and verify the proposed test from the documented directory. See the [P05 retest](evals/improvement-plan.md#p05-retest).
 - [ ] Use a real reviewer question for P08 and an approved layout and role for P10.
 - [x] Verify that a new session receiving the P11 brief can identify a safe next action. The [synthetic handoff retest](evals/improvement-plan.md) passed.
 - [ ] Keep P02 deferred until the maintainer resumes the writing review.

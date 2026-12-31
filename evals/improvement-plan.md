@@ -36,6 +36,14 @@ For each case, compare a short request with a fuller request in separate fresh s
 | P03 · readme-maintainer | Make advice-only reviews of a single README command easier to recognize. | Check one flag against the matching parser or manifest, report the smallest supported correction and leave files unchanged. | A comparison across multiple guides stays with documentation-audit. |
 | P08 · reply-in-context | Clarify that pasted exchanges count as existing conversations. | Answer the latest reviewer question using the supplied update. Preserve commitments and provide a separate Russian review translation for an English GitHub reply unless the user requests one language. Leave it unsent. | A standalone project announcement stays with project-to-post. |
 
+### P05 retest
+
+On 31 December 2026, two fresh sessions automatically opened the updated skill. The short overview identified the inspected revision and traced a request for outgoing replies. The full walkthrough followed a profile request from the tool entry point through the client to the returned result. Neither presented historical plans as current.
+
+The evaluator ran both suggested commands from the root of an isolated copy of the same revision using Java 21, offline Maven and local fixtures. All 21 protocol tests and the single profile client test passed without skips. The original checkout stayed clean.
+
+A third session answered a milestone closure question without opening either skill. It correctly skipped project-onboarding, but the expected project-status read was absent. The positive checks passed on this sample. The original P05 result remains unchanged.
+
 ## Recording retests
 
 Record the first attempt and each retry separately, including the skill revision, observed reads, answer quality and maintainer feedback. Use synthetic reproductions for repository tests. Keep original prompts, traces and private documents outside Git. Review any new false positives before adopting a change.

@@ -44,6 +44,14 @@ The evaluator ran both suggested commands from the root of an isolated copy of t
 
 A third session answered a milestone closure question without opening either skill. It correctly skipped project-onboarding, but the expected project-status read was absent. The positive checks passed on this sample. The original P05 result remains unchanged.
 
+### P03 retest
+
+On 31 December 2026, two description variants were each tested in three fresh sessions. Neither round confirmed an automatic skill read. Both rounds correctly accepted the localized quick start under its default settings. Both guide comparisons found the flag mismatch, but neither recorded a documentation-audit read.
+
+On the short README-only request, the first round replaced the unsupported flag. The second asked for files already in the checkout. The request to avoid running anything may have been ambiguous. A separate diagnostic explicitly requested the skill file and allowed file reads. The trace confirmed the updated instructions were read. The answer cited the parser and replaced only `--listen` with `--port`, preserving port 9100. The server stayed stopped and both checkouts remained clean.
+
+The focused correction passed with explicit instructions. Automatic selection remains unresolved. Repeat with a fresh example that explicitly permits inspection while prohibiting application execution. Preserve the first P03 result.
+
 ## Recording retests
 
 Record the first attempt and each retry separately, including the skill revision, observed reads, answer quality and maintainer feedback. Use synthetic reproductions for repository tests. Keep original prompts, traces and private documents outside Git. Review any new false positives before adopting a change.

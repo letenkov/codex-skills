@@ -1,11 +1,11 @@
 ---
 name: "project-onboarding"
-description: "Explain an unfamiliar project from its actual files. Use for broad requests in any language such as \"Take a look at this project\", \"Walk me through this repo\" or \"Where do I start?\" Skip targeted fixes, PR reviews, progress reports and release checks unless the user also asks for an overview."
+description: "Use for a first look at a project, even a two-word request in any language to inspect or explore the repo with no specific task. Explain what it does, how a request flows and where to start reading or testing. Skip standalone progress and milestone decisions, targeted fixes, PR reviews and release checks."
 ---
 
 # Project Onboarding
 
-Trace a representative workflow from its entry point to its result.
+Treat a brief request to look at the project as an invitation to give a concise walkthrough. Trace a representative workflow from its entry point to its result.
 
 ## Find the right scope
 
@@ -13,11 +13,13 @@ Use the repository or component the user named. Otherwise start in the active wo
 
 Read applicable contributor instructions and the nearest README. Inspect the tracked tree and local changes when Git is available. Include relevant untracked source files. Skip generated output, dependencies, private configuration and credentials. If only a snapshot or a remote view is available, state material limits and work with the available evidence.
 
+Name the revision you inspected in the answer, using a short commit ID when available. Flag local edits that change the example. Omit roadmap updates unless relevant. Attribute plans to the inspected snapshot unless you verified their current status against an authoritative source. A detached checkout can predate changes to the live milestones.
+
 ## Follow one real example
 
 - Identify who uses the project and what they get from it. Check the README against entry points, manifests, tests and CI. Separate planned features from implemented behavior.
 - Pick a representative input, follow it through the main components and show the result. For a library, start with a public call in a test. For a content site, follow one source page through the build. For an early scaffold, explain what exists and where the trace ends.
-- Find the shortest useful local check. Confirm the working directory, runtime, package manager and prerequisites from project files. If documentation and automation disagree, show the specific difference and explain which command is supported by the checkout.
+- Find a focused test or example that exercises the workflow. Verify its name and command against the checkout. Give the working directory, prerequisites and expected result. If documentation and automation disagree, show the specific difference and explain which command is supported by the checkout.
 
 ## Report what you verified
 

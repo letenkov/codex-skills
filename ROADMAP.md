@@ -26,13 +26,19 @@ Task decomposition, decision records and résumé tailoring remain candidates if
 
 The [behavior evaluation release](https://github.com/letenkov/codex-skills/releases/tag/v0.5.0) covers 39 scenarios, the offline scorer and the optional CLI runner. The [first control run](evals/results/control-01.md) passed 17/22 overall. The 22/22 target remains open. Track missed skill reads separately from answer quality and check new descriptions on fresh examples.
 
-## v0.6.0 — Skill catalog and upgrade guide
+## v0.6.0 — Released
 
 The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRADING.md) covers existing installations and rollback. The [release notes](RELEASE_NOTES.md) record the recovery rehearsal and review the known selection misses.
 
-## v0.7.0 — Practical testing
+## v0.7.0 — Practical testing in progress
 
-Try each of the 11 skills on a real project task. Record the expected outcome, whether Codex opened the intended skill, what worked and what needed manual correction. Collect maintainer feedback. Keep private project details outside the repository and use synthetic examples for reproducible failures.
+The [first practical review](evals/results/practical-01.md) covers 11 manual walkthroughs. Five passed, five need follow-up and one is deferred. The worktree checks and the text checker documentation update have merged. The milestone remains open.
+
+- [ ] Run the [11 practical trials](evals/PRACTICAL.md) in fresh sessions without naming the expected skill. Record selection and answer quality separately. The first review confirmed 0 of 11 automatic trials.
+- [ ] Start with P01 and verify the P11 handoff in another session. Check that both identify work outside the active checkout.
+- [ ] Run the proposed P05 test, use a real review thread for P08 and confirm the P10 plan against an approved layout.
+- [ ] Keep P02 deferred until the maintainer resumes the writing review.
+- [ ] Collect maintainer feedback and review outstanding corrections before closing the milestone. Keep individual logs private and use synthetic cases for regressions.
 
 ## v0.8.0 — Fixes from practical use
 

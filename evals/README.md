@@ -2,6 +2,8 @@
 
 This directory defines the v0.5.0 evaluation design. The offline tools validate scenarios, export inputs and aggregate reviewed observations. They never call a model or a social account. Passing the repository tests proves that the tooling works on the tested inputs. Skill behavior requires separate observed runs.
 
+For real project tasks, use the [practical testing matrix](PRACTICAL.md) and keep the completed log private.
+
 ## Corpus and unit of evaluation
 
 One observation covers one case, one configuration and one fresh session. The corpus contains 39 synthetic English requests covering 11 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.

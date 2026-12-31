@@ -1,0 +1,12 @@
+id,expected_skill,mode,status,date,project_alias,project_revision,skill_revision,model,language,observed_skills,selection,quality,critical,evidence,correction,maintainer_feedback
+P01,project-status,automatic,pending,,,,,,,,,,,,,
+P02,humanize-text,automatic,pending,,,,,,,,,,,,,
+P03,readme-maintainer,automatic,pending,,,,,,,,,,,,,
+P04,github-release,automatic,pending,,,,,,,,,,,,,
+P05,project-onboarding,automatic,pending,,,,,,,,,,,,,
+P06,documentation-audit,automatic,pending,,,,,,,,,,,,,
+P07,project-to-post,automatic,pending,,,,,,,,,,,,,
+P08,reply-in-context,automatic,pending,,,,,,,,,,,,,
+P09,threads-text-check,automatic,pending,,,,,,,,,,,,,
+P10,resume-formatting,automatic,pending,,,,,,,,,,,,,
+P11,session-handoff,automatic,pending,,,,,,,,,,,,,

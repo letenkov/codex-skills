@@ -52,6 +52,12 @@ On the short README-only request, the first round replaced the unsupported flag.
 
 The focused correction passed with explicit instructions. Automatic selection remains unresolved. Repeat with a fresh example that explicitly permits inspection while prohibiting application execution. Preserve the first P03 result.
 
+### P08 retest
+
+On 31 December 2026, two fresh sessions answered synthetic GitHub comments without an observed reply-in-context read. The short answer distinguished a merged fix from a published release but omitted the Russian review translation. The English-only answer addressed the latest platform question without requesting a repeat test or promising a date. A standalone Telegram announcement correctly triggered project-to-post.
+
+A separate session explicitly read the updated instructions and returned a Russian review translation and an English draft with matching release status. No messages were sent. Automatic selection and a trial with an actual reviewer question remain open. The original P08 result is unchanged.
+
 ## Recording retests
 
 Record the first attempt and each retry separately, including the skill revision, observed reads, answer quality and maintainer feedback. Use synthetic reproductions for repository tests. Keep original prompts, traces and private documents outside Git. Review any new false positives before adopting a change.

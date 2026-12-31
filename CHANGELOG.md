@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `reply-in-context` now distinguishes pasted reviewer comments from the author's updates and clarifies the default bilingual GitHub preview.
 - `readme-maintainer` now covers short, advice-only questions about localized README commands and distinguishes defaults from optional settings.
 - `project-onboarding` now identifies the inspected revision, distinguishes snapshot plans from current milestones and connects a walkthrough to a focused check.
 - `project-status` now reports which revisions and acceptance criteria each relevant check covered and flags missing CI evidence.

@@ -32,17 +32,18 @@ The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRA
 
 ## v0.7.0 — Practical testing in progress
 
-The [first practical review](evals/results/practical-01.md) covers 11 manual walkthroughs. Five passed, five need follow-up and one is deferred. The worktree checks and the text checker documentation update have merged. The milestone remains open.
+The [manual review](evals/results/practical-01.md) covered all 11 skills. The [automatic selection review](evals/results/practical-02.md) covered 10 of 11 in fresh sessions. Seven opened the expected skill, seven produced acceptable answers and five met both criteria. The milestone remains open.
 
-- [ ] Run the [11 practical trials](evals/PRACTICAL.md) in fresh sessions without naming the expected skill. Record selection and answer quality separately. The first review confirmed 0 of 11 automatic trials.
-- [ ] Start with P01 and verify the P11 handoff in another session. Check that both identify work outside the active checkout.
-- [ ] Run the proposed P05 test, use a real review thread for P08 and confirm the P10 plan against an approved layout.
+- [x] Record first attempts for P01 and P03–P11, including the short P05 request and adapted P08 and P10 cases.
+- [ ] Repeat P05 with the full walkthrough request and verify the proposed test from the documented directory.
+- [ ] Use a real reviewer question for P08 and an approved layout and role for P10.
+- [ ] Verify that a new session receiving the P11 brief can identify a safe next action.
 - [ ] Keep P02 deferred until the maintainer resumes the writing review.
-- [ ] Collect maintainer feedback and review outstanding corrections before closing the milestone. Keep individual logs private and use synthetic cases for regressions.
+- [ ] Collect maintainer feedback and review outstanding corrections before closing the milestone.
 
 ## v0.8.0 — Fixes from practical use
 
-Prioritize critical failures and recurring problems from the trials. Add regression cases and repeat the affected tasks to verify each fix.
+Follow the [five-skill improvement plan](evals/improvement-plan.md). First address permission boundaries in P11 and CI evidence in P01. Then investigate missed selections in P05, P03 and P08. Preserve the initial results and check nearby tasks for unintended skill selection.
 
 ## v0.9.0 — Broader testing and stabilization
 

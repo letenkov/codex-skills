@@ -18,9 +18,13 @@ Given only the brief, the second session identified the checkout and proposed st
 
 ### P01 — project-status
 
-- **Proposed change.** Pair each relevant check with its revision and scope. Flag missing evidence when CI cannot be read.
+- **Instruction update.** Include each relevant check's result, tested revision and scope in the answer. Flag missing evidence when CI cannot be read.
 - **Retest.** Use a passing main build, a documentation-only PR and local feature changes. Repeat with CI unavailable.
 - **Pass when** the answer distinguishes all three states, avoids claiming coverage for local changes and names the next check needed to close the milestone.
+
+**Synthetic retest on 31 December 2026.** Two fresh sessions received short CSV import summaries, one with CI results and one without. Neither trace showed a skill read. Two retries naming the skill produced useful answers but still lacked direct evidence of a file read.
+
+A separate session explicitly read the updated instructions and evaluated both variants. It attributed parser tests to the main commit and link checks to the documentation PR. It identified the local rollback test as unverified, noted that the earlier local run preceded the edits and reported missing CI evidence in the second variant. It recommended checking both import and rollback on the final revision. The evidence check passed. Automatic selection on short summaries remains open. These diagnostics do not change the original P01 score.
 
 ## 2. Investigate missed selections
 

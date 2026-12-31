@@ -26,8 +26,28 @@ Task decomposition, decision records and résumé tailoring remain candidates if
 
 The [behavior evaluation release](https://github.com/letenkov/codex-skills/releases/tag/v0.5.0) covers 39 scenarios, the offline scorer and the optional CLI runner. The [first control run](evals/results/control-01.md) passed 17/22 overall. The 22/22 target remains open. Track missed skill reads separately from answer quality and check new descriptions on fresh examples.
 
-## v1.0.0 — Stable collection (in preparation)
+## v0.6.0 — Skill catalog and upgrade guide
 
-The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRADING.md) covers existing installations and rollback. The [candidate notes](RELEASE_NOTES.md) record the recovery rehearsal and review the known selection misses.
+The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRADING.md) covers existing installations and rollback. The [release notes](RELEASE_NOTES.md) record the recovery rehearsal and review the known selection misses.
 
-The proposed 22/22 behavior target remains open. Keep the existing control results separate from any future live reruns.
+## v0.7.0 — Practical testing
+
+Try each of the 11 skills on a real project task. Record the expected outcome, whether Codex opened the intended skill, what worked and what needed manual correction. Collect maintainer feedback. Keep private project details outside the repository and use synthetic examples for reproducible failures.
+
+## v0.8.0 — Fixes from practical use
+
+Prioritize critical failures and recurring problems from the trials. Add regression cases and repeat the affected tasks to verify each fix.
+
+## v0.9.0 — Broader testing and stabilization
+
+Test workflows that combine skills, such as checking project status before preparing a handoff. Repeat installation, upgrade and recovery checks. Compare fresh evaluation results with earlier runs and report practical feedback separately.
+
+## v1.0.0 — Future stable release
+
+Stay on 0.x until the maintainer reviews the evidence and explicitly confirms readiness for a stable release.
+
+- [ ] Every skill has been tried on a real task.
+- [ ] Feedback from practical use has been collected and reviewed.
+- [ ] Critical issues found during testing have been fixed and the fixes verified.
+- [ ] Workflows that combine skills have been tested.
+- [ ] The maintainer is satisfied with the practical results and approves the move to v1.0.0.

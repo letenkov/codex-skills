@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) - 2026-12-31
+
 ### Added
 
 - A [task catalog](CATALOG.md) with an example and expected outcome for each of the 11 skills.

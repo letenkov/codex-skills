@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Updated the `threads-text-check` instructions to reflect the text validation rules verified against `threads-mcp` v0.14.0. The counting algorithm is unchanged.
 - `project-status` and `session-handoff` now check relevant Git worktrees for local changes even when the current checkout is clean.
 
 ## [0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) - 2026-12-31

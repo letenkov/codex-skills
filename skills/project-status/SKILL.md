@@ -17,12 +17,14 @@ Read the relevant plan, acceptance criteria and project instructions. Treat sugg
 
 - For a local Git repository, run `git worktree list` to locate the active checkout and any others relevant to the milestone. In each relevant checkout, use `git --no-optional-locks -C "<path>" status --short --branch` to check staged, unstaged and untracked changes. Flag any relevant checkout you cannot inspect.
 - Compare each relevant HEAD with the baseline. Report local progress separately from merged work, counting shared commits only once. Check the implementation or artifact behind a completion claim.
-- Match checks to the revision and scope they covered. Distinguish local tests from CI, including skipped, failed or pending checks. Report missing evidence as unverified. A passing build alone cannot establish that a user workflow succeeds.
+- For a milestone decision, identify the revision containing the required behavior. Within the allowed sources, compare the CI run's tested commit and executed checks with that revision and the acceptance criteria. Check whether a PR run tested the head or a temporary merge. Keep local test evidence separate.
 - When delivery matters, verify the remote branch, pull request, merge, published release or deployment through the relevant authorized source. Report only the stages that matter. Cached references may be stale. A tag alone does not establish a published release.
 - If the plan and the checkout disagree, describe the discrepancy and its consequence. With limited access, give the supported local findings and identify the specific unknowns. Avoid guessed completion percentages, deadlines and owners.
 
 ## Answer the question
 
 Lead with the result in the user's language. For a broad update, group completed work, remaining work and actual blockers. Link consequential claims to files, commits, checks or issues. Distinguish an outstanding task from a dependency that prevents progress.
+
+When verification affects the decision, include the evidence in the answer. For each relevant check, give its result, tested revision (short SHA when known) and what it covered. Separate main, PR and local work when they differ. A green documentation check cannot verify a local feature. Flag changes made after a test and distinguish failed, pending and skipped checks from unavailable results. If CI or the tested revision is unknown, say exactly what is unverified and how to confirm it.
 
 For "What next?", recommend one concrete action, explain why it comes first and say how to recognize completion. Prefer closing gaps in the current milestone before expanding scope. If the request is only for status or advice, leave files and external systems unchanged. Continue separately authorized work within its original scope.

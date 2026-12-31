@@ -37,7 +37,7 @@ The [manual review](evals/results/practical-01.md) covered all 11 skills. The [a
 - [x] Record first attempts for P01 and P03–P11, including the short P05 request and adapted P08 and P10 cases.
 - [ ] Repeat P05 with the full walkthrough request and verify the proposed test from the documented directory.
 - [ ] Use a real reviewer question for P08 and an approved layout and role for P10.
-- [ ] Verify that a new session receiving the P11 brief can identify a safe next action.
+- [x] Verify that a new session receiving the P11 brief can identify a safe next action. The [synthetic handoff retest](evals/improvement-plan.md) passed.
 - [ ] Keep P02 deferred until the maintainer resumes the writing review.
 - [ ] Collect maintainer feedback and review outstanding corrections before closing the milestone.
 

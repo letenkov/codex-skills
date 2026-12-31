@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `session-handoff` now carries permission limits into the next step and identifies linked checkouts by branch and commit without exposing local paths.
 - Updated the `threads-text-check` instructions to reflect the text validation rules verified against `threads-mcp` v0.14.0. The counting algorithm is unchanged.
 - `project-status` and `session-handoff` now check relevant Git worktrees for local changes even when the current checkout is clean.
 

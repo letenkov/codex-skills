@@ -11,7 +11,9 @@ Write for a recipient who cannot see this conversation. Provide a self-contained
 
 Start with the intended outcome and the user's latest constraints. Keep accepted decisions and the reasons that affect future work. Distinguish suggestions from commitments and discard superseded plans. Preserve exact wording only when it is a requirement, such as approved copy or an acceptance criterion.
 
-Check the available evidence with read-only operations when useful. For repository work, identify the project, branch, revision and relevant local changes, including untracked files. Use repository-relative paths and stable references. Flag anything that exists only in this workspace and would be missing in a fresh checkout. For other tasks, identify the current artifact and the source material the recipient will need.
+Check the available evidence with read-only operations when useful. For repository work, identify the project and revision. For other tasks, identify the current artifact and the source material the recipient will need.
+
+For a local Git repository, run `git worktree list`. Check each task-related checkout with `git --no-optional-locks -C "<path>" status --short --branch`. Identify where to resume by branch and commit, or by commit for a detached HEAD. Group staged, unstaged and untracked work by checkout using repository-relative paths. Flag anything a fresh checkout would miss and any relevant worktree you could not inspect.
 
 ## Preserve evidence and boundaries
 

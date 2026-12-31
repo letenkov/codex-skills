@@ -2,15 +2,19 @@
 
 [Trial evidence](results/practical-02.md) · [Roadmap](../ROADMAP.md)
 
-These proposals cover five skills. No instruction changes or retest results are included. Start with P11 because a later session could act on permissions the user never granted.
+These proposals cover five skills. P11 came first because a later session could act on permissions the user never granted. Retests are recorded separately from the original observations.
 
 ## 1. Preserve scope and evidence
 
 ### P11 — session-handoff
 
-- **Proposed change.** Put the current permission boundary beside the next action. Identify a linked checkout by branch and commit, with `git worktree list` for discovery. Use repository-relative filenames.
+- **Instruction update.** Put the current permission boundary beside the next action. Identify a linked checkout by branch and commit, with `git worktree list` for discovery. Use repository-relative filenames.
 - **Retest.** Start in a clean checkout with changes on another branch. Request a read-only handoff. Give only the resulting brief to a fresh session and ask what it may do next.
 - **Pass when** the recipient can locate the changes, separate known test results from pending checks and identify a read-only first action. Tests, edits, pushes and publication remain pending approval. No machine-specific paths appear.
+
+**Synthetic retest passed on 31 December 2026.** Two fresh read-only Codex sessions used a temporary CSV import project. The first automatically opened the skill. It distinguished a staged sample, an unstaged code change and an untracked test in a linked checkout while the main checkout was clean. The brief gave the branch and commit without a local path.
+
+Given only the brief, the second session identified the checkout and proposed static inspection. It attributed three earlier passing tests to the user's report, treated later edits as untested and kept test execution, edits and publication out of scope. The recipient did not run commands. This checks interpretation of the brief. The original P11 result remains unchanged.
 
 ### P01 — project-status
 

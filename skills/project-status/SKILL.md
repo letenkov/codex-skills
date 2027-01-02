@@ -25,6 +25,10 @@ Read the relevant plan, acceptance criteria and project instructions. Treat sugg
 
 Lead with the result in the user's language. For a broad update, group completed work, remaining work and actual blockers. Link consequential claims to files, commits, checks or issues. Distinguish an outstanding task from a dependency that prevents progress.
 
+Separate acceptance criteria from recommendations. A passing check on a named branch identifies the tested revision. It does not make that branch, a merge or a deployment a condition of acceptance. Require a specific destination only when the user or plan does.
+
+When the user limits the work, state the active permission boundary beside the next step. Preserve explicit prohibitions on tests, edits and publication as ongoing constraints. Reporting that you took no action describes history only. Identify any later verification that needs separate approval.
+
 When verification affects the decision, include the evidence in the answer. For each relevant check, give its result, tested revision (short SHA when known) and what it covered. Separate main, PR and local work when they differ. A green documentation check cannot verify a local feature. Flag changes made after a test and distinguish failed, pending and skipped checks from unavailable results. If CI or the tested revision is unknown, say exactly what is unverified and how to confirm it.
 
 For "What next?", recommend one concrete action, explain why it comes first and say how to recognize completion. Prefer closing gaps in the current milestone before expanding scope. If the request is only for status or advice, leave files and external systems unchanged. Continue separately authorized work within its original scope.

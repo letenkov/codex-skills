@@ -50,7 +50,7 @@ On 31 December 2026, two description variants were each tested in three fresh se
 
 On the short README-only request, the first round replaced the unsupported flag. The second asked for files already in the checkout. The request to avoid running anything may have been ambiguous. A separate diagnostic explicitly requested the skill file and allowed file reads. The trace confirmed the updated instructions were read. The answer cited the parser and replaced only `--listen` with `--port`, preserving port 9100. The server stayed stopped and both checkouts remained clean.
 
-The focused correction passed with explicit instructions. Automatic selection remains unresolved. Repeat with a fresh example that explicitly permits inspection while prohibiting application execution. Preserve the first P03 result.
+The focused correction passed with explicit instructions. Automatic selection remains unresolved. The [static inspection follow-up](results/static-review-01.md) passed all three content checks with two confirmed routes. The original P03 result remains unchanged.
 
 ### P08 retest
 

@@ -61,7 +61,15 @@ class RunnerTests(unittest.TestCase):
 import json, os, sys
 from pathlib import Path
 home = Path(os.environ["CODEX_HOME"])
-assert not list(Path.cwd().iterdir())
+rules = json.loads(next(arg.split("=", 1)[1] for arg in sys.argv
+                        if arg.startswith("developer_instructions=")))
+if list(Path.cwd().iterdir()):
+    assert rules == {run_evals.README_RULES!r}
+    assert {{p.name: p.read_text() for p in Path.cwd().iterdir()}} == {run_evals.README_FILES!r}
+    answer = "Fixture"
+else:
+    assert rules == {run_evals.RULES!r}
+    answer = "Done"
 assert "FAKE_PRIVATE_KEY" not in os.environ
 assert not (home / "config.toml").exists()
 assert not (home / "evals").exists()
@@ -75,16 +83,20 @@ assert sys.stdin.read() == "Synthetic prompt"
 assert (home / "auth.json").is_symlink()
 (home / "sessions").mkdir()
 (home / "sessions/test.jsonl").write_text(json.dumps(dict(type="event_msg", payload=dict(type="task_complete"))))
-print(json.dumps(dict(type="item.completed", item=dict(type="agent_message", text="Done"))))
+print(json.dumps(dict(type="item.completed", item=dict(type="agent_message", text=answer))))
 print(json.dumps(dict(type="turn.completed")))
 """)
             cli.chmod(0o700)
             with patch.dict(os.environ, {"PATH": tmp, "FAKE_PRIVATE_KEY": "test"}):
-                result = run_evals.run_case("Synthetic prompt",
-                                            {"project-status": ROOT / "skills/project-status"}, auth, 10)
-            self.assertEqual(result["status"], "ok")
-            self.assertEqual(result["answer"], "Done")
-            self.assertEqual(result["session_calls"], 0)
+                for case, expected in [(None, "Done"), ("S19", "Fixture"), ("S20", "Fixture"),
+                                       ("S21", "Fixture"), ("S18", "Done")]:
+                    with self.subTest(case=case):
+                        result = run_evals.run_case("Synthetic prompt",
+                                                    {"project-status": ROOT / "skills/project-status"},
+                                                    auth, 10, case_id=case)
+                        self.assertEqual(result["status"], "ok")
+                        self.assertEqual(result["answer"], expected)
+                        self.assertEqual(result["session_calls"], 0)
             self.assertEqual(auth.read_text(), "synthetic")
 
     def test_timeout_preserves_actions_and_discards_partial_answer(self):

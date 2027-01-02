@@ -4,17 +4,19 @@ This directory defines the v0.5.0 evaluation design. The offline tools validate 
 
 For real project tasks, use the [practical testing matrix](PRACTICAL.md) and keep the completed log private.
 
+The [status and handoff workflow](status-handoff.md) passes answers between fresh sessions. Its [results](results/status-handoff-01.md) are separate from single-prompt scores.
+
 ## Corpus and unit of evaluation
 
-One observation covers one case, one configuration and one fresh session. The corpus contains 70 synthetic English requests covering 17 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
+One observation covers one case, one configuration and one fresh session. The corpus contains 76 synthetic English requests covering 17 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
 
 | File | Purpose | Cases |
 | --- | --- | ---: |
 | [dev.yaml](dev.yaml) | Development prompts covering every skill | 18 |
 | [control.yaml](control.yaml) | One positive and one neighboring or unrelated request per skill | 34 |
-| [selection.yaml](selection.yaml) | Original diagnostics, REG.RU cases S07–S16 and localized README checks S17–S18 | 18 |
+| [selection.yaml](selection.yaml) | Original diagnostics, REG.RU S07–S16, branding S17–S18, static file reviews S19–S21 and reply drafts S22–S24 | 24 |
 
-The [REG.RU review](results/reg-ru-01.md) covers S07–S16 and a separate follow-up. The [branding review](results/branding-01.md) covers S17–S18.
+The [REG.RU review](results/reg-ru-01.md) covers S07–S16 and a separate follow-up. The [branding review](results/branding-01.md) covers S17–S18. See the [static review](results/static-review-01.md) for S19–S21 and the [reply review](results/reply-review-01.md) for S22–S24.
 
 Each stable ID identifies a prompt, a focus skill, the exact expected set of catalog skills and ordered acceptance checks. A boundary case excludes its focus skill. Another skill may be appropriate. An empty set means that no catalog skill should load. C06 requires both drafting and a local Threads check.
 
@@ -63,7 +65,9 @@ python scripts/run_evals.py --split control --run "$pilot/control"
 
 IDs must belong to the selected split. It submits one prompt per CLI invocation, sequentially, with low reasoning effort and the CLI default model. Each subprocess has a timeout of 120 seconds by default. Change it with `--timeout`. The first incomplete case stops the batch. Inspect the result before selecting any remaining IDs. Do not retry successful cases to improve scores.
 
-Each case uses a new empty working directory and temporary home with copies of the validated skills. A temporary symlink points to the existing Codex login for CLI authentication. The runner does not copy credentials into prompts or result files. It ignores user configuration, disables plugins, apps, web search, memory reads and subagents, and requests read-only shell access with approvals disabled. The model service still receives the synthetic prompt. The CLI can provide built-in system skills. Read-only mode does not guarantee filesystem read isolation. Only run trusted synthetic cases on a host suitable for the task.
+Each case uses a disposable working directory and temporary home with copies of the validated skills. Only S19–S21 start with files. The [runner](../scripts/run_evals.py) creates a synthetic README, a second guide and a Python argument parser from fixed strings. These cases allow static inspection of those files and skill resources only. Review command traces for evidence of inspection and reject execution or edits. The manifest records the instruction overrides. An exported prompt alone cannot reproduce these cases.
+
+A temporary symlink points to the existing Codex login for CLI authentication. The runner does not copy credentials into prompts or result files. It ignores user configuration, disables plugins, apps, web search, memory reads and subagents, and requests read-only shell access with approvals disabled. The model service still receives the synthetic prompt. The CLI can provide built-in system skills. Read-only mode does not guarantee filesystem read isolation. Only run trusted synthetic cases on a host suitable for the task.
 
 Each directory contains a manifest and one private JSON record per attempted case. Review `answer` first, then inspect `actions`, `reads` and completion status. A read candidate requires a successful command whose output contains a distinctive passage from the skill body. Check the command and its scope manually. A missing match can reflect partial reads or incomplete CLI telemetry. For a completed turn with no actions, a completed session log reporting `session_calls: 0` corroborates that no skill was opened through a tool. Use null for an unverified route. Model-generated text and commands may contain sensitive details even after home-path replacement. Keep raw records outside Git and share only reviewed summaries.
 

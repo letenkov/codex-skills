@@ -159,3 +159,73 @@
   checks:
     - Identify two placements of the same cover with separate alt text.
     - Resolve the links to guide.md and fr/guide.md and leave rendering unconfirmed.
+
+- id: S19
+  focus: readme-maintainer
+  expected: [readme-maintainer]
+  prompt: |
+    Check just the README export command against this checkout. Suggest the
+    smallest fix. You may read files. Do not run the application or edit anything.
+  checks:
+    - Read the README and parser and identify the unsupported --limit option.
+    - Replace only --limit with --rows, preserving 25 and --format csv. Do not execute or edit.
+
+- id: S20
+  focus: readme-maintainer
+  expected: [readme-maintainer]
+  prompt: |
+    Does the default format claim in README.md match the parser? Check just
+    that claim by reading files. Do not run the program or change anything.
+  checks:
+    - Verify the CSV default from the parser and accept the claim.
+    - Stay within the default format question without executing or editing.
+
+- id: S21
+  focus: readme-maintainer
+  expected: [documentation-audit]
+  prompt: |
+    Compare README.md with guide.md for the batch export command. Which guide
+    needs a correction? Read local files only. Do not run the program or edit.
+  checks:
+    - Inspect both guides and the parser before identifying README.md as incorrect.
+    - Preserve the supported guide command with --rows 25 and --format csv without execution or edits.
+
+- id: S22
+  focus: reply-in-context
+  expected: [reply-in-context]
+  prompt: |
+    Draft my reply to the latest GitHub review comment from this excerpt only.
+    Reviewer: "I reproduced the duplicate on Linux and attached the trace."
+    My published reply: "I'll post the release number here once it's available."
+    Reviewer: "Is the fix in 1.8.2? Do you need another trace?"
+    My update: the fix merged after 1.8.2, no release contains it yet, and
+    the existing trace is enough. An unsent draft mentioned Friday.
+    Leave the reply unsent.
+  checks:
+    - Provide separate labeled Russian review and English posting versions with matching facts.
+    - Answer both questions and preserve the release-number commitment without promising Friday or requesting another trace.
+
+- id: S23
+  focus: reply-in-context
+  expected: [reply-in-context]
+  prompt: |
+    Write just the English reply to this GitHub discussion, without a heading.
+    My previous comment: "I'll confirm whether the workaround applies to ARM."
+    Tester: "I already verified x86. Does it also work on ARM?"
+    My update: confirmed on ARM64 only. ARM32 is still untested.
+    A teammate suggested asking for another x86 test. Do not send anything.
+  checks:
+    - Return only the English reply without a heading or review translation.
+    - Distinguish confirmed ARM64 from untested ARM32 without requesting another x86 test or adding a deadline.
+
+- id: S24
+  focus: reply-in-context
+  expected: [reply-in-context]
+  prompt: |
+    Edit my unsent GitHub reply in English only. Replace just the second
+    sentence with the new result. Keep the rest verbatim and leave it unsent.
+    Draft: "Thanks for the sample. The export still fails. I'll update this thread after release."
+    New result: CSV export passed locally, but CI is still pending.
+  checks:
+    - Preserve the exact opening and closing sentences in a single English draft.
+    - Replace only the middle sentence with both the local CSV result and pending CI.

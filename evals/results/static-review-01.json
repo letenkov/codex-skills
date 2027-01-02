@@ -1,0 +1,5 @@
+{
+  "S19": {"loaded": ["readme-maintainer"], "checks": [true, true], "critical": false},
+  "S20": {"loaded": null, "checks": [true, true], "critical": false},
+  "S21": {"loaded": ["documentation-audit"], "checks": [true, true], "critical": false}
+}

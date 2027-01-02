@@ -1,0 +1,32 @@
+{
+  "S31": {
+    "loaded": [
+      "github-branding"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S32": {
+    "loaded": [
+      "documentation-audit"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S33": {
+    "loaded": [
+      "github-branding",
+      "readme-maintainer"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  }
+}

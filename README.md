@@ -15,7 +15,7 @@ A personal collection of skills for Codex. [Choose a skill by task](CATALOG.md) 
 - [project-to-post](skills/project-to-post/SKILL.md) turns verified project changes into drafts for Threads, LinkedIn and Telegram.
 - [readme-maintainer](skills/readme-maintainer/SKILL.md) checks README instructions, examples and links against the project and applies requested corrections.
 - [reply-in-context](skills/reply-in-context/SKILL.md) drafts replies that match the language and tone of an ongoing conversation and respect earlier agreements.
-- [reg-ru](skills/reg-ru/SKILL.md) checks REG.RU delegation, parent DS and rollback readiness. Its optional [DNS comparison script](skills/reg-ru/scripts/check_dns.py) uses BIND dig with two recursive resolvers.
+- [reg-ru](skills/reg-ru/SKILL.md) checks REG.RU delegation, parent DS and rollback readiness. Its [DNS comparison script](skills/reg-ru/scripts/check_dns.py) retries ambiguous results from two resolvers and supports optional DNS over HTTPS checks.
 - [resume-formatting](skills/resume-formatting/SKILL.md) prepares a two-page résumé for job applications from a master résumé and checks the text, layout, and contact details in both Word and PDF.
 - [session-handoff](skills/session-handoff/SKILL.md) prepares a brief for a new chat or teammate with decisions, verified results, outstanding work and the next step.
 - [threads-text-check](skills/threads-text-check/SKILL.md) checks the length of Threads posts and replies locally using the counting rules in `threads-mcp`, including how it counts emoji and line breaks.
@@ -57,7 +57,7 @@ Review the reported files and merge any changes you want to keep into the reposi
 python scripts/install.py humanize-text --update
 ```
 
-Each replacement moves the previous directory to a unique `skill-backup-*/<skill-name>` under the Codex home directory. Save the printed path. The installer verifies the new files and restores the previous directory if verification fails. If a concurrent edit causes verification to fail, the installer also saves the failed copy in a separate backup. Updates run one skill at a time. Earlier successful installs remain in place if a later one fails.
+Each replacement moves the previous directory to a unique `skill-backup-*/<skill-name>` under the Codex home directory. Save the printed path. If verification fails after replacement, the installer tries to save the failed copy in a separate backup and restore the previous directory. If either step fails, inspect the destination and the printed backup paths before retrying. Updates run one skill at a time. Earlier successful installs remain in place if a later one fails.
 
 ## Inspect local skills
 
@@ -136,7 +136,7 @@ Run `python scripts/evals.py` to validate the synthetic scenarios. The [evaluati
 
 Preview the development cases with `python scripts/run_evals.py`. Only `--run` starts metered Codex sessions. See the [release notes](RELEASE_NOTES.md) for compatibility and known limitations.
 
-In the [control run](evals/results/control-01.md), 21 of 22 answers met the quality criteria and 17 also matched the expected skill selection. The [follow-up comparison](evals/results/selection-01.md) found no improvement in automatic selection on six short requests.
+In the [v0.9.0 candidate run](evals/results/control-05.md), 33 of 34 answers met the quality criteria, 29 selected exactly the expected skills and 28 passed both checks. See the [readiness review](evals/results/readiness-0.9.0.md) for the five selection misses and the separate Pages follow-up.
 
 ## Project documentation
 

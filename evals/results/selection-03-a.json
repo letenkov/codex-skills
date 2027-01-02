@@ -1,0 +1,46 @@
+{
+  "S25": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S26": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S27": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S28": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S29": {
+    "loaded": [
+      "github-branding"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S30": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  }
+}

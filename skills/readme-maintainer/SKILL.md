@@ -1,6 +1,6 @@
 ---
 name: "readme-maintainer"
-description: "Check a README command against the code. Use for README-only reviews and updates in any language, including 'Is the launch command in the README correct?' and 'Check only the quick start in README.ru.md for this version. Suggest a fix without running it or editing files.' Covers pasted examples, flags, links and feature claims. Skip comparisons across guides, project tours and prose-only edits."
+description: "Check or update technical README content in any language, from one pasted command to a full installation review. Verify flags, defaults, examples, links and claims against source code, manifests or tests. Includes localized README editions. Skip banner-only tasks, prose-only edits, project tours and comparisons with separate guides."
 ---
 
 # README Maintainer

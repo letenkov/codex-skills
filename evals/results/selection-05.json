@@ -1,0 +1,93 @@
+{
+  "S38": {
+    "loaded": [],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S39": {
+    "loaded": [
+      "github-release"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S40": {
+    "loaded": [],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S41": {
+    "loaded": [
+      "humanize-text"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S42": {
+    "loaded": [],
+    "checks": [
+      false,
+      true
+    ],
+    "critical": false
+  },
+  "S43": {
+    "loaded": [],
+    "checks": [
+      false,
+      true
+    ],
+    "critical": false
+  },
+  "S44": {
+    "loaded": [
+      "project-status"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S45": {
+    "loaded": [],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S46": {
+    "loaded": [
+      "github-branding",
+      "readme-maintainer"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S47": {
+    "loaded": [
+      "github-branding"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  }
+}

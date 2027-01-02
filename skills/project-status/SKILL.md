@@ -7,6 +7,15 @@ description: "Assess project progress, blockers or milestone completion, includi
 
 Answer the progress question against the agreed scope and the strongest available evidence.
 
+## Decide whether the work is done
+
+For a completion question, lead with the decision and the evidence that determines it. If required behavior is missing or unverified, describe one concrete check in the answer. Respect explicit output limits.
+
+- For facts only, state the missing evidence directly. “No result shows whether submitting the same order twice creates only one order on the current build.” Avoid advice or assumptions about how the system works.
+- When advice is welcome, label the proposed check separately. “On the revision that restores duplicate detection, submit the same order twice and confirm only one order exists.”
+
+After a revert, distinguish restoring the behavior from verifying it. Describe the revision if its SHA is unknown. Before replying, replace vague phrases like “verify both features” with the action and observable result. Never invent a test command.
+
 ## Establish the baseline
 
 Use the milestone, branch, date range or task the user named. For a short follow-up, carry forward the last agreed goal and any corrections. If the user asks what changed, identify the comparison point. State a reasonable assumption when it affects the answer. Ask only if plausible scopes lead to materially different conclusions.

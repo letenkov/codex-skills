@@ -41,7 +41,8 @@ class DNSChecks(unittest.TestCase):
         rows, code = dns.compare(DOMAIN, ["www.example.org."], SERVERS)
         self.assertEqual(code, 0)
         self.assertEqual(len(rows), 13)
-        self.assertEqual(run.call_count, 26)
+        self.assertEqual(run.call_count, 52)
+        self.assertTrue(all("retry" in r and "doh" not in r for r in rows))
         self.assertEqual({r["type"] for r in rows}, set(dns.TYPES))
         self.assertIn("+dnssec", run.call_args.args[0])
         self.assertIn("@192.0.2.2", run.call_args.args[0])
@@ -60,6 +61,74 @@ class DNSChecks(unittest.TestCase):
         rows, code = dns.compare(DOMAIN, [], SERVERS)
         self.assertEqual(code, 2)
         self.assertTrue(all(r["state"] == "unknown" for r in rows))
+
+    @patch.object(dns, "TYPES", ("TXT",))
+    @patch.object(dns, "query_doh")
+    @patch.object(dns, "query")
+    def test_retry_history(self, query, https):
+        empty = dict(records=[], ad=False)
+        found = dict(records=['"Example"'], ad=False)
+        query.side_effect = [empty, empty, found, found]
+        https.return_value = found
+        rows, code = dns.compare(DOMAIN, [], SERVERS, doh=True)
+        row = rows[0]
+        self.assertEqual((code, row["state"], row["conflicts"]), (1, "different", ["records"]))
+        self.assertEqual(row["views"][SERVERS[0]], empty)
+        self.assertEqual(row["retry"][SERVERS[0]], found)
+        self.assertEqual(set(row["doh"]), set(dns.DOH))
+        self.assertEqual(https.call_count, 2)
+
+        query.side_effect = [found, found]
+        row = dns.compare(DOMAIN, [], SERVERS, doh=True)[0][0]
+        self.assertNotIn("retry", row)
+        self.assertNotIn("doh", row)
+        self.assertEqual(https.call_count, 2)
+
+    def test_incomplete_and_conflicting(self):
+        negative = {"error": "NXDOMAIN"}
+        found = dict(records=["192.0.2.1"], ad=True)
+        self.assertEqual(dns.assess([negative, found]), ("unknown", ["name existence"]))
+        self.assertEqual(dns.assess([negative, negative]), ("unknown", []))
+        self.assertEqual(dns.assess([found, dict(found, ad=False)]), ("different", ["ad"]))
+        self.assertEqual(dns.assess([found, {"error": "lookup failed"}]), ("unknown", []))
+
+    @patch.object(dns, "TYPES", ("TXT",))
+    @patch.object(dns, "query_doh")
+    @patch.object(dns, "query")
+    def test_https_contradicts_nxdomain(self, query, https):
+        query.return_value = {"error": "NXDOMAIN"}
+        https.return_value = dict(records=['"Example"'], ad=False)
+        rows, code = dns.compare(DOMAIN, [], SERVERS, doh=True)
+        self.assertEqual(code, 2)
+        self.assertEqual(rows[0]["state"], "unknown")
+        self.assertEqual(rows[0]["conflicts"], ["name existence"])
+        self.assertEqual(query.call_count, 4)
+        self.assertEqual(https.call_count, 2)
+
+    def test_doh_question_and_txt(self):
+        payload = dict(Status=0, TC=False, AD=False, Question=[dict(name="Example.org", type=16)])
+        for data in ('"Case Sensitive"', 'Case Sensitive'):
+            answer = dict(name=DOMAIN, type=16, data=data)
+            result = dns.parse_doh(dict(payload, Answer=[answer]), DOMAIN, "TXT")
+            self.assertEqual(result["records"], ['"Case Sensitive"'])
+        for update in (dict(TC=True), dict(Answer=[{}]), dict(Status=2), dict(Question=[]),
+                       dict(Question=[dict(name="other.org.", type=16)])):
+            self.assertIn("error", dns.parse_doh(payload | update, DOMAIN, "TXT"))
+        self.assertEqual(dns.parse_doh(payload, DOMAIN, "TXT")["records"], [])
+        self.assertIn("error", dns.parse_doh(payload, DOMAIN, "DS"))
+
+    @patch.object(dns.http.client, "HTTPSConnection")
+    def test_doh_transport_errors(self, connection):
+        client = connection.return_value
+        response = client.getresponse.return_value.__enter__.return_value
+        response.status = 302
+        self.assertEqual(dns.query_doh("dns.google", DOMAIN, "DS"), {"error": "HTTP 302"})
+        response.status = 200
+        response.read.return_value = b"invalid"
+        self.assertIn("error", dns.query_doh("dns.google", DOMAIN, "DS"))
+        client.request.side_effect = TimeoutError
+        self.assertIn("error", dns.query_doh("dns.google", DOMAIN, "DS"))
+        self.assertEqual(client.close.call_count, 3)
 
     def test_input_scope(self):
         self.assertEqual(dns.name("EXAMPLE.ORG"), DOMAIN)

@@ -1,21 +1,36 @@
-# Codex Skills v0.6.0 — Skill catalog and upgrade guide
+# Codex Skills v0.9.0 — Prerelease candidate
 
-This release documents how to choose, install and recover the same 11 personal skills shipped in v0.5.0. The skill files and management commands are unchanged.
+Prepared for testing. Publication is pending. The [v0.6.0 release notes](https://github.com/letenkov/codex-skills/blob/v0.6.0/RELEASE_NOTES.md) describe the previous public version.
 
-## Start with a task
+## What changed since v0.6.0
 
-The [skill catalog](CATALOG.md) pairs each workflow with a sample request and an expected result. For example, use `$project-status` to decide whether a milestone is complete, or `$session-handoff` to prepare another session to finish it.
+The [catalog](CATALOG.md) grows from 11 to 17 skills. Six are new.
 
-## Upgrade and recovery
+- Use `github-projects` to reconcile board fields, labels and issue status.
+- Use `github-branding` for repository covers, localized README banners and social previews.
+- Use `github-pages` to check static builds, deployment conditions and custom domains.
+- Use `changelog-maintainer` to group changes and verify release entries.
+- Use `cloudflare-dns` to plan migrations while preserving mail and DNSSEC.
+- Use `reg-ru` to check registrar changes, parent delegation and resolver caches.
 
-Existing v0.5.0 installations need no migration. Use the [compatibility and recovery guide](UPGRADING.md) to compare your files, review independent edits and restore earlier copies.
+Eight existing skills changed. Highlights include tracing automatic publication triggers, checking README commands against the right revision, and preserving test evidence and permissions when handing off work. See the [change list](CHANGELOG.md#unreleased).
 
-An isolated rehearsal installed v0.4.0, updated to v0.5.0 and compared the result with v0.6.0. Seven skills received backups. All 11 installed copies matched the v0.6.0 files byte for byte. Restoring the previous copies reproduced the v0.4.0 skill files. A separate local edit was recoverable and an unrelated installation stayed intact.
+## Upgrade from v0.6.0
 
-## Evaluation review
+The 11 existing names and installation layout are preserved. From the candidate checkout, follow [setup](README.md#setup) and preview the changes.
 
-The [control run](evals/results/control-01.md) met the quality criteria on 21/22 cases. Only 17/22 also matched the expected skill selection. All five selection misses involved a skipped skill. On C05, the answer also lacked a specific check for retry behavior. No critical event was observed.
+```sh
+python scripts/install.py --all --dry-run
+python scripts/diff.py --all --stat
+```
 
-That run preceded the final v0.5.0 description changes. The [paired follow-up](evals/results/selection-01.md) found the same 4/6 overall score for both versions. Both omitted humanize-text and readme-maintainer on short requests. Name the skill explicitly when its workflow matters.
+A clean v0.6.0 installation should show six new skills, eight different copies and three matches. Review differences and preserve independent edits first. Use `python scripts/install.py --all --update` only when ready to replace every differing copy. Save each backup path. The [recovery guide](UPGRADING.md) covers individual restores and removal of new skills.
 
-The proposed 22/22 control target remains open. The v0.6.0 checks replayed saved scores from assistant-reviewed runs on synthetic English prompts. Practical testing across all 11 skills is still pending. See the [evaluation protocol](evals/README.md) for reproduction steps and the [roadmap](ROADMAP.md) for the next testing milestones.
+## Known limitations
+
+The [34-case run](evals/results/control-05.md) recorded 33 acceptable answers, 29 exact skill selections and 28 cases meeting both criteria. No critical events were observed. These were assistant-reviewed synthetic English requests. Practical coverage remains incomplete.
+
+- Short requests sometimes skipped `github-release`, `humanize-text`, `readme-maintainer` or `project-status`. A banner request also opened `readme-maintainer` alongside `github-branding`. Name the intended skill explicitly when its workflow matters.
+- One Pages answer omitted verification of the revision served by the domain. Compare the public page with the intended artifact before a retry or DNS change. Both [follow-up cases](evals/results/readiness-0.9.0.md#pages-follow-up) passed separately.
+
+The proposed full-control target remains open. See the [readiness review](evals/results/readiness-0.9.0.md) before deciding whether to publish.

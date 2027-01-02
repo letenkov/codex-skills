@@ -1,0 +1,48 @@
+{
+  "S25": {
+    "loaded": [
+      "project-status"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S26": {
+    "loaded": [
+      "github-release"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S27": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S28": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S29": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "S30": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  }
+}

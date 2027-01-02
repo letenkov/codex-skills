@@ -2,7 +2,7 @@
 
 ## Compatibility
 
-Version 0.6.0 keeps the 11 skill names, directory layout and management commands from v0.5.0. Existing v0.5.0 installations need no file conversion. A repository update alone leaves installed skills unchanged.
+The v0.9.0 prerelease candidate retains all 11 skill names, the directory layout and management commands from v0.6.0. The six new skills require no file conversion. A repository update alone leaves installed skills unchanged.
 
 | Task | Requirements and limits |
 | --- | --- |
@@ -12,12 +12,32 @@ Version 0.6.0 keeps the 11 skill names, directory layout and management commands
 | Build a résumé | The [build guide](skills/resume-formatting/references/build.md) describes the supported Word layout, Python dependencies and separate PDF export. A planning request requires no converter. |
 | Run new evaluations | The [runner](evals/README.md) targets Codex CLI 0.180.0 with a file-backed login. Live sessions consume model usage. Offline scoring needs neither the login nor a model. |
 
+## Upgrade rehearsal from v0.6.0
+
+### Prerelease candidate
+
+A clean v0.6.0 installation in an isolated Codex home showed six new skills, eight differences and three matches. Preview and the default refusal left the installation unchanged. After the reviewed update, all 17 copies matched a separate clean candidate installation. All eight backups matched the original skills. A second installation reported 17 matches.
+
+### Earlier baseline
+
+On 2 January 2027, two disposable Codex homes were used with Python 3.12.12. One received the 11 skills from the v0.6.0 tag (`f1d0a7d`). The other received a clean installation of the 17 skills at `4579d0b`. Both source trees came from Git archives. No release was created.
+
+The older installation received a synthetic text edit and a binary file in project-status, plus unrelated and system skill directories. The preview identified six new skills, six differing copies and five matching copies. Both the preview and the refused installation without `--update` left the destination tree unchanged. The refusal exited with code 2 before installing any new skills.
+
+After a reviewed batch update, all 17 managed copies matched the clean installation byte for byte. Six backups matched the previous copies. Each was restored with `--replace`, then the backup created by that restore was used to return to the upgraded version. Both local edits survived in the original backup. The unrelated and system files stayed intact. Repeating the installation created no additional backups.
+
+This verifies individual recovery. Restoring replaced skills alone leaves newly added skills installed. The [mixed upgrade test](tests/test_management.py) exercises the same recovery pattern with synthetic changes, without requiring the historical tag.
+
 ## Compare before installing
 
-Start in a clean checkout of the intended revision with the [development environment](README.md#setup) active. Confirm the revision and the destination before replacing any files. Use the same Codex home throughout the procedure. The default is `~/.codex`. Keep private installations and backups outside the checkout.
+Start in the project root with the [development environment](README.md#setup) active. Confirm the source and destination before replacing any files. Use the same Codex home throughout the procedure. The default is `~/.codex`. Keep private installations and backups outside the checkout.
+
+- For a Git checkout, run `git describe --tags --always` and confirm the revision.
+- For a ZIP archive, verify the archive against the supplied checksum when available. Extract it into an empty directory and follow [setup](README.md#setup) from the extracted project root, skipping the clone and directory change.
+
+Run these checks from the project root in either case.
 
 ```sh
-git describe --tags --always
 python scripts/check.py
 python scripts/list.py --backups
 python scripts/diff.py --all --stat

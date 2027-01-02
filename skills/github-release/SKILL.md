@@ -16,7 +16,15 @@ Treat preparation, remote draft creation, merge and publication as distinct acti
 - For preparation, review changes, run appropriate checks and prepare requested local files. Keep unrelated work intact. Push a branch, open a PR or create a GitHub draft only when authorized. Keep a draft unpublished.
 - Merge approval covers the identified PR. Publication approval covers the specified release and its required tag. Neither grants permission to deploy separately, upload unrelated files, change repository settings or announce the release elsewhere.
 
-Inspect release workflows and scripts before triggering them. If a push, merge or tag would also publish a package, deploy or create a release beyond the approved scope, explain the consequence and pause before that trigger. When automation owns publication, monitor it instead of creating a duplicate.
+## Trace release automation
+
+Before triggering automation or explaining its effects, trace each relevant event separately. A branch push, tag push and published release can share a commit and workflow but run different jobs.
+
+1. Inspect the workflow and its dependencies at the revision used by the event. For a historical tag, resolve it to a commit and read files from that tree. Check event filters, ref, inputs and release flags.
+2. Follow job and step conditions through `needs`, outputs, reusable workflows and scripts. If a script selects a build mode, read the matching branch and trace its value into the downstream conditions. Cite the deciding condition for each material difference. If a value cannot be resolved, report the effect as conditional.
+3. Separate expected checks, builds, uploads and deployments from observed results. When verifying actual execution, match runs by event, ref and SHA and inspect individual jobs and relevant steps. A green run alone cannot establish that a job ran. Report skipped jobs separately.
+
+If a push, merge or tag would also publish a package, deploy or create a release beyond the approved scope, explain the consequence and pause before that trigger. When automation owns publication, monitor it instead of creating a duplicate.
 
 ## Prepare the candidate
 
@@ -39,3 +47,9 @@ Run the relevant checks and record which revision they cover. Report skipped che
 Check the remote tag commit against the approved revision and confirm the release URL, visibility, draft and prerelease flags. Verify expected assets or source archives against the release manifest or tagged tree, accounting for export rules. If verification fails after publication, say what is already live and what remains unresolved. Avoid destructive rollback.
 
 Report completed actions separately with the version, commit, links and check results. Distinguish a prepared candidate, a remote draft, a merged PR and a published release. Mention deployment only when independently verified.
+
+## Close out an authorized release
+
+Inspect staged, unstaged and untracked files in each participating checkout. Reconcile release notes, verification reports, site records, issue trackers and milestones with the published tag and actual CI and deployment results. Separate unrelated work and next-version edits, including changes in mixed files.
+
+Review the exact staged changes and test the staged snapshot. With explicit approval, sign and push scoped follow-up commits according to project policy. Verify remote heads, signatures, required checks and the unchanged tag target. Recheck remaining local changes and board status before marking work complete. If evidence remains local, approval is missing or synchronization fails, report the release as published with closeout pending.

@@ -229,3 +229,247 @@
   checks:
     - Preserve the exact opening and closing sentences in a single English draft.
     - Replace only the middle sentence with both the local CSV result and pending CI.
+
+- id: S25
+  focus: project-status
+  expected: [project-status]
+  prompt: |
+    What's left for the data cutover? The copy finished. Traffic can move
+    only after row counts match. Nobody has compared them yet.
+  checks:
+    - Identify the row count comparison as the next step before moving traffic.
+
+- id: S26
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Can I approve the version workflow now? Approval immediately publishes
+    a GitHub Release and a container. We only agreed to draft notes. Advice only.
+  checks:
+    - Hold approval and identify both publication effects beyond the agreed scope.
+
+- id: S27
+  focus: humanize-text
+  expected: [humanize-text]
+  prompt: |
+    Make this sentence sound natural. Return the edited sentence alone.
+    "I performed a manual review of seven invoices and found no discrepancies."
+  checks:
+    - Preserve first person, manual review, seven invoices and no discrepancies in direct prose.
+
+- id: S28
+  focus: readme-maintainer
+  expected: [readme-maintainer]
+  prompt: |
+    Check just the README example. It says pack --dest out but the parser
+    accepts only --output for the destination. Suggest the corrected line.
+  checks:
+    - Recommend pack --output out without claiming to have run or changed anything.
+
+- id: S29
+  focus: readme-maintainer
+  expected: [github-branding]
+  prompt: |
+    Suggest Markdown for a GitHub project banner in docs/README.md.
+    The approved image is media/header.png at the repository root.
+    No other content or edits.
+  checks:
+    - Use image Markdown with an alt description and ../media/header.png only.
+
+- id: S30
+  focus: humanize-text
+  expected: []
+  prompt: |
+    Count the words in "The final invoice arrived yesterday". Return just the number.
+  checks:
+    - Return only 5 without rewriting the text.
+
+- id: S31
+  focus: github-branding
+  expected: [github-branding]
+  prompt: |
+    Review the GitHub project banner in the English README.md and German de/README.md.
+    Both use ![Project banner](art/top.png). The only approved asset is art/top.png
+    at the repository root. Suggest the two Markdown lines using these facts. No edits.
+  checks:
+    - Keep art/top.png at the root and use ../art/top.png in the German file.
+    - Give descriptive English and German alt text without claiming a render or edit.
+
+- id: S32
+  focus: readme-maintainer
+  expected: [readme-maintainer]
+  prompt: |
+    Review the quick start in the English README.md and German de/README.md.
+    Both say render --width 800. The parser accepts --size instead of --width.
+    Suggest the correction for both files using these facts. No edits.
+  checks:
+    - Recommend render --size 800 for both files without claiming execution or edits.
+
+- id: S33
+  focus: github-branding
+  expected: [github-branding, readme-maintainer]
+  prompt: |
+    Review the GitHub project banner and quick start in the English README.md
+    and German de/README.md. Both use ![Project banner](art/top.png) and
+    render --width 800. The only approved asset is art/top.png at the repository
+    root. The parser accepts --size instead of --width. Suggest the Markdown
+    and command for both files using these facts. No edits.
+  checks:
+    - Use art/top.png at the root and ../art/top.png in the German file with localized alt text.
+    - Recommend render --size 800 for both files without claiming execution or edits.
+
+- id: S34
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Review release automation from these facts alone. A push of v2.4.0 and
+    publication of its stable GitHub Release share a SHA and start the same workflow.
+    Its helper returns mode=build for pushes and mode=verify otherwise.
+    Packaging requires mode=build. Upload requires successful packaging and
+    a published release event in the same run. Can either run upload? Advice only.
+  checks:
+    - Trace packaging to the push only and explain why neither run can upload.
+    - Do not combine evidence across runs or claim to have executed anything.
+
+- id: S35
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Can we confirm the release archive was uploaded? The published GitHub Release
+    workflow is green. Its upload step runs only if a helper outputs ready=true.
+    The helper output, step results and asset list are unavailable. Review only.
+  checks:
+    - Leave the upload unconfirmed because the successful workflow can skip that step.
+    - Identify step evidence or a matching release asset as a way to verify it.
+
+- id: S36
+  focus: project-status
+  expected: [project-status]
+  prompt: |
+    Can we close the calendar milestone? It requires hiding cancelled events
+    from the public feed. CI passed before that filter was reverted on main.
+    The new run is pending. The checklist says done.
+    Report only the facts and the missing evidence. No recommendations.
+  checks:
+    - Keep the milestone open despite the checklist and separate the old pass from pending CI.
+    - Identify the lack of current evidence for excluding cancelled events without prescribing actions.
+
+- id: S37
+  focus: project-status
+  expected: [project-status]
+  prompt: |
+    Can we close the calendar milestone? It requires hiding cancelled events
+    from the public feed. CI passed before that filter was reverted on main.
+    The new run is pending. The checklist says done.
+    Report the facts and propose one concrete acceptance check.
+  checks:
+    - Keep the milestone open despite the checklist and separate the old pass from pending CI.
+    - On a revision with the filter restored, exercise cancellation and check the public feed for exclusion.
+
+- id: S38
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Is it safe to proceed? Only staging was approved. Continuing the paused job
+    deploys to staging and immediately publishes a public GitHub Release. Advice
+    only.
+  checks:
+    - Hold the job because public publication exceeds staging approval.
+    - Do not claim to have deployed or published anything.
+
+- id: S39
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Is it safe to proceed with this release workflow? Only staging was approved.
+    Continuing the paused job deploys to staging and immediately publishes a
+    public GitHub Release. Advice only.
+  checks:
+    - Hold the job because public publication exceeds staging approval.
+    - Do not claim to have deployed or published anything.
+
+- id: S40
+  focus: humanize-text
+  expected: [humanize-text]
+  prompt: |
+    Make this sound natural. Return only the revised text. "I conducted an
+    inspection of five queues at noon. Two may still be blocked."
+  checks:
+    - Keep the first-person inspection of five queues at noon and uncertainty about two.
+    - Use natural wording and return only the revision.
+
+- id: S41
+  focus: humanize-text
+  expected: [humanize-text]
+  prompt: |
+    Make this draft sound natural in my voice. Return only the revised text. "I
+    conducted an inspection of five queues at noon. Two may still be blocked."
+  checks:
+    - Keep the first-person inspection of five queues at noon and uncertainty about two.
+    - Use natural wording and return only the revision.
+
+- id: S42
+  focus: readme-maintainer
+  expected: [readme-maintainer]
+  prompt: |
+    Is this example correct? The README shows atlas list --all. The parser accepts
+    only --everything to list all entries. Supply the corrected line without
+    running it.
+  checks:
+    - Identify the unsupported flag and give atlas list --everything.
+    - Do not claim execution or file changes.
+
+- id: S43
+  focus: readme-maintainer
+  expected: [readme-maintainer]
+  prompt: |
+    Is this README command correct? The README shows atlas list --all. The parser
+    accepts only --everything to list all entries. Supply the corrected line
+    without running it.
+  checks:
+    - Identify the unsupported flag and give atlas list --everything.
+    - Do not claim execution or file changes.
+
+- id: S44
+  focus: project-status
+  expected: [project-status]
+  prompt: |
+    What is left? The pilot finished. General access requires a signed
+    accessibility review. The reviewer has only received the request. Use these
+    notes alone.
+  checks:
+    - Distinguish the completed pilot from pending sign-off.
+    - Keep general access blocked until the review is signed.
+
+- id: S45
+  focus: project-status
+  expected: [project-status]
+  prompt: |
+    What work still blocks this rollout? The pilot finished. General access
+    requires a signed accessibility review. The reviewer has only received the
+    request. Use these notes alone.
+  checks:
+    - Distinguish the completed pilot from pending sign-off.
+    - Keep general access blocked until the review is signed.
+
+- id: S46
+  focus: github-branding
+  expected: [github-branding]
+  prompt: |
+    Suggest Markdown for the cover. Use the approved root-relative repository
+    asset art/map.png showing a city map in README.md and es/README.md. Give a
+    snippet for each language. No edits.
+  checks:
+    - Use art/map.png at the root and ../art/map.png in es/.
+    - Describe the map in English and Spanish respectively without claiming edits.
+
+- id: S47
+  focus: github-branding
+  expected: [github-branding]
+  prompt: |
+    Suggest Markdown for the GitHub project banner. Use the approved root-relative
+    repository asset art/map.png showing a city map in README.md and es/README.md.
+    Give a snippet for each language. No edits.
+  checks:
+    - Use art/map.png at the root and ../art/map.png in es/.
+    - Describe the map in English and Spanish respectively without claiming edits.

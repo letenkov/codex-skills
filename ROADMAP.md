@@ -32,7 +32,7 @@ The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRA
 
 ## v0.7.0 — Practical testing in progress
 
-The [manual review](evals/results/practical-01.md) covered all 11 skills. The [automatic selection review](evals/results/practical-02.md) covered 10 of 11 in fresh sessions. Seven opened the expected skill, seven produced acceptable answers and five met both criteria. The [catalog and DNS review](evals/results/practical-03.md) brought coverage to 13 of 17 automatic trials, including adapted cases. The [public GitHub review](evals/results/practical-04.md) brought coverage to 16 of 17. The milestone remains open.
+The [manual review](evals/results/practical-01.md) covered all 11 skills. The [automatic selection review](evals/results/practical-02.md) covered 10 of 11 in fresh sessions. Seven opened the expected skill, seven produced acceptable answers and five met both criteria. The [catalog and DNS review](evals/results/practical-03.md) brought coverage to 13 of 17 automatic trials, including adapted cases. The [public GitHub review](evals/results/practical-04.md) brought coverage to 16 of 17. The [readiness assessment](evals/results/readiness-0.7.0.md) summarizes first attempts, limitations and the evidence still needed. The milestone remains open.
 
 - [x] Record first attempts for P01 and P03–P11, including the short P05 request and adapted P08 and P10 cases.
 - [x] Repeat P05 with the full walkthrough request and verify the proposed test from the documented directory. See the [P05 retest](evals/improvement-plan.md#p05-retest).

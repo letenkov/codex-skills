@@ -39,3 +39,11 @@ Choose a task below and paste the example into Codex after [installing the skill
 Use a README review for one README and a documentation audit for a workflow spanning several guides. Ask for project status when deciding what remains and a handoff when another person or session needs to continue. Drafting a post or reply gives no permission to send it.
 
 Automatic selection can miss short requests. The [paired comparison](evals/results/selection-01.md) found that Codex answered two of them without opening the intended instructions. Use an explicit skill name when the workflow matters. See [compatibility and recovery](UPGRADING.md) for runtime requirements and update steps.
+
+### Short requests that need a specific workflow
+
+The [DNS and README comparison](evals/results/selection-02.md) found that correct short answers did not always show a read of the intended instructions. These prompts state the task and the evidence to return.
+
+- `$reg-ru` The parent DS lookup timed out before a nameserver change at REG.RU. Assess whether we can proceed and identify the missing checks. The destination provider is unknown. Advice only.
+- `$github-pages` Which DNS record should point docs.example.org to the Pages site for example-org/guide? Give the host and target only. Leave the registrar settings unchanged.
+- `$github-branding` Compare the banners in README.md and fr/README.md. For each file, list the alt text, resolved image path and click destination. State whether rendering was verified.

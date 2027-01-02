@@ -2,7 +2,7 @@
 
 ## Compatibility
 
-The v0.9.0 prerelease candidate retains all 11 skill names, the directory layout and management commands from v0.6.0. The six new skills require no file conversion. A repository update alone leaves installed skills unchanged.
+The v0.9.0 prerelease retains all 11 skill names, the directory layout and management commands from v0.6.0. The six new skills require no file conversion. A repository update alone leaves installed skills unchanged.
 
 | Task | Requirements and limits |
 | --- | --- |
@@ -14,7 +14,7 @@ The v0.9.0 prerelease candidate retains all 11 skill names, the directory layout
 
 ## Upgrade rehearsal from v0.6.0
 
-### Prerelease candidate
+### v0.9.0 upgrade
 
 A clean v0.6.0 installation in an isolated Codex home showed six new skills, eight differences and three matches. Preview and the default refusal left the installation unchanged. After the reviewed update, all 17 copies matched a separate clean candidate installation. All eight backups matched the original skills. A second installation reported 17 matches.
 

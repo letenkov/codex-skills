@@ -25,7 +25,7 @@ Each skill has its own directory under `skills/`. The `SKILL.md` file contains t
 
 This repository is the source of truth. Changes here do not automatically update the installed copies in `~/.codex/skills/`.
 
-This checkout prepares [v0.11.0 — Release Planning](RELEASE_NOTES.md). The latest published [prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.10.0) includes 18 skills. [v0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) remains the latest stable release.
+The [v0.11.0 — Release Planning prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.11.0) includes 18 skills. See the [release notes](RELEASE_NOTES.md). [v0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) remains the latest stable release.
 
 ## Setup
 

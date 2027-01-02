@@ -93,14 +93,14 @@ The [prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.10.0) 
 
 ## v0.11.0 — Release Planning
 
-The [local prerelease candidate](RELEASE_NOTES.md) updates only github-release. The approved title is `v0.11.0 — Release Planning`.
+The [published prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.11.0) updates only github-release. The approved title is `v0.11.0 — Release Planning`.
 
 - [x] Keep each feature with its own tests and documentation. Require explicit agreement to combine independent outcomes.
 - [x] List included and excluded work, confirm scope and flag changes against the final diff.
 - [x] Recommend one of two or three title options when needed. Check the exact approved wording and flag misleading titles.
 - [x] Verify [four planning scenarios](evals/results/release-planning-01.md) in fresh read-only sessions.
 - [x] Rehearse the [upgrade from v0.10.0](UPGRADING.md#upgrade-rehearsal-from-v0100).
-- [ ] Verify the final revision and CI before requesting publication approval.
+- [x] Verify [main CI](https://github.com/letenkov/codex-skills/actions/runs/53296695873) at `ea3b2c1`. Publish the approved prerelease on 2027-01-02 at 12:24:27 UTC. Confirm the tag points to that commit and all 156 files in the GitHub source ZIP match the tagged export byte for byte. The workflow has no tag trigger. The latest stable release remains v0.6.0.
 
 ## v1.0.0 — Future stable release
 

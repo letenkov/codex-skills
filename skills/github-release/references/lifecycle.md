@@ -12,11 +12,11 @@ Plan dependent work early. Stage numbers group responsibilities. Project automat
 
 ## 1. Plan the release
 
-Plan one feature on one branch through one PR to one release. Record explicit approval for any named exceptions. Propose the exact title and track its approval separately from publication. Define the version, user outcome, acceptance criteria, scope, exclusions, dependencies, artifacts and compatibility impact. Follow the project's release cadence. Link the plan, release issue, milestone, implementation issues and PRs where used. Check labels, priority, ownership and board visibility. Start draft notes. Identify documentation, site and editorial owners early.
+Plan one feature on one branch through one PR to one release. Record explicit approval for any named exceptions. Record the included and excluded outcomes. Track scope, exact title and publication approvals separately. Offer two or three title options with a recommendation unless the user has chosen a title. Define the version, user outcome, acceptance criteria, scope, exclusions, dependencies, artifacts and compatibility impact. Follow the project's release cadence. Link the plan, release issue, milestone, implementation issues and PRs where used. Check labels, priority, ownership and board visibility. Start draft notes. Identify documentation, site and editorial owners early.
 
 ## 2. Review implementation
 
-Compare the previous relevant tag with the proposed tree. Account for reverts, generated inputs and workspace dependencies. Map each change to the feature or its required tests and documentation. Flag independent outcomes for separate releases unless the user explicitly approved the combination. Check affected interfaces, clients, examples, migrations, tests and compatibility. Move unfinished work out explicitly. Group authorized commits by task and verify required signatures.
+Compare the previous relevant tag with the proposed tree. Account for reverts, generated inputs and workspace dependencies. Check for missing agreed outcomes and unexpected additions. Reconcile any scope change with the user and reassess the title. Map each change to the feature or its required tests and documentation. Flag independent outcomes for separate releases unless the user explicitly approved the combination. Check affected interfaces, clients, examples, migrations, tests and compatibility. Move unfinished work out explicitly. Group authorized commits by task and verify required signatures.
 
 ## 3. Verify the feature
 
@@ -28,7 +28,7 @@ Use the project's declared tools, lockfiles, runtime matrix and CI commands. Ins
 
 ## 5. Prepare release documentation
 
-Reconcile README, roadmap, issue records, version files, API examples, licenses, notices, upgrade steps, limitations and verification reports. Match the changelog to the diff. Keep future entries separate. Finalize only confirmed release content and dates. Leave publication evidence pending. Check links and disclosure boundaries in source and generated output.
+Reconcile README, roadmap, issue records, version files, API examples, licenses, notices, upgrade steps, limitations and verification reports. Match the title, release notes and changelog to the diff. Remove claims about deferred features from the proposed notes and flag any misleading approved title for review. Keep future entries separate. Finalize only confirmed release content and dates. Leave publication evidence pending. Check links and disclosure boundaries in source and generated output.
 
 ## 6. Check the exact candidate before tagging
 

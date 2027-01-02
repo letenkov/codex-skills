@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Changed
+
+- Plan a single feature per release with [github-release](skills/github-release/SKILL.md). Agree on included and deferred work, choose an accurate title and recheck both against the final changes.
+- Require explicit approval for bundling independent features or changing an approved title. Keep publication permission separate.
+
+## 0.10.0 - 2027-01-02
+
+[GitHub prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.10.0) · [Release notes](https://github.com/letenkov/codex-skills/blob/afb9b5520eecbe8df05374b6d225e2eaa59bb2b72c587e39d6ff590fca99e1ea/RELEASE_NOTES.md)
+
 ### Added
 
 - Add [impeccable-audit](skills/impeccable-audit/SKILL.md) for website design reviews and Impeccable scan triage.

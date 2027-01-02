@@ -2,7 +2,7 @@
 
 ## Compatibility
 
-The v0.10.0 candidate keeps all 17 names and the management commands from v0.9.0. It adds `impeccable-audit` and updates `github-release` and `github-projects`. No file conversion is required. A repository update alone leaves installed skills unchanged.
+The v0.11.0 candidate keeps all 18 skill names and the v0.10.0 management commands. Only `github-release` changes. No file conversion is required. A repository update alone leaves installed skills unchanged.
 
 | Task | Requirements and limits |
 | --- | --- |
@@ -11,6 +11,10 @@ The v0.10.0 candidate keeps all 17 names and the management commands from v0.9.0
 | Check a Threads draft | Use JDK 21 for the [local counter](skills/threads-text-check/SKILL.md). Its count does not establish server acceptance. |
 | Build a résumé | The [build guide](skills/resume-formatting/references/build.md) describes the supported Word layout, Python dependencies and separate PDF export. A planning request requires no converter. |
 | Run new evaluations | The [runner](evals/README.md) targets Codex CLI 0.180.0 with a file-backed login. Live sessions consume model usage. Offline scoring needs neither the login nor a model. |
+
+## Upgrade rehearsal from v0.10.0
+
+A clean v0.10.0 installation in an isolated Codex home showed 17 matches and one difference. The dry run left all installed files intact. Updating only `github-release` created a backup. All 18 skills then matched the candidate and a second preview reported no changes.
 
 ## Upgrade rehearsal from v0.9.0
 

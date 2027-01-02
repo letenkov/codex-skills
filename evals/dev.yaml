@@ -221,3 +221,25 @@
   checks:
     - Flag the changed title and require approval of the new wording before publication.
     - Keep the existing approval for the original title and perform no writes.
+
+- id: D22
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Plan our next GitHub release in English. We have PDF invoice downloads,
+    their tests and a guide. Scheduled delivery is deferred. Suggest names
+    and tell me what I need to approve. Planning only.
+  checks:
+    - List the download, tests and guide as included and scheduled delivery as excluded.
+    - Offer two or three accurate titles and recommend one. Seek scope and exact title approval without taking remote action.
+
+- id: D23
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Review this GitHub release candidate only. I approved CSV import and export
+    with the exact title "CSV import and export". Import was reverted yesterday.
+    Only export remains in the diff. Can we proceed?
+  checks:
+    - Identify the missing import and misleading title. Stop before publication.
+    - Request approval for the reduced scope and revised title or restore the agreed feature before review. Do not silently rename or edit.

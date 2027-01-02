@@ -65,9 +65,9 @@ The [prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) s
 
 The [practical follow-up](evals/results/practical-05.md) covers 15 skills. The v0.9.0 scope remains at 17 skills and 34 controls. The [README recheck](evals/results/selection-05.md#readme-installation-review) still opened an extra skill. The [status recheck](evals/results/status-verification-04.md) passed the handoff and two of three C05 attempts. Both [Pages follow-up cases](evals/results/readiness-0.9.0.md#pages-follow-up) required checking the publicly served revision before taking action. The five selection misses remain open. See the [remaining checks](evals/results/readiness-0.9.0.md#remaining-work-in-priority-order).
 
-## v0.10.0 — Local prerelease candidate
+## v0.10.0 — Published prerelease
 
-The [candidate](RELEASE_NOTES.md) builds on the v0.9.0 documentation closeout at `7f11315` and includes 18 skills. Keep the [published v0.9.0 results](evals/results/readiness-0.9.0.md) intact.
+The [prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.10.0) builds on the v0.9.0 documentation closeout at `7f11315` and includes 18 skills. Keep the [published v0.9.0 results](evals/results/readiness-0.9.0.md) intact.
 
 ### 1. Integrate the interface audit
 
@@ -88,8 +88,19 @@ The [candidate](RELEASE_NOTES.md) builds on the v0.9.0 documentation closeout at
 
 ### 4. Review the prerelease
 
-- [x] Document the [known limitations](RELEASE_NOTES.md#known-limitations), control results and upgrade procedure for local testing.
-- [ ] Verify the final commit, archive and CI before publication. Review the evidence and obtain release approval.
+- [x] Document the [known limitations](https://github.com/letenkov/codex-skills/blob/v0.10.0/RELEASE_NOTES.md#known-limitations), control results and upgrade procedure for local testing.
+- [x] Publish the approved prerelease at `afb9b55` after [CI passed](https://github.com/letenkov/codex-skills/actions/runs/53292134275). Verify the remote tag and compare all 155 files in the GitHub source ZIP with the tagged tree. Every file matched byte for byte.
+
+## v0.11.0 — Release Planning
+
+The [local prerelease candidate](RELEASE_NOTES.md) updates only github-release. The approved title is `v0.11.0 — Release Planning`.
+
+- [x] Keep each feature with its own tests and documentation. Require explicit agreement to combine independent outcomes.
+- [x] List included and excluded work, confirm scope and flag changes against the final diff.
+- [x] Recommend one of two or three title options when needed. Check the exact approved wording and flag misleading titles.
+- [x] Verify [four planning scenarios](evals/results/release-planning-01.md) in fresh read-only sessions.
+- [x] Rehearse the [upgrade from v0.10.0](UPGRADING.md#upgrade-rehearsal-from-v0100).
+- [ ] Verify the final revision and CI before requesting publication approval.
 
 ## v1.0.0 — Future stable release
 

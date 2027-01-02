@@ -29,11 +29,15 @@ class EvalTests(unittest.TestCase):
     def test_replay_reviewed_runs(self):
         for split, report, counts in (
             ("dev", "dev-pilot-01", (11, 9, 9, 8)),
+            ("dev", "impeccable-audit-01-dev", (1, 1, 1, 1)),
+            ("control", "impeccable-audit-01-control", (2, 2, 2, 2)),
             ("control", "control-01", (22, 17, 21, 17)),
             ("control", "control-02", (34, 29, 33, 28)),
             ("control", "control-03", (34, 30, 33, 29)),
             ("control", "control-04", (34, 29, 34, 29)),
             ("control", "control-05", (34, 29, 33, 28)),
+            ("control", "control-06", (36, 34, 36, 34)),
+            ("control", "github-projects-01", (2, 2, 2, 2)),
             ("selection", "selection-01-a", (6, 4, 6, 4)),
             ("selection", "selection-01-b", (6, 4, 6, 4)),
             ("selection", "selection-02-a", (3, 1, 3, 1)),
@@ -47,6 +51,7 @@ class EvalTests(unittest.TestCase):
             ("selection", "selection-04-b2", (3, 2, 3, 2)),
             ("selection", "selection-05", (10, 4, 8, 4)),
             ("selection", "release-automation-01", (2, 2, 2, 2)),
+            ("selection", "release-automation-02", (2, 1, 2, 1)),
             ("selection", "release-dns-01", (3, 3, 2, 2)),
             ("selection", "status-verification-03-a", (2, 1, 2, 1)),
             ("selection", "status-verification-03-b", (2, 2, 2, 2)),

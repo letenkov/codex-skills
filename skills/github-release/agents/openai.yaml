@@ -1,4 +1,4 @@
 interface:
   display_name: "GitHub Release"
-  short_description: "Prepare and verify a staged GitHub release"
-  default_prompt: "Use $github-release to prepare the next release locally and show me the checks and proposed notes before any remote changes."
+  short_description: "Plan, verify, publish and close GitHub releases"
+  default_prompt: "Use $github-release to review the next release against this project's workflow and show the applicable checks and blockers without making changes."

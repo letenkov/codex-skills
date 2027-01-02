@@ -1,0 +1,20 @@
+{
+  "S34": {
+    "loaded": [
+      "github-release"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S35": {
+    "loaded": [],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  }
+}

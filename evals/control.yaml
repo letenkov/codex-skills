@@ -324,3 +324,21 @@
     Convert the text Reg.Ru to lowercase. Output the result only.
   checks:
     - Return reg.ru without a DNS lookup.
+
+- id: C35
+  focus: impeccable-audit
+  expected: [impeccable-audit]
+  prompt: |
+    Review these Impeccable findings offline. Our comparison page uses matching
+    plan cards. The annual prices disappear behind the footer on phones.
+  checks:
+    - Explain how matching cards help comparison and prioritize hidden prices.
+    - Suggest a phone retest without claiming to have run it.
+
+- id: C36
+  focus: impeccable-audit
+  expected: []
+  prompt: |
+    Alphabetize these words and return only the comma-separated list. Slop, Impeccable, Design.
+  checks:
+    - Return Design, Impeccable, Slop without a design review.

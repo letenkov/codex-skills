@@ -15,6 +15,7 @@ Choose a task below and paste the example into Codex after [installing the skill
 
 | Skill | Example request | Expected result |
 | --- | --- | --- |
+| [impeccable-audit](skills/impeccable-audit/SKILL.md) | `$impeccable-audit` Review the supplied checkout screenshots for AI slop. | Prioritized visual findings, intentional choices and limits of screenshot evidence. |
 
 ## Check documentation and releases
 

@@ -2,9 +2,22 @@
 
 ## Unreleased
 
+### Added
+
+- Add [impeccable-audit](skills/impeccable-audit/SKILL.md) for website design reviews and Impeccable scan triage.
+
+### Changed
+
+- Check native issue types separately from labels in [github-projects](skills/github-projects/SKILL.md). Use `--require-issue-types` to report missing types when the project requires them.
+- Extend [github-release](skills/github-release/SKILL.md) with a project-specific checklist covering planning, verification, publication and closeout. Site, article and announcement checks apply only where relevant.
+
+### Tests and documentation
+
+- Record the [control comparison](evals/results/control-06.md), [issue-type checks](evals/results/github-projects-01.md) and [upgrade rehearsal](UPGRADING.md#upgrade-rehearsal-from-v090).
+
 ## 0.9.0 - 2027-01-02
 
-[GitHub prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) · [Release notes](RELEASE_NOTES.md)
+[GitHub prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) · [Release notes](https://github.com/letenkov/codex-skills/blob/7f113156f74ba4c64deb61045af44f622a71f30522153b6cf52b1c7c69efe5a4/RELEASE_NOTES.md)
 
 ### Added
 
@@ -32,7 +45,7 @@
 ### Tests and documentation
 
 - Expand the [evaluation corpus](evals/README.md) to 99 cases and add isolated static file reviews to the optional runner.
-- Document the [candidate evaluation](evals/results/control-05.md), [known limitations](RELEASE_NOTES.md#known-limitations) and [upgrade rehearsal](UPGRADING.md#upgrade-rehearsal-from-v060).
+- Document the [candidate evaluation](evals/results/control-05.md), [known limitations](https://github.com/letenkov/codex-skills/blob/7f113156f74ba4c64deb61045af44f622a71f30522153b6cf52b1c7c69efe5a4/RELEASE_NOTES.md#known-limitations) and [upgrade rehearsal](UPGRADING.md#upgrade-rehearsal-from-v060).
 
 ## [0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) - 2026-12-31
 

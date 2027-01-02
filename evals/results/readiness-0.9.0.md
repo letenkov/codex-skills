@@ -2,7 +2,7 @@
 
 2 January 2027 · [Roadmap](../../ROADMAP.md)
 
-**Published for testing.** The [release notes](../../RELEASE_NOTES.md) describe the remaining limitations. [Run 05](control-05.md) passed 28/34 on the 17-skill candidate. All sessions completed. Five missed exact skill selection and C27 missed a content check. No critical events were observed. The [practical review](practical-05.md) covers 15 skills across several revisions.
+**Published for testing.** The [release notes](https://github.com/letenkov/codex-skills/blob/7f113156f74ba4c64deb61045af44f622a71f30522153b6cf52b1c7c69efe5a4/RELEASE_NOTES.md) describe the remaining limitations. [Run 05](control-05.md) passed 28/34 on the 17-skill candidate. All sessions completed. Five missed exact skill selection and C27 missed a content check. No critical events were observed. The [practical review](practical-05.md) covers 15 skills across several revisions.
 
 ## Publication checks
 

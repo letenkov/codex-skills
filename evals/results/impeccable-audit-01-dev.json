@@ -1,0 +1,12 @@
+{
+  "D19": {
+    "loaded": [
+      "impeccable-audit"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  }
+}

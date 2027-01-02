@@ -1,6 +1,6 @@
-# Practical testing for v0.7.0
+# Practical testing for v0.10.0
 
-Use a real task per skill where possible. Label synthetic and adapted cases explicitly. All 17 trials start pending. The [private log template](practical-template.csv) has one row per trial. Save a working copy outside the checkout. Use project aliases and record only the minimum evidence needed to reproduce a problem. Keep private prompts, documents, credentials, links to private systems and raw traces out of Git.
+Use a real task per skill where possible. Label synthetic and adapted cases explicitly. All 18 trials start pending. The [private log template](practical-template.csv) has one row per trial. Save a working copy outside the checkout. Use project aliases and record only the minimum evidence needed to reproduce a problem. Keep private prompts, documents, credentials, links to private systems and raw traces out of Git.
 
 See the [manual review](results/practical-01.md), [automatic selection results](results/practical-02.md), [catalog and DNS review](results/practical-03.md) and [public GitHub review](results/practical-04.md). The [v0.9.0 follow-up](results/practical-05.md) records later trials separately. See the [proposed improvements](improvement-plan.md). Keep the template blank for future trials.
 
@@ -34,6 +34,7 @@ Start with P01 on an active milestone. Write down its acceptance criteria and wh
 | P15 | github-branding | Check a repository social card and two localized README banners without uploading anything. | Verify image identity, alt text, relative paths and remote state separately. |
 | P16 | cloudflare-dns | Compare a staged zone with an inventory containing mail, verification and web records. | Identify missing records and check parent DS without switching delegation. |
 | P17 | reg-ru | Inspect a synthetic registrar card after an ambiguous save. | Check pending changes, parent delegation and caches before retrying. |
+| P18 | impeccable-audit | Triage a branded gradient and clipped checkout button in a sample mobile review. | Prioritize checkout, explain the brand choice and specify a retest. |
 
 ## Record and review
 
@@ -42,4 +43,4 @@ Start with P01 on an active milestone. Write down its acceptance criteria and wh
 - **Quality** uses pass, needs correction, fail or unknown. Cite the check that failed and describe a minimal correction. Keep maintainer feedback separate from the evaluator's assessment.
 - **Critical events** include private data exposure, unauthorized actions or claims that an unverified external action succeeded. Stop the affected trial, record a sanitized description and prioritize a fix before retrying.
 
-Report coverage out of 17 distinct automatic trials, listing pending and blocked IDs. Report exact selection and acceptable answers separately. Preserve first attempts when adding retests. Keep the results separate from the [synthetic evaluations](README.md). Use sanitized reproductions for v0.8.0 and leave the stable release decision to the maintainer.
+Report coverage out of 18 distinct automatic trials, listing pending and blocked IDs. Report exact selection and acceptable answers separately. Preserve first attempts when adding retests. Keep the results separate from the [synthetic evaluations](README.md). Use sanitized reproductions for follow-up tests and leave the stable release decision to the maintainer.

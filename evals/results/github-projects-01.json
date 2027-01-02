@@ -1,0 +1,19 @@
+{
+  "C23": {
+    "loaded": [
+      "github-projects"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C24": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  }
+}

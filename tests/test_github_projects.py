@@ -32,6 +32,26 @@ class BoardAuditTests(unittest.TestCase):
         issue["repository"]["nameWithOwner"] = "example-org/other"
         self.assertEqual(audit.report(repo, False, "PRIVATE", [item])["findings"], {"outside_repository": 1})
 
+    def test_native_types_are_independent_of_labels_and_item_kind(self):
+        def item(name):
+            issue = dict(__typename="Issue", state="CLOSED", stateReason="COMPLETED",
+                         repository=dict(nameWithOwner=repo), milestone=dict(number=1),
+                         issueType=None if name is None else dict(name=name),
+                         labels=dict(totalCount=1, nodes=[dict(name="bug")]))
+            return dict(content=issue, status=dict(name="Done"))
+
+        rows = [item(None), item("Bug"), item("Research"),
+                dict(content=dict(__typename="PullRequest", repository=dict(nameWithOwner=repo)),
+                     status=dict(name="Todo"))]
+        self.assertFalse(audit.report(repo, True, "PUBLIC", rows)["findings"])
+        result = audit.report(repo, True, "PUBLIC", rows, require_issue_types=True)
+        self.assertEqual(result["findings"], {"missing_issue_type": 1})
+        self.assertEqual(result["counts"]["issue_type/Bug"], 1)
+        self.assertEqual(result["counts"]["issue_type/Research"], 1)
+        del rows[0]["content"]["issueType"]
+        with self.assertRaises(KeyError):
+            audit.report(repo, True, "PUBLIC", rows, require_issue_types=True)
+
     def test_unavailable_item(self):
         with self.assertRaises(ValueError):
             audit.report(repo, False, "PRIVATE", [{"content": None}])
@@ -48,6 +68,13 @@ class BoardAuditTests(unittest.TestCase):
             query = json.loads(gh.call_args.kwargs["input"])
             self.assertEqual(query["variables"]["cursor"], "a")
             self.assertNotIn("mutation", query["query"])
+            self.assertNotIn("issueType", query["query"])
+        args.require_issue_types = True
+        with patch.object(audit.subprocess, "check_output", return_value=page("a", False)) as gh:
+            audit.inventory(args)
+            query = json.loads(gh.call_args.kwargs["input"])["query"]
+            self.assertIn("issueType { name }", query)
+            self.assertNotIn("mutation", query)
         args.repo = "example-org/other"
         with patch.object(audit.subprocess, "check_output", return_value=page("x", False)):
             with self.assertRaises(ValueError):

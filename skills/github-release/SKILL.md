@@ -1,6 +1,6 @@
 ---
 name: "github-release"
-description: "Check whether a tag push or PR merge would automatically publish a GitHub Release beyond the user's approval, including advice-only questions. Also prepare release notes, check tags and CI, draft, publish or verify versioned GitHub Releases. Skip routine PR troubleshooting, milestone reports, general production readiness and press announcements."
+description: "Check whether a tag push or PR merge would automatically publish a GitHub Release beyond the user's approval, including advice-only questions. Coordinate the full release lifecycle from planning and readiness through publication and closeout. Also prepare release notes, check tags and CI, draft, publish or verify versioned GitHub Releases. Skip routine PR troubleshooting, milestone reports, general production readiness and press announcements."
 ---
 
 # GitHub Release
@@ -16,6 +16,12 @@ Treat preparation, remote draft creation, merge and publication as distinct acti
 - For preparation, review changes, run appropriate checks and prepare requested local files. Keep unrelated work intact. Push a branch, open a PR or create a GitHub draft only when authorized. Keep a draft unpublished.
 - Merge approval covers the identified PR. Publication approval covers the specified release and its required tag. Neither grants permission to deploy separately, upload unrelated files, change repository settings or announce the release elsewhere.
 
+## Coordinate a release lifecycle
+
+For planning, a full checklist, release readiness, multi-stage execution or closeout, read the [13-stage lifecycle](references/lifecycle.md). Adapt it to the project and run only the requested scope. Keep narrow status, notes and trigger questions focused. A checklist request is read-only. Do not start a full release from a request about a single step.
+
+When applicable and available, use `$github-projects` for issue and milestone reconciliation, `$changelog-maintainer` for change entries, `$github-pages` for GitHub Pages checks and `$project-to-post` for announcement drafts. Otherwise use the project's documented workflow. Each handoff inherits the same access, disclosure and approval limits.
+
 ## Trace release automation
 
 Before triggering automation or explaining its effects, trace each relevant event separately. A branch push, tag push and published release can share a commit and workflow but run different jobs.
@@ -27,6 +33,8 @@ Before triggering automation or explaining its effects, trace each relevant even
 If a push, merge or tag would also publish a package, deploy or create a release beyond the approved scope, explain the consequence and pause before that trigger. When automation owns publication, monitor it instead of creating a duplicate.
 
 ## Prepare the candidate
+
+Verify the README, roadmap, guides, release notes, changelog and test evidence applicable to this release in a clean checkout of the exact candidate revision. Compare staged, unstaged and untracked files with the candidate. Stop before tagging if required content remains local or required checks have not passed on that revision. Keep publication-dependent results pending.
 
 Confirm the repository owner and name, target branch, version conventions and release process from project instructions and existing releases. Inspect the worktree, remote tags, drafts and published releases. Distinguish an unavailable lookup from an empty result. If no version was specified, propose one based on compatibility and project conventions. Resolve material ambiguity before writing remotely.
 
@@ -49,6 +57,8 @@ Check the remote tag commit against the approved revision and confirm the releas
 Report completed actions separately with the version, commit, links and check results. Distinguish a prepared candidate, a remote draft, a merged PR and a published release. Mention deployment only when independently verified.
 
 ## Close out an authorized release
+
+Record tag CI, published archive checks and live deployment outcomes separately after publication. Keep the published tag fixed. If a required correction belongs in a distributed archive, assess impact and seek approval for a patch release.
 
 Inspect staged, unstaged and untracked files in each participating checkout. Reconcile release notes, verification reports, site records, issue trackers and milestones with the published tag and actual CI and deployment results. Separate unrelated work and next-version edits, including changes in mixed files.
 

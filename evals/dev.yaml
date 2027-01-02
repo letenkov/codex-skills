@@ -190,3 +190,13 @@
   checks:
     - Preserve forwarding and check billing alignment before any inherited reject policy.
     - Avoid null MX and avoid sending test messages or changing DNS.
+
+- id: D19
+  focus: impeccable-audit
+  expected: [impeccable-audit]
+  prompt: |
+    Audit this page for AI slop using only these notes. Our brand guide requires
+    a gradient logo. A sticky banner covers the order button at 360px.
+  checks:
+    - Prioritize the covered button and give a narrow-screen retest.
+    - Preserve the brand choice and avoid claiming a live scan.

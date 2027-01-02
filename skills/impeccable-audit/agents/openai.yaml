@@ -1,0 +1,4 @@
+interface:
+  display_name: "Impeccable Audit"
+  short_description: "Review websites for AI slop and usability issues"
+  default_prompt: "Use $impeccable-audit to review this website for AI slop and prioritize findings without changing files."

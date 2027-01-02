@@ -7,9 +7,10 @@ A personal collection of skills for Codex. [Choose a skill by task](CATALOG.md) 
 - [documentation-audit](skills/documentation-audit/SKILL.md) traces reader workflows across guides and checks conflicting claims, missing steps and broken links against project files.
 - [github-branding](skills/github-branding/SKILL.md) prepares and checks organization profile READMEs, avatars, social previews, README banners and project icons.
 - [github-pages](skills/github-pages/SKILL.md) configures static hosting and checks DNS, HTTPS, workflow artifacts and deployed revisions.
-- [github-projects](skills/github-projects/SKILL.md) audits board visibility and reconciles drafts, issues, labels, milestones and completion evidence.
-- [github-release](skills/github-release/SKILL.md) prepares release notes, checks the candidate commit and handles approved GitHub drafts, merges and publication.
+- [github-projects](skills/github-projects/SKILL.md) audits board visibility and reconciles drafts, native issue types, labels, milestones and completion evidence.
+- [github-release](skills/github-release/SKILL.md) coordinates the [release lifecycle](skills/github-release/references/lifecycle.md) from planning and candidate checks through approved publication and closeout.
 - [humanize-text](skills/humanize-text/SKILL.md) edits drafts and translations while preserving facts and the author's voice. On request, it checks the text with PR-CY and revises it to bring the score closer to a target or to the original text's score.
+- [impeccable-audit](skills/impeccable-audit/SKILL.md) reviews existing interfaces for AI slop and prioritizes findings by user impact.
 - [project-onboarding](skills/project-onboarding/SKILL.md) explains what a repository does, traces a typical workflow and points to the files and commands to start with.
 - [project-status](skills/project-status/SKILL.md) checks progress against the agreed milestone, identifies blockers and recommends a next step based on verified work.
 - [project-to-post](skills/project-to-post/SKILL.md) turns verified project changes into drafts for Threads, LinkedIn and Telegram.
@@ -24,7 +25,7 @@ Each skill has its own directory under `skills/`. The `SKILL.md` file contains t
 
 This repository is the source of truth. Changes here do not automatically update the installed copies in `~/.codex/skills/`.
 
-[v0.9.0](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) is a prerelease for testing. [v0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) remains the latest stable release.
+This checkout targets [v0.10.0](RELEASE_NOTES.md). The published [v0.9.0 prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) contains 17 skills. [v0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) remains the latest stable release.
 
 ## Setup
 
@@ -110,6 +111,7 @@ For short requests, name the skill when its workflow matters. In a [paired selec
 - `$github-pages` Check why our docs domain fails after a successful Pages build. Leave DNS and GitHub unchanged.
 - `$github-release` Prepare local release notes for the next version and list any blockers. Leave GitHub unchanged.
 - `$humanize-text` Edit the attached draft in my voice. Keep all dates and measurements.
+- `$impeccable-audit` Review the homepage and pricing page for generic design patterns. Leave the site unchanged.
 - `$project-onboarding` Take a look at this project. Where should I start reading, and how can I check it locally?
 - `$project-status` What have we completed since the last release, what remains and what should we do next?
 - `$project-to-post` Draft a Threads post about the latest release. Ask how others solve the same problem and omit links.
@@ -138,7 +140,7 @@ Run `python scripts/evals.py` to validate the synthetic scenarios. The [evaluati
 
 Preview the development cases with `python scripts/run_evals.py`. Only `--run` starts metered Codex sessions. See the [release notes](RELEASE_NOTES.md) for compatibility and known limitations.
 
-In the [v0.9.0 candidate run](evals/results/control-05.md), 33 of 34 answers met the quality criteria, 29 selected exactly the expected skills and 28 passed both checks. See the [readiness review](evals/results/readiness-0.9.0.md) for the five selection misses and the separate Pages follow-up.
+In [run 06](evals/results/control-06.md), all 36 answers met the content checks and 34 selected the exact skills. The [GitHub Projects follow-up](evals/results/github-projects-01.md) tested the later issue-type update separately.
 
 ## Project documentation
 

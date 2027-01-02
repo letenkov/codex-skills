@@ -1,0 +1,19 @@
+{
+  "C35": {
+    "loaded": [
+      "impeccable-audit"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C36": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  }
+}

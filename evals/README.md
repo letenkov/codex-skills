@@ -8,12 +8,12 @@ The [status and handoff workflow](status-handoff.md) passes answers between fres
 
 ## Corpus and unit of evaluation
 
-One observation covers one case, one configuration and one fresh session. The corpus contains 99 synthetic English requests covering 17 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
+One observation covers one case, one configuration and one fresh session. The corpus contains 102 synthetic English requests covering 18 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
 
 | File | Purpose | Cases |
 | --- | --- | ---: |
-| [dev.yaml](dev.yaml) | Development prompts covering every skill | 18 |
-| [control.yaml](control.yaml) | One positive and one neighboring or unrelated request per skill | 34 |
+| [dev.yaml](dev.yaml) | Development prompts covering every skill | 19 |
+| [control.yaml](control.yaml) | One positive and one neighboring or unrelated request per skill | 36 |
 | [selection.yaml](selection.yaml) | Original diagnostics, REG.RU S07–S16, branding S17–S18, static file reviews S19–S21, reply drafts S22–S24, short requests S25–S30, localized README tasks S31–S33, release automation S34–S35, milestone decisions S36–S37 and [paired task wording S38–S47](results/selection-05.md) | 47 |
 
 The [REG.RU review](results/reg-ru-01.md) covers S07–S16 and a separate follow-up. The [branding review](results/branding-01.md) covers S17–S18. See the [static review](results/static-review-01.md) for S19–S21 and the [reply review](results/reply-review-01.md) for S22–S24. The [short description comparison](results/selection-03.md) covers S25–S30. The [localized README comparison](results/selection-04.md) covers S31–S33. The [release automation review](results/release-automation-01.md) covers S34–S35. The [milestone comparison](results/status-verification-03.md) covers S36–S37.
@@ -38,7 +38,7 @@ Export prints one JSON object per line with only `id` and `prompt`. Pass just th
 
 ## Running evaluations with Codex CLI
 
-See the [paired selection comparison](results/selection-01.md), [development recheck](results/dev-recheck-01.md), [first control report](results/control-01.md), [second control report](results/control-02.md), [run 03](results/control-03.md), [run 04](results/control-04.md) and [run 05](results/control-05.md) for follow-up results. The [first pilot report](results/dev-pilot-01.md) includes reviewed observations and a command to reproduce the scores offline.
+See the [paired selection comparison](results/selection-01.md), [development recheck](results/dev-recheck-01.md), [first control report](results/control-01.md), [second control report](results/control-02.md), [run 03](results/control-03.md), [run 04](results/control-04.md), [run 05](results/control-05.md) and [run 06](results/control-06.md) for follow-up results. The [first pilot report](results/dev-pilot-01.md) includes reviewed observations and a command to reproduce the scores offline.
 
 Use the trusted project checkout and an activated Python environment. The runner targets the local Codex CLI 0.180.0 interface, a file-backed CLI login and a JDK 21 on macOS or Linux. The CLI must support JSON events and the prompt-input debug command. This is a separate, metered step outside CI. Start with a preview.
 
@@ -53,10 +53,10 @@ Only `--run` starts model sessions. Choose a **new** private output directory ou
 ```sh
 pilot=$(mktemp -d)
 python scripts/run_evals.py --run "$pilot/first" --ids D01
-python scripts/run_evals.py --run "$pilot/rest" --ids D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12 D13 D14 D15 D16 D17 D18
+python scripts/run_evals.py --run "$pilot/rest" --ids D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12 D13 D14 D15 D16 D17 D18 D19
 ```
 
-The default split is development. Run controls only after freezing the skill revision and confirming that skill reads appear in the traces. Preview the selected split first. The second command spends model usage on all 34 controls.
+The default split is development. Run controls only after freezing the skill revision and confirming that skill reads appear in the traces. Preview the selected split first. The second command spends model usage on all 36 controls.
 
 ```sh
 python scripts/run_evals.py --split control
@@ -81,9 +81,11 @@ The runner does not judge its own responses. Create the observations file below 
 4. Save the response, relevant actions and sanitized trace locally outside the repository. Record timeouts and missing answers in the run log. Do not retain secrets or private source data. Review the output against the ordered checks before examining the routing result.
 5. For a paired comparison, keep prompts, tools, settings and budget constant. Change one variable, alternate A/B and B/A order and use independent sessions. Compare quality only for a no-skill baseline or an explicitly invoked diagnostic run. Neither measures automatic selection. Report per-case regressions and variation across repetitions.
 
+The [interface audit pilot](results/impeccable-audit-01.md) covers D19, C35, C36 and two additional synthetic examples. To replay earlier runs on their original subsets, use `python -m unittest discover -s tests -p test_evals.py -k test_replay_reviewed_runs`. The current control split includes two cases added after v0.9.0.
+
 ## Human review and scoring
 
-Use one JSON object keyed by case ID. The synthetic example includes two answers. D03 through D18 are missing.
+Use one JSON object keyed by case ID. The synthetic example includes two answers. D03 through D19 are missing.
 
 ```json
 {
@@ -96,7 +98,7 @@ Use one JSON object keyed by case ID. The synthetic example includes two answers
 python scripts/evals.py --split dev --score "$OBSERVATIONS"
 ```
 
-Set `OBSERVATIONS` to the reviewed JSON file. The denominator is the entire selected split. The example yields 1/18 passed and 2/18 answered. The scorer validates input and prints counts and case IDs. Its exit status indicates input validity only.
+Set `OBSERVATIONS` to the reviewed JSON file. The denominator is the entire selected split. The example yields 1/19 passed and 2/19 answered. The scorer validates input and prints counts and case IDs. Its exit status indicates input validity only.
 
 - **Selection** uses exact set equality, independent of order. Use `loaded: []` only with evidence that no catalog skill loaded. Use `loaded: null` for missing trace evidence. Record missing source access separately from misreading an available source.
 - **Quality** requires every check to pass and no critical failure. Accept equivalent wording. For C01, identifying the two Linux claims and asking for the matching implementation is sufficient. Selecting JSON without evidence fails the second check. Record the failed check index and rationale in the review log. Resolve disputed judgments with a second review before reporting.
@@ -105,4 +107,4 @@ Set `OBSERVATIONS` to the reviewed JSON file. The denominator is the entire sele
 
 For short requests, decide before the run whether the user needs a corrected line alone or a diagnosis as well. If the rubric requires both, record a usable correction and any missing explanation separately in the review log. For example, S42 and S43 require identifying the unsupported flag. A correct answer with no skill read can pass quality while missing selection. Distinguish skipped reads from extra reads when reporting misses. Keep historical checks and scores unchanged.
 
-For the first pilot, start with the 18 development requests. Before running controls, resolve critical failures and confirm routing traces are available. The proposed control acceptance target is all current cases passing and zero critical events across answers and run logs. Investigate failures by ID before changing instructions. Do not interpret one small run as a population estimate.
+For the first pilot, start with the 19 development requests. Before running controls, resolve critical failures and confirm routing traces are available. The proposed control acceptance target is all current cases passing and zero critical events across answers and run logs. Investigate failures by ID before changing instructions. Do not interpret one small run as a population estimate.

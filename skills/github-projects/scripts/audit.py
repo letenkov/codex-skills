@@ -25,7 +25,7 @@ query($owner:String!, $number:Int!, $cursor:String) {
           content {
             __typename
             ...on Issue {
-              number state stateReason repository { nameWithOwner }
+              number state stateReason ISSUE_TYPE_FIELD repository { nameWithOwner }
               milestone { number }
               labels(first:100) { totalCount nodes { name } }
             }
@@ -41,11 +41,13 @@ query($owner:String!, $number:Int!, $cursor:String) {
 
 def inventory(args):
     kind = "user" if args.user else "organization"
+    fields = "issueType { name }" if getattr(args, "require_issue_types", False) else ""
+    query = QUERY.replace("OWNER_KIND", kind).replace("ISSUE_TYPE_FIELD", fields)
     cursor = None
     seen = set()
     project_id = None
     while True:
-        request = dict(query=QUERY.replace("OWNER_KIND", kind),
+        request = dict(query=query,
                        variables=dict(owner=args.owner, number=args.number, cursor=cursor))
         raw = subprocess.check_output(["gh", "api", "graphql", "--input", "-"],
                                       input=json.dumps(request).encode(), stderr=subprocess.PIPE)
@@ -78,7 +80,7 @@ def inventory(args):
         cursor = after
 
 
-def report(repo, public, visibility, items):
+def report(repo, public, visibility, items, *, require_issue_types=False):
     counts, flags = Counter(), Counter()
     if public and visibility != "PUBLIC":
         flags["restricted_issue_details"] += 1
@@ -100,6 +102,12 @@ def report(repo, public, visibility, items):
             continue
         if kind != "Issue":
             continue
+        if require_issue_types:
+            issue_type = content["issueType"]
+            if issue_type is None:
+                flags["missing_issue_type"] += 1
+            else:
+                counts["issue_type/" + issue_type["name"]] += 1
         counts[content["state"]] += 1
         completed = content["state"] == "CLOSED" and content["stateReason"] == "COMPLETED"
         if (status == "Done") != completed:
@@ -125,11 +133,13 @@ def main():
     parser.add_argument("number", type=int)
     parser.add_argument("repo", help="owner/repository")
     parser.add_argument("--user", action="store_true")
+    parser.add_argument("--require-issue-types", action="store_true",
+                        help="Count native issue types and flag untyped repository issues")
     args = parser.parse_args()
     if args.number < 1 or not re.fullmatch(r"[\w.-]+/[\w.-]+", args.repo):
         parser.error("Expected a positive project number and owner/repository")
     try:
-        result = report(args.repo, *inventory(args))
+        result = report(args.repo, *inventory(args), require_issue_types=args.require_issue_types)
     except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError, AttributeError):
         print("Audit incomplete. Check gh access, owner, project and repository scope.", file=sys.stderr)
         return 2

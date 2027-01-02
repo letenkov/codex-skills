@@ -2,7 +2,7 @@
 
 ## Compatibility
 
-The v0.9.0 prerelease retains all 11 skill names, the directory layout and management commands from v0.6.0. The six new skills require no file conversion. A repository update alone leaves installed skills unchanged.
+The v0.10.0 candidate keeps all 17 names and the management commands from v0.9.0. It adds `impeccable-audit` and updates `github-release` and `github-projects`. No file conversion is required. A repository update alone leaves installed skills unchanged.
 
 | Task | Requirements and limits |
 | --- | --- |
@@ -11,6 +11,23 @@ The v0.9.0 prerelease retains all 11 skill names, the directory layout and manag
 | Check a Threads draft | Use JDK 21 for the [local counter](skills/threads-text-check/SKILL.md). Its count does not establish server acceptance. |
 | Build a résumé | The [build guide](skills/resume-formatting/references/build.md) describes the supported Word layout, Python dependencies and separate PDF export. A planning request requires no converter. |
 | Run new evaluations | The [runner](evals/README.md) targets Codex CLI 0.180.0 with a file-backed login. Live sessions consume model usage. Offline scoring needs neither the login nor a model. |
+
+## Upgrade rehearsal from v0.9.0
+
+The [control run 06 snapshot](evals/results/control-06.md) for v0.10.0 adds `impeccable-audit` and updates `github-release`. A pre-existing independent installation can change the preview. Check the reported paths before replacing any files.
+
+The baseline came from tag v0.9.0 at `80978b0`. The candidate used a frozen working copy based on `e16343b` with local changes. Python 3.12.12 ran the installer in three isolated Codex homes, one for a clean candidate installation and two for upgrades.
+
+| Starting installation | New | Different | Unchanged |
+| --- | ---: | ---: | ---: |
+| Clean v0.9.0 | 1 | 1 | 16 |
+| v0.9.0 with a local release note and a binary file in project-status | 1 | 2 | 15 |
+
+A second rehearsal included the later github-projects update. The clean baseline then showed one new skill, two differences and 15 matches. The edited baseline showed one new skill, three differences and 14 matches. Both rehearsals passed the checks below.
+
+In each rehearsal, both previews and both refused updates without `--update` left the original files intact. After the reviewed updates, all 18 managed copies matched the clean candidate byte for byte. The backups included the local edits. Unrelated and system files remained intact.
+
+Restoring each replaced skill with `--replace` and uninstalling the newly added skill reproduced the original files in both homes. A second upgrade reproduced the candidate. Repeating the installation then reported 18 matches and created no additional backups.
 
 ## Upgrade rehearsal from v0.6.0
 

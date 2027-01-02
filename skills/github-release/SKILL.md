@@ -20,7 +20,11 @@ Treat preparation, remote draft creation, merge and publication as distinct acti
 
 Use one feature per branch, one PR per feature and one feature per release. Include the tests, documentation and implementation changes required for that outcome. Compare the candidate with the previous release, including changes already merged. If an independent feature is present, propose a separate branch, PR and later release for it. Stop before merging or releasing the mixed candidate unless the user explicitly approves bundling the named features. Preserve existing work.
 
-Propose the exact GitHub release title for user approval. Approval of a version, tag, scope or publication alone does not approve the title. Before creating or updating a remote draft, renaming a release or publishing, verify that the exact title has explicit user approval. Check existing drafts too. If the title changes, obtain fresh approval. Reuse approval for an unchanged title on the same release. A single response may approve the displayed title and a clearly specified action together. Title approval alone authorizes no remote action.
+For a release plan, state the intended user outcome and list what is included and excluded. Distinguish proposed scope from the actual diff. Obtain user agreement on the scope before advancing beyond planning. Reuse an explicit request that already defines it. If the candidate adds or drops an outcome, explain the difference and confirm the revised scope before proceeding. Keep a review read-only.
+
+When choosing a title, offer two or three concise options in the project language and recommend one based on the outcome. If the user already supplied an exact final title, preserve it and skip alternatives. Check the title against the agreed scope and the actual candidate before release. Flag unsupported promises, omitted key outcomes or references to deferred work. Resolve a mismatch with the user before proceeding. Never silently rename a release.
+
+Confirm the exact GitHub release title with the user. Approval of a version, tag, scope or publication alone does not approve the title. Before creating or updating a remote draft, renaming a release or publishing, verify that the exact title has explicit user approval. Check existing drafts too. If the title changes, obtain fresh approval. Reuse approval for an unchanged title on the same release. A single response may approve the displayed scope, title and a clearly specified action together. Title approval alone authorizes no remote action.
 
 ## Coordinate a release lifecycle
 

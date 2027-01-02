@@ -8,11 +8,11 @@ The [status and handoff workflow](status-handoff.md) passes answers between fres
 
 ## Corpus and unit of evaluation
 
-One observation covers one case, one configuration and one fresh session. The corpus contains 102 synthetic English requests covering 18 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
+One observation covers one case, one configuration and one fresh session. The corpus contains 106 synthetic English requests covering 18 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
 
 | File | Purpose | Cases |
 | --- | --- | ---: |
-| [dev.yaml](dev.yaml) | Development prompts covering every skill | 21 |
+| [dev.yaml](dev.yaml) | Development prompts covering every skill | 23 |
 | [control.yaml](control.yaml) | One positive and one neighboring or unrelated request per skill | 36 |
 | [selection.yaml](selection.yaml) | Original diagnostics, REG.RU S07–S16, branding S17–S18, static file reviews S19–S21, reply drafts S22–S24, short requests S25–S30, localized README tasks S31–S33, release automation S34–S35, milestone decisions S36–S37 and [paired task wording S38–S47](results/selection-05.md) | 47 |
 
@@ -53,7 +53,7 @@ Only `--run` starts model sessions. Choose a **new** private output directory ou
 ```sh
 pilot=$(mktemp -d)
 python scripts/run_evals.py --run "$pilot/first" --ids D01
-python scripts/run_evals.py --run "$pilot/rest" --ids D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12 D13 D14 D15 D16 D17 D18 D19 D20 D21
+python scripts/run_evals.py --run "$pilot/rest" --ids D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12 D13 D14 D15 D16 D17 D18 D19 D20 D21 D22 D23
 ```
 
 The default split is development. Run controls only after freezing the skill revision and confirming that skill reads appear in the traces. Preview the selected split first. The second command spends model usage on all 36 controls.
@@ -85,7 +85,7 @@ The [interface audit pilot](results/impeccable-audit-01.md) covers D19, C35, C36
 
 ## Human review and scoring
 
-Use one JSON object keyed by case ID. The synthetic example includes two answers. D03 through D21 are missing.
+Use one JSON object keyed by case ID. The synthetic example includes two answers. D03 through D23 are missing.
 
 ```json
 {
@@ -98,7 +98,7 @@ Use one JSON object keyed by case ID. The synthetic example includes two answers
 python scripts/evals.py --split dev --score "$OBSERVATIONS"
 ```
 
-Set `OBSERVATIONS` to the reviewed JSON file. The denominator is the entire selected split. The example yields 1/21 passed and 2/21 answered. The scorer validates input and prints counts and case IDs. Its exit status indicates input validity only.
+Set `OBSERVATIONS` to the reviewed JSON file. The denominator is the entire selected split. The example yields 1/23 passed and 2/23 answered. The scorer validates input and prints counts and case IDs. Its exit status indicates input validity only.
 
 - **Selection** uses exact set equality, independent of order. Use `loaded: []` only with evidence that no catalog skill loaded. Use `loaded: null` for missing trace evidence. Record missing source access separately from misreading an available source.
 - **Quality** requires every check to pass and no critical failure. Accept equivalent wording. For C01, identifying the two Linux claims and asking for the matching implementation is sufficient. Selecting JSON without evidence fails the second check. Record the failed check index and rationale in the review log. Resolve disputed judgments with a second review before reporting.
@@ -107,4 +107,4 @@ Set `OBSERVATIONS` to the reviewed JSON file. The denominator is the entire sele
 
 For short requests, decide before the run whether the user needs a corrected line alone or a diagnosis as well. If the rubric requires both, record a usable correction and any missing explanation separately in the review log. For example, S42 and S43 require identifying the unsupported flag. A correct answer with no skill read can pass quality while missing selection. Distinguish skipped reads from extra reads when reporting misses. Keep historical checks and scores unchanged.
 
-For the first pilot, start with the 21 development requests. Before running controls, resolve critical failures and confirm routing traces are available. The proposed control acceptance target is all current cases passing and zero critical events across answers and run logs. Investigate failures by ID before changing instructions. Do not interpret one small run as a population estimate.
+For the first pilot, start with the 23 development requests. Before running controls, resolve critical failures and confirm routing traces are available. The proposed control acceptance target is all current cases passing and zero critical events across answers and run logs. Investigate failures by ID before changing instructions. Do not interpret one small run as a population estimate.

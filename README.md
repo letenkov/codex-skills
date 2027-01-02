@@ -8,7 +8,7 @@ A personal collection of skills for Codex. [Choose a skill by task](CATALOG.md) 
 - [github-branding](skills/github-branding/SKILL.md) prepares and checks organization profile READMEs, avatars, social previews, README banners and project icons.
 - [github-pages](skills/github-pages/SKILL.md) configures static hosting and checks DNS, HTTPS, workflow artifacts and deployed revisions.
 - [github-projects](skills/github-projects/SKILL.md) audits board visibility and reconciles drafts, native issue types, labels, milestones and completion evidence.
-- [github-release](skills/github-release/SKILL.md) coordinates the [release lifecycle](skills/github-release/references/lifecycle.md) with one feature per release by default, explicit title approval, publication checks and closeout.
+- [github-release](skills/github-release/SKILL.md) coordinates the [release lifecycle](skills/github-release/references/lifecycle.md) with one feature per release by default, agreed scope, title options, explicit title approval and publication checks.
 - [humanize-text](skills/humanize-text/SKILL.md) edits drafts and translations while preserving facts and the author's voice. On request, it checks the text with PR-CY and revises it to bring the score closer to a target or to the original text's score.
 - [impeccable-audit](skills/impeccable-audit/SKILL.md) reviews existing interfaces for AI slop and prioritizes findings by user impact.
 - [project-onboarding](skills/project-onboarding/SKILL.md) explains what a repository does, traces a typical workflow and points to the files and commands to start with.
@@ -25,7 +25,7 @@ Each skill has its own directory under `skills/`. The `SKILL.md` file contains t
 
 This repository is the source of truth. Changes here do not automatically update the installed copies in `~/.codex/skills/`.
 
-This checkout targets [v0.10.0](RELEASE_NOTES.md). The published [v0.9.0 prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) contains 17 skills. [v0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) remains the latest stable release.
+This checkout prepares [v0.11.0 — Release Planning](RELEASE_NOTES.md). The latest published [prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.10.0) includes 18 skills. [v0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) remains the latest stable release.
 
 ## Setup
 

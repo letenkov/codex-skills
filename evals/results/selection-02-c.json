@@ -1,0 +1,41 @@
+{
+  "S14": {
+    "loaded": [
+      "cloudflare-dns",
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S15": {
+    "loaded": null,
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S16": {
+    "loaded": [
+      "cloudflare-dns"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S18": {
+    "loaded": [
+      "github-branding"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  }
+}

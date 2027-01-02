@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.11.0 - 2027-01-02
+
+[GitHub prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.11.0) · [Release notes](RELEASE_NOTES.md)
+
 ### Changed
 
 - Plan a single feature per release with [github-release](skills/github-release/SKILL.md). Agree on included and deferred work, choose an accurate title and recheck both against the final changes.

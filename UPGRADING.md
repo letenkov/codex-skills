@@ -2,7 +2,7 @@
 
 ## Compatibility
 
-The v0.11.0 candidate keeps all 18 skill names and the v0.10.0 management commands. Only `github-release` changes. No file conversion is required. A repository update alone leaves installed skills unchanged.
+The v0.11.0 prerelease keeps all 18 skill names and the v0.10.0 management commands. Only `github-release` changes. No file conversion is required. A repository update alone leaves installed skills unchanged.
 
 | Task | Requirements and limits |
 | --- | --- |

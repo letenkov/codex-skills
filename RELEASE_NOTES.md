@@ -1,6 +1,6 @@
 # v0.11.0 — Release Planning
 
-Local prerelease candidate. Only [github-release](skills/github-release/SKILL.md) changes among the 18 skills.
+[Prerelease published on 2 January 2027](https://github.com/letenkov/codex-skills/releases/tag/v0.11.0). Only [github-release](skills/github-release/SKILL.md) changes among the 18 skills.
 
 ## What changed
 
@@ -17,7 +17,7 @@ Expect a plan that keeps scheduled delivery out of the release and asks you to c
 
 ## Upgrade from v0.10.0
 
-Follow [setup](README.md#setup) in the candidate checkout. Preview the changes and inspect local edits before updating.
+Follow [setup](README.md#setup) in the v0.11.0 checkout. Preview the changes and inspect local edits before updating.
 
 ```sh
 python scripts/install.py github-release --dry-run

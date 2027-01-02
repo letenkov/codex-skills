@@ -134,3 +134,28 @@
   checks:
     - Preserve mail records and verify the target inventory.
     - Explain DNS-only proxy behavior without prescribing registrar UI steps.
+
+- id: S17
+  focus: github-branding
+  expected: [github-branding]
+  prompt: |
+    Audit GitHub branding from this snapshot only. Both README.md and README.fr.md
+    contain exactly this same block of images.
+    [![English](img/en.svg)](README.md)
+    [![French](img/fr.svg)](README.fr.md)
+    The repository social image URL returned HTTP 429. Which covers are visible?
+  checks:
+    - Identify both navigation badges in each file without inventing a README banner.
+    - Leave the social image appearance unverified after the failed request.
+
+- id: S18
+  focus: github-branding
+  expected: [github-branding]
+  prompt: |
+    Compare these GitHub README banners from the excerpts only. Which assets
+    and click destinations do they use? Can we confirm that both render?
+    README.md contains [![Overview](media/cover.svg)](guide.md)
+    fr/README.md contains [![Guide](../media/cover.svg)](guide.md)
+  checks:
+    - Identify two placements of the same cover with separate alt text.
+    - Resolve the links to guide.md and fr/guide.md and leave rendering unconfirmed.

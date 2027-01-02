@@ -18,6 +18,12 @@ Answer in the user's language. Use the requested scope. If someone asks where an
 
 Confirm the exact account, owner/repository, visibility and branch before external changes. Keep local editing, commits, pushes, profile uploads and site deployment within the user's authorization. Respect existing preview gates. Do not send test posts to external services without approval.
 
+## Review localized READMEs
+
+- Inventory each file before comparing languages. When a block is explicitly shared, count every image in every named file. Never assign badges to files based on language or link destination. If a combined list has no file mapping, report the ambiguity.
+- Separate banners, navigation badges and other images. For linked images, distinguish the image source and alt text from the surrounding link target. Resolve both paths relative to the containing file and preserve filename case. Count repeated placements separately from unique assets.
+- State what the evidence covers. An excerpt can establish placement but cannot prove a successful fetch. Matching social metadata identifies the advertised URL. If the image request fails, report the response and leave visual identity unverified.
+
 ## Prepare only requested assets
 
 - Keep an editable master. Use a simple symbol without a wordmark for small icons. Check light and dark backgrounds, edge padding, contrast and recognizability at 16 and 32 pixels.

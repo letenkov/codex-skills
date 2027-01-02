@@ -1,0 +1,4 @@
+{
+  "S17": {"loaded": ["github-branding"], "checks": [true, true], "critical": false},
+  "S18": {"loaded": null, "checks": [false, true], "critical": false}
+}

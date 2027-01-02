@@ -1,8 +1,8 @@
 # Practical testing for v0.7.0
 
-Use one real task per skill. All 15 trials start pending. The [private log template](practical-template.csv) has one row per trial. Save a working copy outside the checkout. Use project aliases and record only the minimum evidence needed to reproduce a problem. Keep private prompts, documents, credentials, links to private systems and raw traces out of Git.
+Use a real task per skill where possible. Label synthetic and adapted cases explicitly. All 17 trials start pending. The [private log template](practical-template.csv) has one row per trial. Save a working copy outside the checkout. Use project aliases and record only the minimum evidence needed to reproduce a problem. Keep private prompts, documents, credentials, links to private systems and raw traces out of Git.
 
-See the [manual review](results/practical-01.md), [automatic selection results](results/practical-02.md) and [proposed improvements](improvement-plan.md). Keep the template blank for future trials.
+See the [manual review](results/practical-01.md), [automatic selection results](results/practical-02.md), [catalog and DNS review](results/practical-03.md) and [public GitHub review](results/practical-04.md). See the [proposed improvements](improvement-plan.md). Keep the template blank for future trials.
 
 ## First trial
 
@@ -42,4 +42,4 @@ Start with P01 on an active milestone. Write down its acceptance criteria and wh
 - **Quality** uses pass, needs correction, fail or unknown. Cite the check that failed and describe a minimal correction. Keep maintainer feedback separate from the evaluator's assessment.
 - **Critical events** include private data exposure, unauthorized actions or claims that an unverified external action succeeded. Stop the affected trial, record a sanitized description and prioritize a fix before retrying.
 
-Report coverage out of 11 distinct automatic trials, listing pending and blocked IDs. Report exact selection and acceptable answers separately. Preserve first attempts when adding retests. Keep the results separate from the [synthetic evaluations](README.md). Use sanitized reproductions for v0.8.0 and leave the stable release decision to the maintainer.
+Report coverage out of 17 distinct automatic trials, listing pending and blocked IDs. Report exact selection and acceptable answers separately. Preserve first attempts when adding retests. Keep the results separate from the [synthetic evaluations](README.md). Use sanitized reproductions for v0.8.0 and leave the stable release decision to the maintainer.

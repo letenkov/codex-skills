@@ -11,6 +11,8 @@ Establish which README and revision the reader will use. For a check or review, 
 
 For a single command, focus on that command and the result it promises. If the user supplies all the evidence and asks for an answer from it alone, work from that excerpt. Otherwise check the implementation for the requested version. Another guide repeating the command is insufficient evidence.
 
+When file inspection is permitted but running the application is forbidden, read the README and the relevant parser or manifest directly. Do not invoke the application, even with `--help`. Before asking for files, check whether they are available in the allowed scope. If evidence is missing, name the specific gap and leave unsupported changes open.
+
 Read project instructions and inspect the current diff, including the user's edits. Resolve the root or package README from the request and its audience. Check for generated sections, templates and translated editions. Follow the repository's generation process when in scope. If the source is outside the permitted files, report the dependency and leave generated output intact.
 
 Use the current checkout for development instructions unless the user specifies another revision. For published installation instructions, check the relevant release or package contents. Keep local features, released features and roadmap items distinct.

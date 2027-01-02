@@ -30,9 +30,9 @@ The [behavior evaluation release](https://github.com/letenkov/codex-skills/relea
 
 The [task catalog](CATALOG.md) includes all 11 skills. The [upgrade guide](UPGRADING.md) covers existing installations and rollback. The [release notes](RELEASE_NOTES.md) record the recovery rehearsal and review the known selection misses.
 
-## v0.7.0 — Practical testing in progress
+## v0.7.0 — Practical testing paused
 
-The [manual review](evals/results/practical-01.md) covered all 11 skills. The [automatic selection review](evals/results/practical-02.md) covered 10 of 11 in fresh sessions. Seven opened the expected skill, seven produced acceptable answers and five met both criteria. The [catalog and DNS review](evals/results/practical-03.md) brought coverage to 13 of 17 automatic trials, including adapted cases. The [public GitHub review](evals/results/practical-04.md) brought coverage to 16 of 17. The [readiness assessment](evals/results/readiness-0.7.0.md) summarizes first attempts, limitations and the evidence still needed. The milestone remains open.
+The [manual review](evals/results/practical-01.md) covered all 11 skills. The [automatic selection review](evals/results/practical-02.md) covered 10 of 11 in fresh sessions. Seven opened the expected skill, seven produced acceptable answers and five met both criteria. The [catalog and DNS review](evals/results/practical-03.md) brought coverage to 13 of 17 automatic trials, including adapted cases. The [public GitHub review](evals/results/practical-04.md) brought coverage to 16 of 17. The [readiness assessment](evals/results/readiness-0.7.0.md) summarizes first attempts, limitations and the evidence still needed. The milestone remains open. Resume individual trials when the maintainer provides suitable material. P02 stays deferred until explicitly resumed.
 
 - [x] Record first attempts for P01 and P03–P11, including the short P05 request and adapted P08 and P10 cases.
 - [x] Repeat P05 with the full walkthrough request and verify the proposed test from the documented directory. See the [P05 retest](evals/improvement-plan.md#p05-retest).
@@ -44,9 +44,13 @@ The [manual review](evals/results/practical-01.md) covered all 11 skills. The [a
 - [ ] Keep P02 deferred until the maintainer resumes the writing review.
 - [ ] Collect maintainer feedback and review outstanding corrections before closing the milestone.
 
-## v0.8.0 — Fixes from practical use
+## v0.8.0 — Fixes from practical use in progress
 
-Follow the [five-skill improvement plan](evals/improvement-plan.md). First address permission boundaries in P11 and CI evidence in P01. Then investigate missed selections in P05, P03 and P08. Preserve the initial results and check nearby tasks for unintended skill selection.
+Start from the [five-skill improvement plan](evals/improvement-plan.md). The earlier P11 handoff, P01 CI evidence and P05 walkthrough checks are recorded there. Preserve first attempts and keep the [selection comparison](evals/results/selection-02.md) separate from practical feedback.
+
+- [x] P03 — [Clarify static file inspection](evals/results/static-review-01.md) and test a command correction, a valid default and a cross-guide comparison in isolated directories.
+- [x] P01 and P11 — The [status and handoff recheck](evals/results/status-handoff-01.md) preserved tested revisions and permissions. Automatic selection of session-handoff remains unconfirmed.
+- [x] P08 — The [reply review](evals/results/reply-review-01.md) covered bilingual drafts, an English-only override and a single-sentence edit. The real reviewer trial in v0.7.0 remains open.
 
 ## v0.9.0 — Broader testing and stabilization
 

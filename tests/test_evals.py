@@ -35,6 +35,8 @@ class EvalTests(unittest.TestCase):
             ("selection", "selection-02-a", (3, 1, 3, 1)),
             ("selection", "selection-02-b", (5, 3, 5, 3)),
             ("selection", "selection-02-c", (4, 2, 4, 2)),
+            ("selection", "static-review-01", (3, 2, 3, 2)),
+            ("selection", "reply-review-01", (3, 2, 3, 2)),
         ):
             with self.subTest(report=report):
                 path = ROOT / "evals" / "results" / f"{report}.json"

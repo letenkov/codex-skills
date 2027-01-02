@@ -1,0 +1,20 @@
+{
+  "S36": {
+    "loaded": [],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S37": {
+    "loaded": [
+      "project-status"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  }
+}

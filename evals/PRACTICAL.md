@@ -2,7 +2,7 @@
 
 Use a real task per skill where possible. Label synthetic and adapted cases explicitly. All 17 trials start pending. The [private log template](practical-template.csv) has one row per trial. Save a working copy outside the checkout. Use project aliases and record only the minimum evidence needed to reproduce a problem. Keep private prompts, documents, credentials, links to private systems and raw traces out of Git.
 
-See the [manual review](results/practical-01.md), [automatic selection results](results/practical-02.md), [catalog and DNS review](results/practical-03.md) and [public GitHub review](results/practical-04.md). See the [proposed improvements](improvement-plan.md). Keep the template blank for future trials.
+See the [manual review](results/practical-01.md), [automatic selection results](results/practical-02.md), [catalog and DNS review](results/practical-03.md) and [public GitHub review](results/practical-04.md). The [v0.9.0 follow-up](results/practical-05.md) records later trials separately. See the [proposed improvements](improvement-plan.md). Keep the template blank for future trials.
 
 ## First trial
 

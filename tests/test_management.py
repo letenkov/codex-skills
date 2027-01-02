@@ -73,6 +73,47 @@ class ManagementTests(unittest.TestCase):
         for other in (".system", "unrelated"):
             self.assertEqual((self.skills / other / "keep").read_text(), "unchanged")
 
+    def test_mixed_upgrade_and_reverse_restore(self):
+        def contents(root):
+            return {p.relative_to(root): p.read_bytes() if p.is_file() else None
+                    for p in root.rglob("*")}
+
+        self.cli("install", "--all")
+        clean = contents(self.skills)
+        shutil.rmtree(self.skills / "github-pages")
+        changed = ("project-status", "session-handoff")
+        for name in changed:
+            (self.skills / name / "local.bin").write_bytes(name.encode() + b"\x00\xff")
+        for name in (".system", "unrelated"):
+            (self.skills / name).mkdir()
+            (self.skills / name / "keep").write_text("unchanged")
+        original = contents(self.home)
+        self.cli("install", "--all", "--dry-run")
+        self.assertEqual(contents(self.home), original)
+        self.cli("install", "--all", code=2)
+        self.assertEqual(contents(self.home), original)
+
+        self.cli("install", "--all", "--update")
+        backups = list(self.home.glob("skill-backup-*/*"))
+        self.assertCountEqual([p.name for p in backups], changed)
+        upgraded = contents(self.home)
+        self.cli("install", "--all", "--update")
+        self.assertEqual(contents(self.home), upgraded)
+        for backup in backups:
+            target = self.skills / backup.name
+            saved = contents(backup)
+            self.assertEqual(saved[Path("local.bin")], backup.name.encode() + b"\x00\xff")
+            previous = set(self.home.glob("skill-backup-*/*"))
+            self.cli("restore", backup, "--replace")
+            self.assertEqual(contents(target), saved)
+            undo, = set(self.home.glob("skill-backup-*/*")) - previous
+            self.cli("restore", undo, "--replace")
+            self.assertEqual(contents(backup), saved)
+        for name in (".system", "unrelated"):
+            clean[Path(name)] = None
+            clean[Path(name) / "keep"] = b"unchanged"
+        self.assertEqual(contents(self.skills), clean)
+
     def test_restore_installer_backup_with_conflict(self):
         name = "humanize-text"
         self.cli("install", name)

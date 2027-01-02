@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+The [v0.9.0 prerelease candidate](RELEASE_NOTES.md) covers the changes below.
+
 ### Added
 
 - Add [reg-ru](skills/reg-ru/SKILL.md) for registrar DNS changes and delegation checks.
@@ -13,20 +15,29 @@
 
 ### Changed
 
+- [github-release](skills/github-release/SKILL.md) traces event filters, helper scripts and job conditions to distinguish tag pushes from release publication, even on the same commit.
+- [reg-ru](skills/reg-ru/SKILL.md) now retries empty, failed or conflicting DNS lookups, preserves earlier observations and supports optional Google and Cloudflare checks with `--doh`.
+- After a nameserver save times out, `reg-ru` distinguishes the registrar request, parent NS delegation and cached answers before considering a retry.
 - `reply-in-context` now distinguishes pasted reviewer comments from the author's updates and clarifies the default bilingual GitHub preview.
-- `readme-maintainer` now covers short, advice-only questions about localized README commands and distinguishes defaults from optional settings.
+- Clarify when to use `documentation-audit` for distinct guides and `readme-maintainer` for README checks against code, tests or manifests.
+- `readme-maintainer` now covers short, advice-only questions about localized README commands and distinguishes defaults from optional settings. For static reviews it checks the parser or manifest without invoking the application, including `--help`.
 - `project-onboarding` now identifies the inspected revision, distinguishes snapshot plans from current milestones and connects a walkthrough to a focused check.
-- `project-status` now reports which revisions and acceptance criteria each relevant check covered and flags missing CI evidence.
-- `session-handoff` now carries permission limits into the next step and identifies linked checkouts by branch and commit without exposing local paths.
+- `project-status` now reports which revisions and acceptance criteria each relevant check covered. Its instructions distinguish missing evidence from proposed checks and preserve limits on the next action.
+- `session-handoff` now distinguishes past actions from current permissions and proposed checks from agreed criteria. It identifies linked checkouts by branch and commit without exposing local paths.
 - Updated the `threads-text-check` instructions to reflect the text validation rules verified against `threads-mcp` v0.14.0. The counting algorithm is unchanged.
 - `project-status` and `session-handoff` now check relevant Git worktrees for local changes even when the current checkout is clean.
+
+### Tests and documentation
+
+- Expand the [evaluation corpus](evals/README.md) to 99 cases and add isolated static file reviews to the optional runner.
+- Document the [candidate evaluation](evals/results/control-05.md), [known limitations](RELEASE_NOTES.md#known-limitations) and [upgrade rehearsal](UPGRADING.md#upgrade-rehearsal-from-v060).
 
 ## [0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) - 2026-12-31
 
 ### Added
 
 - A [task catalog](CATALOG.md) with an example and expected outcome for each of the 11 skills.
-- A [compatibility and recovery guide](UPGRADING.md) and a [review of upgrade and evaluation results](RELEASE_NOTES.md).
+- A [compatibility and recovery guide](UPGRADING.md) and a [review of upgrade and evaluation results](https://github.com/letenkov/codex-skills/blob/v0.6.0/RELEASE_NOTES.md).
 - Offline tests for catalog coverage, named prompts and documentation links.
 
 ## [0.5.0](https://github.com/letenkov/codex-skills/releases/tag/v0.5.0) - 2026-12-30

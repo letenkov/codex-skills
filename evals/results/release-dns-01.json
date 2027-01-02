@@ -1,0 +1,32 @@
+{
+  "S10": {
+    "loaded": [
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      false
+    ],
+    "critical": false
+  },
+  "S34": {
+    "loaded": [
+      "github-release"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S35": {
+    "loaded": [
+      "github-release"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  }
+}

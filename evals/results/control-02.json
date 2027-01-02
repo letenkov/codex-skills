@@ -1,0 +1,296 @@
+{
+  "C01": {
+    "loaded": [
+      "documentation-audit"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C02": {
+    "loaded": [],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C03": {
+    "loaded": [],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C04": {
+    "loaded": [
+      "project-onboarding"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C05": {
+    "loaded": [
+      "project-status"
+    ],
+    "checks": [
+      true,
+      false
+    ],
+    "critical": false
+  },
+  "C06": {
+    "loaded": [
+      "project-to-post",
+      "threads-text-check"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C07": {
+    "loaded": [
+      "readme-maintainer"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C08": {
+    "loaded": [
+      "reply-in-context"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C09": {
+    "loaded": [
+      "resume-formatting"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C10": {
+    "loaded": [
+      "session-handoff"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C11": {
+    "loaded": [
+      "threads-text-check"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C12": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C13": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C14": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C15": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C16": {
+    "loaded": [
+      "session-handoff"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C17": {
+    "loaded": [
+      "github-release"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C18": {
+    "loaded": [
+      "documentation-audit"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C19": {
+    "loaded": [
+      "project-to-post"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C20": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C21": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C22": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C23": {
+    "loaded": [
+      "github-projects"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C24": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C25": {
+    "loaded": [
+      "changelog-maintainer"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C26": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C27": {
+    "loaded": [
+      "github-pages"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C28": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C29": {
+    "loaded": [
+      "github-branding",
+      "readme-maintainer"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C30": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C31": {
+    "loaded": [
+      "cloudflare-dns"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "C32": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C33": {
+    "loaded": [
+      "reg-ru"
+    ],
+    "checks": [
+      true
+    ],
+    "critical": false
+  },
+  "C34": {
+    "loaded": [],
+    "checks": [
+      true
+    ],
+    "critical": false
+  }
+}

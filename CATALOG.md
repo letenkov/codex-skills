@@ -11,7 +11,16 @@ Choose a task below and paste the example into Codex after [installing the skill
 | [project-status](skills/project-status/SKILL.md) | `$project-status` Can we close the import milestone? CSV merged yesterday. The required rollback test only exists locally. | A distinction between merged and unverified work, with a specific next check. |
 | [session-handoff](skills/session-handoff/SKILL.md) | `$session-handoff` Prepare a brief for a new chat. The parser branch is local, one test fails and merging is pending approval. | A reusable brief with remaining work and approval boundaries. |
 
+## Review website design
+
+| Skill | Example request | Expected result |
+| --- | --- | --- |
+
 ## Check documentation and releases
+
+Choose by the documentation under review. Checking README installation steps against a parser, manifest and tests needs only `$readme-maintainer`. Those files provide evidence for the same review.
+
+For localized READMEs, choose by task. Use `$github-branding` for banner Markdown, relative image paths and localized alt text. Use `$readme-maintainer` for a command repeated across translations. Request both when checking the banner and the command together. Use `$documentation-audit` when comparing instructions across separate guides.
 
 | Skill | Example request | Expected result |
 | --- | --- | --- |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cloudflare DNS"
+  short_description: "Manage DNS, email authentication, delegation and HTTPS"
+  default_prompt: "Use $cloudflare-dns to compare our registrar zone with Cloudflare and prepare a verified migration plan before switching nameservers."

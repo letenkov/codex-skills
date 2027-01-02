@@ -1,0 +1,4 @@
+interface:
+  display_name: "Changelog Maintainer"
+  short_description: "Write and verify evidence-based changelog entries"
+  default_prompt: "Use $changelog-maintainer to update Unreleased from verified changes and check every local link."

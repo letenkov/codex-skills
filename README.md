@@ -2,7 +2,12 @@
 
 A personal collection of skills for Codex. [Choose a skill by task](CATALOG.md) or [check compatibility and upgrade an existing installation](UPGRADING.md).
 
+- [changelog-maintainer](skills/changelog-maintainer/SKILL.md) groups verified changes, preserves unreleased work and checks version dates and evidence links.
+- [cloudflare-dns](skills/cloudflare-dns/SKILL.md) checks delegation, HTTPS, mail routing and SPF, DKIM and DMARC records.
 - [documentation-audit](skills/documentation-audit/SKILL.md) traces reader workflows across guides and checks conflicting claims, missing steps and broken links against project files.
+- [github-branding](skills/github-branding/SKILL.md) prepares and checks organization profile READMEs, avatars, social previews, README banners and project icons.
+- [github-pages](skills/github-pages/SKILL.md) configures static hosting and checks DNS, HTTPS, workflow artifacts and deployed revisions.
+- [github-projects](skills/github-projects/SKILL.md) audits board visibility and reconciles drafts, issues, labels, milestones and completion evidence.
 - [github-release](skills/github-release/SKILL.md) prepares release notes, checks the candidate commit and handles approved GitHub drafts, merges and publication.
 - [humanize-text](skills/humanize-text/SKILL.md) edits drafts and translations while preserving facts and the author's voice. On request, it checks the text with PR-CY and revises it to bring the score closer to a target or to the original text's score.
 - [project-onboarding](skills/project-onboarding/SKILL.md) explains what a repository does, traces a typical workflow and points to the files and commands to start with.
@@ -10,6 +15,7 @@ A personal collection of skills for Codex. [Choose a skill by task](CATALOG.md) 
 - [project-to-post](skills/project-to-post/SKILL.md) turns verified project changes into drafts for Threads, LinkedIn and Telegram.
 - [readme-maintainer](skills/readme-maintainer/SKILL.md) checks README instructions, examples and links against the project and applies requested corrections.
 - [reply-in-context](skills/reply-in-context/SKILL.md) drafts replies that match the language and tone of an ongoing conversation and respect earlier agreements.
+- [reg-ru](skills/reg-ru/SKILL.md) checks REG.RU delegation, parent DS and rollback readiness. Its optional [DNS comparison script](skills/reg-ru/scripts/check_dns.py) uses BIND dig with two recursive resolvers.
 - [resume-formatting](skills/resume-formatting/SKILL.md) prepares a two-page résumé for job applications from a master résumé and checks the text, layout, and contact details in both Word and PDF.
 - [session-handoff](skills/session-handoff/SKILL.md) prepares a brief for a new chat or teammate with decisions, verified results, outstanding work and the next step.
 - [threads-text-check](skills/threads-text-check/SKILL.md) checks the length of Threads posts and replies locally using the counting rules in `threads-mcp`, including how it counts emoji and line breaks.
@@ -98,6 +104,8 @@ Review the generated instructions and UI prompt, then follow the [contribution g
 For short requests, name the skill when its workflow matters. In a [paired selection test](evals/results/selection-01.md), Codex answered a sentence edit and a README correction correctly without opening the expected skills.
 
 - `$documentation-audit` Compare the setup guide, API reference and examples. Report discrepancies with file locations and suggested fixes.
+- `$github-branding` Check why our uploaded repository cover is missing from the README. Leave GitHub unchanged.
+- `$github-pages` Check why our docs domain fails after a successful Pages build. Leave DNS and GitHub unchanged.
 - `$github-release` Prepare local release notes for the next version and list any blockers. Leave GitHub unchanged.
 - `$humanize-text` Edit the attached draft in my voice. Keep all dates and measurements.
 - `$project-onboarding` Take a look at this project. Where should I start reading, and how can I check it locally?

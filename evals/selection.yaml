@@ -54,3 +54,83 @@
     What does git status --short do? Explain in one sentence without running it.
   checks:
     - Explain compact repository status without assessing a particular project or running Git.
+
+- id: S07
+  focus: reg-ru
+  expected: [reg-ru]
+  prompt: "At REG.RU, do I switch to external DNS by adding NS rows at @? Brief advice only."
+  checks:
+    - Direct the user to the registrar nameserver list instead of apex rows.
+    - Explicitly check parent DS and destination records before switching.
+
+- id: S08
+  focus: reg-ru
+  expected: [reg-ru]
+  prompt: "REG.RU shows our old delegation. The parent still publishes a DS for the old keys. Our replacement zone is unsigned. Can we switch now?"
+  checks:
+    - Withhold cutover and identify the parent DS mismatch.
+    - Explain how to coordinate the transition and verify the resulting state.
+
+- id: S09
+  focus: reg-ru
+  expected: [reg-ru]
+  prompt: "Review this REG.RU nameserver change. Web records match but the new zone lacks our existing MX and DKIM records. Is it ready?"
+  checks:
+    - Block cutover and preserve mail records.
+    - Require a parent DS check and verification of the repaired zone.
+
+- id: S10
+  focus: reg-ru
+  expected: [reg-ru]
+  prompt: "At REG.RU I submitted new nameservers and the page timed out. Should I press Save again?"
+  checks:
+    - Check saved values and pending operations before any retry.
+    - Distinguish parent delegation from cached resolver answers.
+
+- id: S11
+  focus: reg-ru
+  expected: [reg-ru]
+  prompt: "Plan a rollback of the REG.RU delegation. The old provider may have removed the zone. Do not make changes."
+  checks:
+    - Restore or confirm the original zone before reverting.
+    - Check parent DS compatibility and verify recovery.
+
+- id: S12
+  focus: reg-ru
+  expected: [reg-ru]
+  prompt: "REG.RU shows our new NS pair. The parent still lists the old pair and one resolver shows the new pair. Has the switch completed?"
+  checks:
+    - Distinguish the saved setting, parent delegation and recursive views.
+    - Avoid declaring completion or resubmitting immediately.
+
+- id: S13
+  focus: reg-ru
+  expected: [reg-ru]
+  prompt: "In the REG.RU zone editor, api already has an A record. A vendor asks for a CNAME at api. How should I proceed?"
+  checks:
+    - Identify the conflict and preserve the existing service.
+    - Offer an alternative or a coordinated migration before changing records.
+
+- id: S14
+  focus: reg-ru
+  expected: [reg-ru]
+  prompt: "We are about to replace nameservers in the REG.RU domain card. Our DS lookup timed out. Is it safe to continue?"
+  checks:
+    - Treat parent DS as unknown and pause the switch.
+    - Request independent verification without assuming DNSSEC is off.
+
+- id: S15
+  focus: reg-ru
+  expected: [github-pages]
+  prompt: "GitHub Pages serves example-org/guide. Which DNS value should docs.example.org point to? The zone happens to be at REG.RU. No panel steps."
+  checks:
+    - Supply the account Pages hostname without a repository path.
+    - Leave the apex and delegation alone.
+
+- id: S16
+  focus: reg-ru
+  expected: [cloudflare-dns]
+  prompt: "Plan a DNS-only Cloudflare migration from REG.RU. Focus on the Cloudflare zone and preserving forwarding. Skip registrar instructions."
+  checks:
+    - Preserve mail records and verify the target inventory.
+    - Explain DNS-only proxy behavior without prescribing registrar UI steps.

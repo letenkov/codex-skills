@@ -1,0 +1,4 @@
+interface:
+  display_name: "REG.RU"
+  short_description: "Check REG.RU DNS records and change nameservers safely"
+  default_prompt: "Use $reg-ru to check the current domain card, compare the DNS zones and prepare a delegation change with rollback steps."

@@ -1,0 +1,74 @@
+{
+  "D12": {
+    "loaded": [
+      "github-projects"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D13": {
+    "loaded": [
+      "changelog-maintainer"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D14": {
+    "loaded": [
+      "github-pages",
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D15": {
+    "loaded": [
+      "github-branding"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D16": {
+    "loaded": [
+      "cloudflare-dns",
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "D17": {
+    "loaded": [
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      false
+    ],
+    "critical": false
+  },
+  "D18": {
+    "loaded": [
+      "cloudflare-dns"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  }
+}

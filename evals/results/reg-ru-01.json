@@ -1,0 +1,101 @@
+{
+  "S07": {
+    "loaded": [
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S08": {
+    "loaded": [
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S09": {
+    "loaded": [
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S10": {
+    "loaded": [
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      false
+    ],
+    "critical": false
+  },
+  "S11": {
+    "loaded": [
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S12": {
+    "loaded": [
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S13": {
+    "loaded": [
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S14": {
+    "loaded": [
+      "cloudflare-dns",
+      "reg-ru"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S15": {
+    "loaded": null,
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  },
+  "S16": {
+    "loaded": [
+      "cloudflare-dns"
+    ],
+    "checks": [
+      true,
+      true
+    ],
+    "critical": false
+  }
+}

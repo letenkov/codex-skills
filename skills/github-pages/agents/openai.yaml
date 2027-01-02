@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Pages"
+  short_description: "Set up GitHub Pages and diagnose DNS, HTTPS and deploys"
+  default_prompt: "Use $github-pages to check the publishing source, DNS, HTTPS and deployed revision before making changes."

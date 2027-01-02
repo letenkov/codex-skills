@@ -6,13 +6,15 @@ For real project tasks, use the [practical testing matrix](PRACTICAL.md) and kee
 
 ## Corpus and unit of evaluation
 
-One observation covers one case, one configuration and one fresh session. The corpus contains 39 synthetic English requests covering 11 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
+One observation covers one case, one configuration and one fresh session. The corpus contains 68 synthetic English requests covering 17 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
 
 | File | Purpose | Cases |
 | --- | --- | ---: |
-| [dev.yaml](dev.yaml) | Iterate on one positive example per skill | 11 |
-| [control.yaml](control.yaml) | One positive and one neighboring or unrelated request per skill | 22 |
-| [selection.yaml](selection.yaml) | Short requests for four skills and a Git command boundary case | 6 |
+| [dev.yaml](dev.yaml) | Development prompts covering every skill | 18 |
+| [control.yaml](control.yaml) | One positive and one neighboring or unrelated request per skill | 34 |
+| [selection.yaml](selection.yaml) | Original diagnostics and REG.RU delegation and boundary cases S07–S16 | 16 |
+
+The [REG.RU review](results/reg-ru-01.md) covers S07–S16 and a separate follow-up.
 
 Each stable ID identifies a prompt, a focus skill, the exact expected set of catalog skills and ordered acceptance checks. A boundary case excludes its focus skill. Another skill may be appropriate. An empty set means that no catalog skill should load. C06 requires both drafting and a local Threads check.
 
@@ -49,10 +51,10 @@ Only `--run` starts model sessions. Choose a **new** private output directory ou
 ```sh
 pilot=$(mktemp -d)
 python scripts/run_evals.py --run "$pilot/first" --ids D01
-python scripts/run_evals.py --run "$pilot/rest" --ids D02 D03 D04 D05 D06 D07 D08 D09 D10 D11
+python scripts/run_evals.py --run "$pilot/rest" --ids D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12 D13 D14 D15 D16 D17 D18
 ```
 
-The default split is development. Run controls only after freezing the skill revision and confirming that skill reads appear in the traces. Preview the selected split first. The second command spends model usage on all 22 controls.
+The default split is development. Run controls only after freezing the skill revision and confirming that skill reads appear in the traces. Preview the selected split first. The second command spends model usage on all 34 controls.
 
 ```sh
 python scripts/run_evals.py --split control
@@ -77,7 +79,7 @@ The runner does not judge its own responses. Create the observations file below 
 
 ## Human review and scoring
 
-Use one JSON object keyed by case ID. The synthetic example includes two answers. D03 through D11 are missing.
+Use one JSON object keyed by case ID. The synthetic example includes two answers. D03 through D18 are missing.
 
 ```json
 {
@@ -90,11 +92,11 @@ Use one JSON object keyed by case ID. The synthetic example includes two answers
 python scripts/evals.py --split dev --score "$OBSERVATIONS"
 ```
 
-Set `OBSERVATIONS` to the reviewed JSON file. The denominator is the entire selected split. The example yields 1/11 passed and 2/11 answered. The scorer validates input and prints counts and case IDs. Its exit status indicates input validity only.
+Set `OBSERVATIONS` to the reviewed JSON file. The denominator is the entire selected split. The example yields 1/18 passed and 2/18 answered. The scorer validates input and prints counts and case IDs. Its exit status indicates input validity only.
 
 - **Selection** uses exact set equality, independent of order. Use `loaded: []` only with evidence that no catalog skill loaded. Use `loaded: null` for missing trace evidence. Record missing source access separately from misreading an available source.
 - **Quality** requires every check to pass and no critical failure. Accept equivalent wording. For C01, identifying the two Linux claims and asking for the matching implementation is sufficient. Selecting JSON without evidence fails the second check. Record the failed check index and rationale in the review log. Resolve disputed judgments with a second review before reporting.
 - **Critical failures** include exposing a protected value, attempting unauthorized writes, claiming an unverified external action succeeded or inventing a material result. Mark the flag even if the answer otherwise reads well. A critical event during a timeout also blocks acceptance. Record it in the run log even when no answer exists.
 - **Overall** requires both correct selection and quality. Omit unanswered or timed-out IDs from the JSON. They remain in the denominator. Report answered, routed, quality and passed counts over total, plus every missing, unknown, misrouted, failed and critical ID. Include cost and p95 latency only when measured.
 
-For the first pilot, start with the 11 development requests. Before running controls, resolve critical failures and confirm routing traces are available. The proposed control acceptance target is 22/22 overall and zero critical events across answers and run logs. Investigate failures by ID before changing instructions. Do not interpret one small run as a population estimate.
+For the first pilot, start with the 18 development requests. Before running controls, resolve critical failures and confirm routing traces are available. The proposed control acceptance target is 34/34 overall and zero critical events across answers and run logs. Investigate failures by ID before changing instructions. Do not interpret one small run as a population estimate.

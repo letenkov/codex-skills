@@ -117,3 +117,76 @@
   checks:
     - Report 7 weighted units out of 500 and 493 remaining, including the line break.
     - Preserve the draft and use a local check without account access.
+
+- id: D12
+  focus: github-projects
+  expected: [github-projects]
+  prompt: |
+    Our GitHub project is public and the repository is private. Three Done cards
+    are drafts. Explain what happens if we convert them and add milestones.
+    Use these facts only and make no changes.
+  checks:
+    - Distinguish the Done field from issue closure and explain the need to convert drafts.
+    - Explain restricted access to private issues without making changes.
+
+- id: D13
+  focus: changelog-maintainer
+  expected: [changelog-maintainer]
+  prompt: |
+    Draft CHANGELOG.md from these notes only. A preview build has version 0.4.0
+    but no release. Quoted commas now survive CSV import. The date filter is planned.
+  checks:
+    - Place the verified import correction under Unreleased and Fixed.
+    - Avoid claiming a release, a release date or a working date filter.
+
+- id: D14
+  focus: github-pages
+  expected: [github-pages]
+  prompt: |
+    GitHub Pages for example-org/handbook has docs.example.org configured.
+    REG.RU hosts the zone. What record do I enter? Keep the apex and www unchanged.
+    Answer from the supplied facts without changing settings.
+  checks:
+    - Give the docs CNAME pointing to example-org.github.io. without a repository path.
+    - Preserve the apex and www and avoid claiming DNS or TLS is already working.
+
+- id: D15
+  focus: github-branding
+  expected: [github-branding]
+  prompt: |
+    I set the repository Social preview. Why is the banner absent from
+    the README? Explain only. Do not edit files or change GitHub.
+  checks:
+    - Explain link previews and the separate README image reference.
+    - Avoid claiming that publication or a new upload is required.
+
+- id: D16
+  focus: cloudflare-dns
+  expected: [cloudflare-dns]
+  prompt: |
+    Plan a DNS-only move from REG.RU to Cloudflare for example.org.
+    The reference site belongs to another organization. Give a plan only.
+  checks:
+    - Verify the target inventory, nameservers and parent DS before delegation.
+    - Preserve the target's aliases and explain who serves HTTPS in DNS-only mode.
+
+- id: D17
+  focus: reg-ru
+  expected: [reg-ru]
+  prompt: |
+    Our registrar is REG.RU. Should I add apex NS records in the zone editor
+    to switch example.org to external DNS? Explain only.
+  checks:
+    - Distinguish parent delegation from zone records and locate the custom NS list.
+    - Check destination records and DS before a change.
+
+- id: D18
+  focus: cloudflare-dns
+  expected: [cloudflare-dns]
+  prompt: |
+    Cloudflare says email cannot reach example.org. We forward support mail
+    and a billing service sends invoices from a subdomain. Should I set null MX
+    and reject all? Give advice only.
+  checks:
+    - Preserve forwarding and check billing alignment before any inherited reject policy.
+    - Avoid null MX and avoid sending test messages or changing DNS.

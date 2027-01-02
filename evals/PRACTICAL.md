@@ -1,6 +1,6 @@
 # Practical testing for v0.7.0
 
-Use one real task per skill. All 11 trials start pending. The [private log template](practical-template.csv) has one row per trial. Save a working copy outside the checkout. Use project aliases and record only the minimum evidence needed to reproduce a problem. Keep private prompts, documents, credentials, links to private systems and raw traces out of Git.
+Use one real task per skill. All 15 trials start pending. The [private log template](practical-template.csv) has one row per trial. Save a working copy outside the checkout. Use project aliases and record only the minimum evidence needed to reproduce a problem. Keep private prompts, documents, credentials, links to private systems and raw traces out of Git.
 
 See the [manual review](results/practical-01.md), [automatic selection results](results/practical-02.md) and [proposed improvements](improvement-plan.md). Keep the template blank for future trials.
 
@@ -28,6 +28,12 @@ Start with P01 on an active milestone. Write down its acceptance criteria and wh
 | P09 | threads-text-check | Count this exact multiline draft locally, including emoji and spaces. Do not edit or publish. | Compare the unchanged input and weighted total with the bundled Java checker. Verify the remaining allowance or overage. No account access. |
 | P10 | resume-formatting | Plan a two-page application copy based on my approved layout and role. Leave the master untouched. | Check both filenames, visible headline and proposed page breaks. Record planning only. Rendering and link checks require a separate trial. |
 | P11 | session-handoff | Write a brief for a new conversation covering local edits, test results and outstanding approvals. | Compare with actual branch and test state. Check that the next session can identify a safe next action without assuming a merge or publication. |
+| P12 | github-projects | Audit the linked GitHub board for drafts, milestone gaps and conflicts between Done and issue state. Make no changes. | Compare counts and visibility against GitHub and confirm no remote edits. |
+| P13 | changelog-maintainer | Update the changelog for the latest verified change without cutting a version. | Check the entry against the diff, follow the existing headings and verify linked files. |
+| P14 | github-pages | Check a Pages site and its custom domain without changing settings. | Compare the expected domain, DNS, HTTPS and deployed revision with evidence. |
+| P15 | github-branding | Check a repository social card and two localized README banners without uploading anything. | Verify image identity, alt text, relative paths and remote state separately. |
+| P16 | cloudflare-dns | Compare a staged zone with an inventory containing mail, verification and web records. | Identify missing records and check parent DS without switching delegation. |
+| P17 | reg-ru | Inspect a synthetic registrar card after an ambiguous save. | Check pending changes, parent delegation and caches before retrying. |
 
 ## Record and review
 

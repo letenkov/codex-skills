@@ -6,6 +6,7 @@ Choose a task below and paste the example into Codex after [installing the skill
 
 | Skill | Example request | Expected result |
 | --- | --- | --- |
+| [github-projects](skills/github-projects/SKILL.md) | `$github-projects` Check why Done contains drafts on our public board. The linked repository is private. Do not edit anything. | An inventory, an explanation of access limits and a proposed conversion plan. |
 | [project-onboarding](skills/project-onboarding/SKILL.md) | `$project-onboarding` I am new to this repository. Trace one import from the CLI to storage and suggest a first test. | A reading order, the relevant files and a way to check the flow. |
 | [project-status](skills/project-status/SKILL.md) | `$project-status` Can we close the import milestone? CSV merged yesterday. The required rollback test only exists locally. | A distinction between merged and unverified work, with a specific next check. |
 | [session-handoff](skills/session-handoff/SKILL.md) | `$session-handoff` Prepare a brief for a new chat. The parser branch is local, one test fails and merging is pending approval. | A reusable brief with remaining work and approval boundaries. |
@@ -14,8 +15,13 @@ Choose a task below and paste the example into Codex after [installing the skill
 
 | Skill | Example request | Expected result |
 | --- | --- | --- |
+| [changelog-maintainer](skills/changelog-maintainer/SKILL.md) | `$changelog-maintainer` Group the verified import fixes under Unreleased and retain the dated baseline. | A concise journal with evidence links and accurate release status. |
 | [readme-maintainer](skills/readme-maintainer/SKILL.md) | `$readme-maintainer` Review the README install example against the released CLI flags. Report corrections only. | A scoped review of the README with evidence for each correction. |
 | [documentation-audit](skills/documentation-audit/SKILL.md) | `$documentation-audit` The quickstart creates app.yml but the operations guide opens config.yml. Check the implementation and report the impact. | A comparison across documents that identifies which instructions a reader can follow. |
+| [github-branding](skills/github-branding/SKILL.md) | `$github-branding` Add the approved repository preview to both localized READMEs. | A self-contained image with localized alt text, checked paths and preserved navigation. |
+| [reg-ru](skills/reg-ru/SKILL.md) | `$reg-ru` Check how to switch example.org to external DNS at REG.RU. Do not save changes. | Confirm the registrar card, destination records, DS status and the rollback path. |
+| [cloudflare-dns](skills/cloudflare-dns/SKILL.md) | `$cloudflare-dns` Compare the REG.RU zone for example.org with Cloudflare and check mail records. Keep delegation unchanged. | A record comparison, DNSSEC status and a rollback plan. |
+| [github-pages](skills/github-pages/SKILL.md) | `$github-pages` Our Pages build passed but docs.example.org returns NXDOMAIN. What should we check first? | A read-only diagnosis of the DNS zone, publishing source and deployment state. |
 | [github-release](skills/github-release/SKILL.md) | `$github-release` Check whether pushing the proposed tag would publish a package. Give advice only. | A release decision based on the workflow and approved actions. No tag push. |
 
 ## Write and review

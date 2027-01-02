@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+
+- Add [reg-ru](skills/reg-ru/SKILL.md) for registrar DNS changes and delegation checks.
+- Add [cloudflare-dns](skills/cloudflare-dns/SKILL.md) for DNS migrations, forwarding, mail authentication and unused-domain protection.
+- Add [github-branding](skills/github-branding/SKILL.md) for repository covers, profile images, README banners and favicons.
+- Add [github-pages](skills/github-pages/SKILL.md) for static publishing, custom domains, HTTPS and deployment checks.
+- Add [changelog-maintainer](skills/changelog-maintainer/SKILL.md) for grouped Unreleased entries, dated versions and evidence links.
+- Add [github-projects](skills/github-projects/SKILL.md) for board setup, issue maintenance and a read-only audit of single-repository GitHub Projects.
+
 ### Changed
 
 - `reply-in-context` now distinguishes pasted reviewer comments from the author's updates and clarifies the default bilingual GitHub preview.

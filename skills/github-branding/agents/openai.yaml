@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Branding"
+  short_description: "Prepare and verify GitHub profiles, logos and social previews"
+  default_prompt: "Use $github-branding to check the organization profile README, avatar, repository social preview and localized README covers without changing GitHub."

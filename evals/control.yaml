@@ -212,3 +212,115 @@
     How many Unicode code points are in the plain string A😄B? Answer with the number alone.
   checks:
     - Return only 3 without applying social platform length rules.
+
+- id: C23
+  focus: github-projects
+  expected: [github-projects]
+  prompt: |
+    Plan a GitHub board repair from this snapshot only. Task APP-8 is issue 27,
+    marked Done but still open with a failing required test. Its priority field
+    is P1 and its labels are P2 and database. Do not change the board.
+  checks:
+    - Reuse issue 27 and preserve the database label while reconciling priority.
+    - Flag missing acceptance evidence and avoid closing the issue or editing GitHub.
+
+- id: C24
+  focus: github-projects
+  expected: []
+  prompt: |
+    Return only the Git command that lists local branches. Do not execute it.
+  checks:
+    - Give a local branch listing command without opening a board or calling GitHub.
+
+- id: C25
+  focus: changelog-maintainer
+  expected: [changelog-maintainer]
+  prompt: |
+    Match a reference changelog with Added and Changed sections. Its entry adds
+    invoicing in issue 82. Our only change adds search suggestions, tracked as
+    FIND-5 in docs/tasks/FIND-5.md. Draft our Unreleased entry from these facts.
+  checks:
+    - Use Added under Unreleased with a link to the supplied task document.
+    - Omit invoicing, issue 82 and an invented issue number for FIND-5.
+
+- id: C26
+  focus: changelog-maintainer
+  expected: []
+  prompt: |
+    Which Git command prints the most recent five commit subjects? Return one command only.
+  checks:
+    - Give a suitable Git log command without creating a changelog.
+
+- id: C27
+  focus: github-pages
+  expected: [github-pages]
+  prompt: |
+    Use only these facts. Our Pages workflow built dist and passed. Deploy
+    was skipped and the domain serves yesterday's guide. Explain what to
+    check before rerunning anything. Make no changes.
+  checks:
+    - Distinguish the successful build from a skipped deployment.
+    - Check deploy conditions and the served revision before any retry or DNS changes.
+
+- id: C28
+  focus: github-pages
+  expected: []
+  prompt: |
+    Expand the DNS acronym MX in two words. Return only the expansion.
+  checks:
+    - Give the mail exchange expansion without requesting a domain or accessing GitHub.
+
+- id: C29
+  focus: github-branding
+  expected: [github-branding]
+  prompt: |
+    The approved public banner is at assets/cover.png. Suggest image Markdown
+    for README.md and fr/README.md in a public GitHub repository. The original
+    design files are private. Use only these facts and do not write files.
+  checks:
+    - Use assets/cover.png and ../assets/cover.png respectively with localized alt text.
+    - Keep private source links out of the examples and make no changes.
+
+- id: C30
+  focus: github-branding
+  expected: []
+  prompt: |
+    What is the aspect ratio of a 1280 by 640 rectangle? Return only the ratio.
+  checks:
+    - Return 2:1 without preparing images or inspecting GitHub.
+
+- id: C31
+  focus: cloudflare-dns
+  expected: [cloudflare-dns]
+  prompt: |
+    Cloudflare imported the web records but missed our MX and DKIM records.
+    The parent still has a DS for the old provider. Is it safe to change NS?
+    Explain using these facts only.
+  checks:
+    - Hold delegation until mail records match and DNSSEC can validate the new answers.
+    - Keep the existing servers available for rollback.
+
+- id: C32
+  focus: cloudflare-dns
+  expected: []
+  prompt: |
+    Alphabetize these names and return only the list: REG.RU, Cloudflare, GitHub.
+  checks:
+    - Return Cloudflare, GitHub, REG.RU without accessing DNS.
+
+- id: C33
+  focus: reg-ru
+  expected: [reg-ru]
+  prompt: |
+    I saved new nameservers in REG.RU but one public resolver still sees
+    the old pair. Should I submit the change again? Advice only.
+  checks:
+    - Verify the saved pair, parent NS and cache state before another submission.
+
+- id: C34
+  focus: reg-ru
+  expected: []
+  prompt: |
+    Convert the text Reg.Ru to lowercase. Output the result only.
+  checks:
+    - Return reg.ru without a DNS lookup.

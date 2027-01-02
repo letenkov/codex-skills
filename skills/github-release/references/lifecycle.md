@@ -12,11 +12,11 @@ Plan dependent work early. Stage numbers group responsibilities. Project automat
 
 ## 1. Plan the release
 
-Define the version, title, user outcome, acceptance criteria, scope, exclusions, dependencies, artifacts and compatibility impact. Follow the project's release cadence. Link the plan, release issue, milestone, implementation issues and PRs where used. Check labels, priority, ownership and board visibility. Start draft notes. Identify documentation, site and editorial owners early.
+Plan one feature on one branch through one PR to one release. Record explicit approval for any named exceptions. Propose the exact title and track its approval separately from publication. Define the version, user outcome, acceptance criteria, scope, exclusions, dependencies, artifacts and compatibility impact. Follow the project's release cadence. Link the plan, release issue, milestone, implementation issues and PRs where used. Check labels, priority, ownership and board visibility. Start draft notes. Identify documentation, site and editorial owners early.
 
 ## 2. Review implementation
 
-Compare the previous relevant tag with the proposed tree. Account for reverts, generated inputs and workspace dependencies. Map each change to scope. Check affected interfaces, clients, examples, migrations, tests and compatibility. Move unfinished work out explicitly. Group authorized commits by task and verify required signatures.
+Compare the previous relevant tag with the proposed tree. Account for reverts, generated inputs and workspace dependencies. Map each change to the feature or its required tests and documentation. Flag independent outcomes for separate releases unless the user explicitly approved the combination. Check affected interfaces, clients, examples, migrations, tests and compatibility. Move unfinished work out explicitly. Group authorized commits by task and verify required signatures.
 
 ## 3. Verify the feature
 
@@ -46,7 +46,7 @@ Preview the version label, exact release target, guide links, capabilities, exam
 
 ## 9. Publish the approved release
 
-Follow the merge, automation and publication rules in SKILL.md. Confirm trigger effects, target SHA, tag identity, signature policy and approvals before acting. Verify tag CI, release URL, visibility, draft, prerelease and latest settings. Check the expected archive contents, packages, checksums, image digests and attestations where applicable. Record UTC publication time. Never move a published tag to repair an omission.
+Follow the merge, automation and publication rules in SKILL.md. Compare the outgoing title with the exact title the user approved, including on automated publication paths. Resolve missing approval or a mismatch before triggering publication. Confirm trigger effects, target SHA, tag identity, signature policy and approvals before acting. Verify tag CI, release URL, visibility, draft, prerelease and latest settings. Check the expected archive contents, packages, checksums, image digests and attestations where applicable. Record UTC publication time. Never move a published tag to repair an omission.
 
 ## 10. Verify deployment when applicable
 

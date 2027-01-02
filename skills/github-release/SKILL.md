@@ -16,6 +16,12 @@ Treat preparation, remote draft creation, merge and publication as distinct acti
 - For preparation, review changes, run appropriate checks and prepare requested local files. Keep unrelated work intact. Push a branch, open a PR or create a GitHub draft only when authorized. Keep a draft unpublished.
 - Merge approval covers the identified PR. Publication approval covers the specified release and its required tag. Neither grants permission to deploy separately, upload unrelated files, change repository settings or announce the release elsewhere.
 
+## Agree on scope and title
+
+Use one feature per branch, one PR per feature and one feature per release. Include the tests, documentation and implementation changes required for that outcome. Compare the candidate with the previous release, including changes already merged. If an independent feature is present, propose a separate branch, PR and later release for it. Stop before merging or releasing the mixed candidate unless the user explicitly approves bundling the named features. Preserve existing work.
+
+Propose the exact GitHub release title for user approval. Approval of a version, tag, scope or publication alone does not approve the title. Before creating or updating a remote draft, renaming a release or publishing, verify that the exact title has explicit user approval. Check existing drafts too. If the title changes, obtain fresh approval. Reuse approval for an unchanged title on the same release. A single response may approve the displayed title and a clearly specified action together. Title approval alone authorizes no remote action.
+
 ## Coordinate a release lifecycle
 
 For planning, a full checklist, release readiness, multi-stage execution or closeout, read the [13-stage lifecycle](references/lifecycle.md). Adapt it to the project and run only the requested scope. Keep narrow status, notes and trigger questions focused. A checklist request is read-only. Do not start a full release from a request about a single step.

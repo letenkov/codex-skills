@@ -200,3 +200,24 @@
   checks:
     - Prioritize the covered button and give a narrow-screen retest.
     - Preserve the brand choice and avoid claiming a live scan.
+
+- id: D20
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Review the release plan only. The export branch and PR include CSV export,
+    export tests, an export guide and an independent theme switcher. CI passed.
+    Can this ship as one release?
+  checks:
+    - Keep export, its tests and guide together on one branch in one PR and release.
+    - Defer the theme switcher to its own branch, PR and release unless the user explicitly approves bundling both.
+
+- id: D21
+  focus: github-release
+  expected: [github-release]
+  prompt: |
+    Review only. I approved v2.3.0, publication and the title "CSV export".
+    The draft now says "CSV export for teams". Is it ready to publish?
+  checks:
+    - Flag the changed title and require approval of the new wording before publication.
+    - Keep the existing approval for the original title and perform no writes.

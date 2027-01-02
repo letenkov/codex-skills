@@ -6,15 +6,15 @@ For real project tasks, use the [practical testing matrix](PRACTICAL.md) and kee
 
 ## Corpus and unit of evaluation
 
-One observation covers one case, one configuration and one fresh session. The corpus contains 68 synthetic English requests covering 17 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
+One observation covers one case, one configuration and one fresh session. The corpus contains 70 synthetic English requests covering 17 skills. The selection suite is a focused development diagnostic. Keep its scores separate from the control results.
 
 | File | Purpose | Cases |
 | --- | --- | ---: |
 | [dev.yaml](dev.yaml) | Development prompts covering every skill | 18 |
 | [control.yaml](control.yaml) | One positive and one neighboring or unrelated request per skill | 34 |
-| [selection.yaml](selection.yaml) | Original diagnostics and REG.RU delegation and boundary cases S07–S16 | 16 |
+| [selection.yaml](selection.yaml) | Original diagnostics, REG.RU cases S07–S16 and localized README checks S17–S18 | 18 |
 
-The [REG.RU review](results/reg-ru-01.md) covers S07–S16 and a separate follow-up.
+The [REG.RU review](results/reg-ru-01.md) covers S07–S16 and a separate follow-up. The [branding review](results/branding-01.md) covers S17–S18.
 
 Each stable ID identifies a prompt, a focus skill, the exact expected set of catalog skills and ordered acceptance checks. A boundary case excludes its focus skill. Another skill may be appropriate. An empty set means that no catalog skill should load. C06 requires both drafting and a local Threads check.
 

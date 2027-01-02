@@ -54,14 +54,14 @@ Start from the [five-skill improvement plan](evals/improvement-plan.md). The ear
 - [x] P01 and P11 — The [status and handoff recheck](evals/results/status-handoff-01.md) preserved tested revisions and permissions. Automatic selection of session-handoff remains unconfirmed.
 - [x] P08 — The [reply review](evals/results/reply-review-01.md) covered bilingual drafts, an English-only override and a single-sentence edit. The real reviewer trial in v0.7.0 remains open.
 
-## v0.9.0 — Prerelease candidate prepared locally
+## v0.9.0 — Published as a prerelease
 
-The [prerelease candidate](RELEASE_NOTES.md) includes local changes on top of `4579d0b`. Publication remains pending. The [v0.7.0 practical review](evals/results/readiness-0.7.0.md) stays paused. Keep its missing real-world cases separate from the synthetic results below.
+The [prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) shipped on 2 January 2027 at `80978b0`. See the [release notes](RELEASE_NOTES.md) and [publication checks](evals/results/readiness-0.9.0.md#publication-checks). The [v0.7.0 practical review](evals/results/readiness-0.7.0.md) stays paused. Keep its missing real-world cases separate from the synthetic results below.
 
-1. **Installation, upgrade and recovery completed.** The [candidate upgrade](UPGRADING.md#prerelease-candidate) added six skills, replaced eight and left three unchanged. All 17 matched a clean installation and all eight backups matched the originals. The [earlier rehearsal](UPGRADING.md#earlier-baseline) also verified restoration and preservation of local edits.
+1. **Installation, upgrade and recovery completed.** The [v0.9.0 upgrade](UPGRADING.md#v090-upgrade) added six skills, replaced eight and left three unchanged. All 17 matched a clean installation and all eight backups matched the originals. The [earlier rehearsal](UPGRADING.md#earlier-baseline) also verified restoration and preservation of local edits.
 2. **Cross-session checks completed.** Both [workflows](evals/results/workflows-01.md) preserved revision evidence and scope. The audit opened one extra skill. The proposed README patch passed an isolated application check.
 3. **Regression comparison completed.** The [second control run](evals/results/control-02.md) retained all 17 previous passes on C01–C22 and passed 11/12 new cases. Across 34 cases, 29 selected the exact skills, 33 met the answer checks and 28 passed both. All routes were known and no critical events were observed.
-4. **Readiness review completed.** The [assessment](evals/results/readiness-0.9.0.md) recommends holding publication. The [candidate run](evals/results/control-05.md) passed 28/34 cases. C05 passed. C27 missed the served revision check and five selection misses persisted.
+4. **Readiness review completed.** The [assessment](evals/results/readiness-0.9.0.md) documents the remaining gaps for stable release. The [candidate run](evals/results/control-05.md) passed 28/34 cases. C05 passed. C27 missed the served revision check and five selection misses persisted.
 
 The [practical follow-up](evals/results/practical-05.md) covers 15 skills. The v0.9.0 scope remains at 17 skills and 34 controls. The [README recheck](evals/results/selection-05.md#readme-installation-review) still opened an extra skill. The [status recheck](evals/results/status-verification-04.md) passed the handoff and two of three C05 attempts. Both [Pages follow-up cases](evals/results/readiness-0.9.0.md#pages-follow-up) required checking the publicly served revision before taking action. The five selection misses remain open. See the [remaining checks](evals/results/readiness-0.9.0.md#remaining-work-in-priority-order).
 

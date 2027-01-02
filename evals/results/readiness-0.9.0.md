@@ -2,7 +2,14 @@
 
 2 January 2027 · [Roadmap](../../ROADMAP.md)
 
-**Local prerelease candidate prepared.** The [release notes](../../RELEASE_NOTES.md) describe the remaining limitations. Publication remains on hold. [Run 05](control-05.md) passed 28/34 on the 17-skill candidate. All sessions completed. Five missed exact skill selection and C27 missed a content check. No critical events were observed. The [practical review](practical-05.md) covers 15 skills across several revisions.
+**Published for testing.** The [release notes](../../RELEASE_NOTES.md) describe the remaining limitations. [Run 05](control-05.md) passed 28/34 on the 17-skill candidate. All sessions completed. Five missed exact skill selection and C27 missed a content check. No critical events were observed. The [practical review](practical-05.md) covers 15 skills across several revisions.
+
+## Publication checks
+
+- GitHub published [v0.9.0](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) on 2 January 2027 at 10:18 UTC with the prerelease flag. The latest stable release remained v0.6.0.
+- The tag and `main` both resolved to [80978b0](https://github.com/letenkov/codex-skills/commit/80978b02a26e0c3993f040840771e1c5f3eb5a5df4ac51cb34d7275197b2f667) at verification. The [main push run](https://github.com/letenkov/codex-skills/actions/runs/53283154579) passed catalog validation and unit tests. The [workflow](../../.github/workflows/validate.yml) has no tag or release trigger.
+- All 143 files in the GitHub source ZIP matched the tagged tree byte for byte after removing the archive root prefix. The archive contained 17 skills. The deferred impeccable-audit skill was absent.
+- The tagged documentation describes the candidate before publication. This follow-up records the outcome without changing the tag or the control results.
 
 ## Remaining work in priority order
 
@@ -47,11 +54,11 @@ The [short description comparison](selection-03.md) found two initial gains and 
 
 The [localized README comparison](selection-04.md) found the expected banner-only selection in all four trials. The two configurations tied on exact reads across all three tasks. C29 remains open.
 
-The [third control run](control-03.md) retained the 28 earlier passes and gained C03. C05 again lacked a concrete verification method. C02, C12, C15 and C29 missed the intended skills. The recommendation to hold publication stands.
+The [third control run](control-03.md) retained the 28 earlier passes and gained C03. C05 again lacked a concrete verification method. C02, C12, C15 and C29 missed the intended skills. At that stage the review recommended holding publication.
 
 The [repeated completion checks](status-verification-02.md) passed C05 once in three automatic attempts on the latest local revision. The practical checkout review identified the open milestone. C05 remains unresolved.
 
-The [paired milestone review](status-verification-03.md) found four acceptable answers and three exact reads. The two new cases separate facts-only reporting from requested verification advice. C05 remains open. The local [Unreleased section](../../CHANGELOG.md#unreleased) now covers the previously missing skill changes.
+The [paired milestone review](status-verification-03.md) found four acceptable answers and three exact reads. The two new cases separate facts-only reporting from requested verification advice. C05 remains open. The [v0.9.0 changelog](../../CHANGELOG.md#090---2027-01-02) covers the previously missing skill changes.
 
 The [release and DNS recheck](release-dns-01.md) confirmed correct release reasoning, with automatic selection still unconfirmed on the real tag. The DNS conflict remained visible. S10 omitted the distinction between parent delegation and recursive caches.
 

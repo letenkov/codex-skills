@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-The [v0.9.0 prerelease candidate](RELEASE_NOTES.md) covers the changes below.
+## 0.9.0 - 2027-01-02
+
+[GitHub prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) · [Release notes](RELEASE_NOTES.md)
 
 ### Added
 

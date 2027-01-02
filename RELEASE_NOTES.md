@@ -1,6 +1,6 @@
-# Codex Skills v0.9.0 — Prerelease candidate
+# Codex Skills v0.9.0 — Prerelease
 
-Prepared for testing. Publication is pending. The [v0.6.0 release notes](https://github.com/letenkov/codex-skills/blob/v0.6.0/RELEASE_NOTES.md) describe the previous public version.
+Published on 2 January 2027 as a [GitHub prerelease](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) for testing. See the [publication checks](evals/results/readiness-0.9.0.md#publication-checks). The [v0.6.0 release notes](https://github.com/letenkov/codex-skills/blob/v0.6.0/RELEASE_NOTES.md) describe the previous public version.
 
 ## What changed since v0.6.0
 
@@ -13,11 +13,11 @@ The [catalog](CATALOG.md) grows from 11 to 17 skills. Six are new.
 - Use `cloudflare-dns` to plan migrations while preserving mail and DNSSEC.
 - Use `reg-ru` to check registrar changes, parent delegation and resolver caches.
 
-Eight existing skills changed. Highlights include tracing automatic publication triggers, checking README commands against the right revision, and preserving test evidence and permissions when handing off work. See the [change list](CHANGELOG.md#unreleased).
+Eight existing skills changed. Highlights include tracing automatic publication triggers, checking README commands against the right revision, and preserving test evidence and permissions when handing off work. See the [change list](CHANGELOG.md#090---2027-01-02).
 
 ## Upgrade from v0.6.0
 
-The 11 existing names and installation layout are preserved. From the candidate checkout, follow [setup](README.md#setup) and preview the changes.
+The 11 existing names and installation layout are preserved. From the v0.9.0 checkout, follow [setup](README.md#setup) and preview the changes.
 
 ```sh
 python scripts/install.py --all --dry-run
@@ -33,4 +33,4 @@ The [34-case run](evals/results/control-05.md) recorded 33 acceptable answers, 2
 - Short requests sometimes skipped `github-release`, `humanize-text`, `readme-maintainer` or `project-status`. A banner request also opened `readme-maintainer` alongside `github-branding`. Name the intended skill explicitly when its workflow matters.
 - One Pages answer omitted verification of the revision served by the domain. Compare the public page with the intended artifact before a retry or DNS change. Both [follow-up cases](evals/results/readiness-0.9.0.md#pages-follow-up) passed separately.
 
-The proposed full-control target remains open. See the [readiness review](evals/results/readiness-0.9.0.md) before deciding whether to publish.
+The proposed full-control target remains open. See the [readiness review](evals/results/readiness-0.9.0.md) for remaining work before a stable release.

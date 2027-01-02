@@ -24,6 +24,8 @@ Each skill has its own directory under `skills/`. The `SKILL.md` file contains t
 
 This repository is the source of truth. Changes here do not automatically update the installed copies in `~/.codex/skills/`.
 
+[v0.9.0](https://github.com/letenkov/codex-skills/releases/tag/v0.9.0) is a prerelease for testing. [v0.6.0](https://github.com/letenkov/codex-skills/releases/tag/v0.6.0) remains the latest stable release.
+
 ## Setup
 
 Use Python 3.12 and a JDK 21 with both `java` and `javac` on your PATH. The validator and installer need only Python and PyYAML. The full test suite also uses python-docx, pypdf and the JDK.
